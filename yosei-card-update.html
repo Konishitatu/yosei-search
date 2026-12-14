@@ -133,6 +133,122 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
 .ck-name .kana{font-size:15px;font-weight:400;color:var(--muted);margin-left:8px}
 .ck-sub{font-size:15px;color:var(--muted);word-break:break-all}
 .ck-item .btn{flex:0 0 auto}
+/* 更新の画面（左：写真／右：患者さんを選ぶ・直す） */
+.upd-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nm{max-width:1180px;margin:0 auto;padding:0 16px 120px}
+.nm-bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:12px}
+.nm-bar .ttl{font-size:21px;font-weight:700}
+.nm-bar .sp{flex:1 1 auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+.chip{appearance:none;-webkit-appearance:none;border:2px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:16px;border-radius:999px;padding:6px 14px;min-height:42px;cursor:pointer}
+.chip b{margin-left:4px}
+.chip.on{border-color:var(--accent);background:var(--accent-weak)}
+.chip.need{color:var(--danger-ink)}
+.nrow{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.nrow.st-choose,.nrow.st-none{border-left:5px solid var(--danger-ink)}
+.nrow.st-auto{border-left:5px solid #c58a00}
+.nrow.st-decided,.nrow.st-done{border-left:5px solid var(--ok-ink)}
+.nrow.st-keep{border-left:5px solid #9a958a}
+.n-src{font-size:19px;font-weight:700;word-break:break-all}
+.n-src .cnt{font-size:15px;font-weight:400;color:var(--muted);margin-left:10px}
+.n-to{margin:6px 0 0;font-size:17px;word-break:break-all}
+.n-to .arrow{color:var(--muted);margin-right:6px}
+.n-meta{font-size:14px;color:var(--muted)}
+.n-tag{display:inline-block;font-size:13px;border-radius:6px;padding:0 7px;margin-left:6px;background:var(--soft);color:var(--muted)}
+.n-tag.ship{background:var(--warn-bg);color:var(--warn-ink)}
+.n-cands{display:grid;gap:6px;margin-top:8px}
+.n-cand{appearance:none;-webkit-appearance:none;text-align:left;border:1px solid var(--line);background:#fbfaf7;border-radius:9px;padding:8px 12px;font:inherit;font-size:17px;color:var(--ink);cursor:pointer;min-height:46px;word-break:break-all}
+.n-cand:hover{border-color:var(--accent)}
+.n-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.n-search{width:100%;font:inherit;font-size:18px;padding:9px 12px;border:2px solid #b9b5ab;border-radius:9px;margin-top:8px}
+.n-msg{color:var(--muted);font-size:15px;margin:6px 0 0}
+.nm-foot{position:fixed;left:0;right:0;bottom:0;background:rgba(243,242,238,.97);border-top:1px solid var(--line);padding:10px 16px;z-index:6}
+.nm-foot-in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nm-foot-in .info{flex:1 1 260px;font-size:16px}
+.sess{max-width:1400px;margin:0 auto;padding:0 14px 40px}
+.sess-bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.sess-bar .ttl{font-size:21px;font-weight:700}
+.sess-bar .cnt{color:var(--muted);font-size:16px}
+.sess-bar .sp{flex:1 1 0}
+.sess-nav{display:flex;flex-wrap:wrap;gap:8px}
+.sess-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,470px);gap:16px;margin-top:12px;align-items:start}
+.sess-photo{position:sticky;top:74px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
+.photo-scroll{overflow:auto;max-height:calc(100vh - 160px);border-radius:8px;background:#f1efea}
+.photo-scroll img{display:block;margin:0 auto;max-width:100%;max-height:calc(100vh - 160px);width:auto;height:auto}
+.photo-scroll.zoom img{width:100%;max-height:none}
+.photo-scroll.old{outline:4px solid var(--warn-ink);outline-offset:-4px}
+.photo-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.photo-label{flex:1 1 200px;min-width:0;font-size:15px;color:var(--muted);word-break:break-all}
+.sess-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.sess-panel h3{margin:0 0 10px;font-size:20px}
+.sess-panel h4{margin:16px 0 6px;font-size:17px}
+.panel-foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.pick-head{margin:10px 0 8px;font-size:15px;color:var(--muted)}
+.pick-list{display:grid;gap:6px;max-height:52vh;overflow:auto}
+.pick-row{appearance:none;-webkit-appearance:none;display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:center;text-align:left;font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;min-height:56px}
+.pick-row:hover{border-color:var(--accent);background:var(--accent-weak)}
+.pick-date{font-weight:700;font-size:17px;text-align:center;background:var(--soft);border-radius:6px;padding:4px 2px}
+.pick-main{min-width:0;display:block}
+.pick-main .res-name{display:block;font-size:18px}
+.pick-main .res-sub{display:block;font-size:15px}
+.who{display:flex;gap:10px;align-items:flex-start;background:var(--accent-weak);border-radius:10px;padding:10px 12px}
+.who-main{flex:1 1 auto;min-width:0}
+.old-date{margin:0 0 6px;font-size:16px;color:var(--muted)}
+.old-date b{color:var(--ink)}
+.new-date{border:2px solid var(--accent);border-radius:10px;padding:8px 12px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;min-height:54px}
+.new-date b{font-size:25px}
+.new-date span{font-size:17px;color:var(--muted)}
+.new-date.none{border-style:dashed;border-color:#b9b5ab;color:var(--muted);font-size:17px;align-items:center}
+.days-cap{margin:10px 0 4px;font-size:15px;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}
+.day{appearance:none;-webkit-appearance:none;font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 2px;min-height:58px;cursor:pointer;line-height:1.25;text-align:center}
+.day b{font-size:21px}
+.day span{display:block;font-size:14px;color:var(--muted)}
+.day.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.day.on span{color:#fff}
+.date-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.date-row input[type=date]{font:inherit;font-size:18px;min-height:44px;padding:6px 10px;border:1px solid #b9b5ab;border-radius:8px;background:#fff;color:var(--ink);flex:1 1 170px;min-width:0}
+.drug-row{display:flex;gap:8px;margin-bottom:6px}
+.drug-in{flex:1 1 auto;min-width:0;font:inherit;font-size:18px;min-height:44px;padding:6px 10px;border:1px solid #b9b5ab;border-radius:8px;background:#fff;color:var(--ink)}
+.drug-in:focus,.date-row input[type=date]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-weak)}
+.pfields{display:grid;gap:10px;margin:8px 0 4px}
+.pfields label{display:grid;gap:3px;font-size:15px;color:var(--muted)}
+.pfields input{font:inherit;font-size:19px;padding:9px 12px;border:2px solid #b9b5ab;border-radius:9px;background:#fff;color:var(--ink);width:100%}
+.pfields input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-weak)}
+.pfields .bshow{font-size:15px;color:var(--ink)}
+.pfields .bshow.bad{color:var(--danger-ink)}
+.pbox-new{border:2px solid var(--accent);border-radius:10px;padding:10px 12px;background:#fff}
+.pbox-new h3{margin:0 0 2px;font-size:19px;color:var(--accent)}
+.who-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.form-msg{margin:12px 0 0;padding:8px 12px;border-radius:8px;background:var(--danger-bg);color:var(--danger-ink);font-size:16px}
+.done-box{background:var(--ok-bg);border-radius:10px;padding:12px 14px}
+.done-box p{margin:2px 0}
+.done-box.skip{background:var(--soft)}
+.done-head{font-weight:700;color:var(--ok-ink);margin-bottom:6px !important}
+.done-box.skip .done-head{color:var(--ink)}
+.listdlg{width:min(900px,96vw)}
+.list-body{padding:12px 16px 16px;overflow:auto;max-height:calc(94vh - 68px)}
+.list-sum{margin:0 0 12px;font-size:17px}
+.list-sum .ok{color:var(--ok-ink)}
+.list-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.li{appearance:none;-webkit-appearance:none;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:10px;padding:6px;cursor:pointer;display:grid;gap:2px;text-align:center}
+.li.cur{border-color:var(--accent)}
+.li-img{display:block;height:120px;background:#f1efea;border-radius:6px;overflow:hidden}
+.li-img img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.li-no{font-size:14px;color:var(--muted)}
+.li-st{font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.li.done .li-st{color:var(--ok-ink)}
+.li.skip .li-st{color:var(--muted)}
+.li.todo .li-st{color:var(--danger-ink)}
+.date-show{margin:10px 0 0;font-size:20px;font-weight:700}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+@media (max-width:900px){
+  .sess-body{grid-template-columns:minmax(0,1fr)}
+  .sess-photo{position:static}
+  .photo-scroll,.photo-scroll img{max-height:46vh}
+  .photo-scroll.zoom{max-height:70vh}
+  .pick-list{max-height:none}
+}
 @media (max-width:700px){
   h1{font-size:23px}
   .res{grid-template-columns:minmax(0,1fr)}
@@ -144,7 +260,7 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
 </head>
 <body>
 <div class="band"></div>
-<div class="wrap">
+<div class="wrap" id="home">
   <header class="top">
     <div class="title"><h1>予製カード更新</h1><span class="role">編集用</span><span class="ver" id="ver"></span></div>
     <!-- 取り込み・元に戻す・消去は、間違えて触らないように「設定」の中に入れる -->
@@ -154,6 +270,7 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
     </button>
     <input id="inPdf" class="vh" type="file" accept="application/pdf,.pdf,application/zip,.zip" multiple tabindex="-1" aria-hidden="true">
     <input id="inData" class="vh" type="file" accept="application/zip,.zip" tabindex="-1" aria-hidden="true">
+    <input id="inPhotos" class="vh" type="file" accept="application/pdf,.pdf,image/jpeg,image/png,.jpg,.jpeg,.png" multiple tabindex="-1" aria-hidden="true">
   </header>
   <p class="status" id="status">まだカードを取り込んでいません</p>
   <div id="notice"></div>
@@ -171,6 +288,22 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
   </section>
 
   <div id="main" hidden>
+    <!-- カードの更新（写真から始める） -->
+    <section class="panel" id="updPanel">
+      <div class="exp">
+        <div class="exp-main">
+          <h2>カードを更新する</h2>
+          <p class="note" style="margin-top:0">その日に撮ったカードの写真（CamScannerのPDF）を選ぶと、1枚ずつ、患者さんを選んで、来局予想日と薬を直せます。写真も新しいものに差し替わります。</p>
+          <p class="exp-last" id="updResume" hidden></p>
+        </div>
+        <div class="upd-btns">
+          <button class="btn primary big" type="button" id="btnPhotos">写真を選んで更新を始める</button>
+          <button class="btn primary big" type="button" id="btnResume" hidden>続きから始める</button>
+          <button class="btn" type="button" id="btnEndSess" hidden>この更新を終わる</button>
+        </div>
+      </div>
+    </section>
+
     <!-- 検索用iPadへ渡すファイル・バックアップ -->
     <section class="panel">
       <div class="exp">
@@ -179,11 +312,23 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
           <p class="note" style="margin-top:0">すべてのカードと写真を、1つのファイル（ZIP）にまとめて書き出します。AirDropで検索用iPadへ送る、Dropboxなどに保管する、のどちらにも同じファイルを使います。</p>
           <p class="exp-last" id="expLast"></p>
         </div>
-        <button class="btn primary big" type="button" id="btnExport">全部入りのファイルを書き出す</button>
+        <button class="btn big" type="button" id="btnExport">全部入りのファイルを書き出す</button>
       </div>
     </section>
 
-    <h2 class="sec-title">カードを確かめる</h2>
+    <!-- 薬の名前を正式名称にそろえる -->
+    <section class="panel">
+      <div class="exp">
+        <div class="exp-main">
+          <h2>薬の名前を正式名称にそろえる</h2>
+          <p class="note" style="margin-top:0">厚生労働省の医薬品供給状況のファイル（Excel）を使って、カードの薬の名前を、YJコードと正式名称に結びつけます。</p>
+          <p class="exp-last" id="nmHome"></p>
+        </div>
+        <button class="btn big" type="button" id="btnNames">開く</button>
+      </div>
+    </section>
+
+    <h2 class="sec-title">カードを確かめる・直す</h2>
     <div class="searchbox"><input id="qPatient" type="search" placeholder="氏名・ふりがな・生年月日（例：ふるかわ／550327）" autocomplete="off" enterkeyhint="search" aria-label="患者さんを探す"></div>
     <div class="summary" id="patientSummary"></div>
     <div class="results" id="patientResults"></div>
@@ -192,10 +337,18 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
   <details class="help">
     <summary>使い方のヒント</summary>
     <ul>
-      <li><b>この版でできること</b>：GoodNotesのPDFから今のカードを取り込む、取り込んだカードを確かめる、「全部入りのファイル」を書き出す、の3つです。カードの内容（来局予想日・薬・写真）を直す機能は、次の版で追加します。</li>
+      <li><b>カードを更新する手順</b>：「写真を選んで更新を始める」を押し、その日に撮ったカードの写真（CamScannerのPDF）を選びます → 何日に来局した分かを選びます → 写真が1枚ずつ出るので、その患者さんを選び、来局予想日（「◯日後」のボタンか日付）と、変わった薬を直して「保存して次の写真へ」を押します。写真は新しいものに差し替わります。</li>
+      <li><b>患者さんの選び方</b>：はじめは、来局予想日がその日に近いカードが並びます。氏名・ふりがな・生年月日を入れると、すべてのカードから探せます。</li>
+      <li><b>まちがえたとき</b>：「← 前の写真」や「一覧・終わる」でその写真にもどり、「この更新を取り消す」を押すと、そのカードは写真を入れる前の内容にもどります。取り消せるのは「更新を終わる」を押すまでです。</li>
+      <li><b>途中でやめるとき</b>：「中断する」を押すと、ふだんの画面にもどります。アプリを閉じても、「続きから始める」で続きができます。全部終わったら「一覧・終わる」→「更新を終わる」を押します。</li>
+      <li><b>写真を使わずに直す</b>：「カードを確かめる・直す」でカードを開き、「このカードを直す」を押すと、来局予想日・薬・氏名などを直せます。</li>
+      <li><b>新しい患者さん</b>：更新の画面で、患者さんを選ぶ一覧の下の「新しい患者さんとして登録」を押し、氏名・ふりがな・生年月日・医療機関を入れます。生年月日は「S55.3.27」「550327」「19800327」「1980/3/27」のどれでも入れられます。今いる患者さんが別の医療機関のカードを持ってきたときは、その患者さんを選んでから「別の医療機関の新しいカードにする」を押すと、氏名などを写して始められます。</li>
+      <li><b>氏名などを直す</b>：患者さんを選んだあとの「氏名などを直す」で、氏名・ふりがな・生年月日・医療機関を直せます。直すと、検索アプリのカレンダーの印は、その患者さんだけ「未作成」に戻ります。</li>
+      <li><b>薬の名前を正式名称にそろえる</b>：ふだんの画面の「薬の名前を正式名称にそろえる」→「開く」→ 厚生労働省の医薬品供給状況のExcelを読み込みます。カードに出てくる薬の書き方ごとに、正式名称の候補が出ます。1つに決まったものは「自動で決まった」に、候補が複数あるものは「選んでください」に入ります。選び終わったら、下の「正式名称に置き換える」で、すべてのカードの薬の名前が一度に変わります。まちがえたときは「最後の置き換えを元に戻す」で戻せます。</li>
+      <li><b>まだできないこと</b>：来なくなった患者さんを休止にする、一包化の設定は、次の版以降で追加します。</li>
       <li><b>全部入りのファイル</b>：すべてのカードの内容と写真を、1つのZIP（ジップ：複数のファイルを1つにまとめたもの）にしたものです。名前は「yosei-data-日付-時刻.zip」です。検索用iPadへ渡すときと、バックアップ（控え）を取るときに使います。</li>
       <li><b>書き出しの手順</b>：「全部入りのファイルを書き出す」を押す → 準備が終わると、ファイルの大きさが出ます → 「共有する」を押すと、iPadのいつもの共有の画面が開きます。AirDropで送るときは送り先のiPadを、保管するときは「"ファイル"に保存」を選びます。</li>
-      <li><b>検索アプリで読み込むとき</b>：「全部入りのファイル」を読み込めるのは、このファイルに対応した版の予製カード検索アプリだけです。対応する前の版（v2026.11.11-6 まで）で読み込むと、検索アプリの中身が空になります（PDFを読み込み直せば戻ります）。</li>
+      <li><b>検索アプリで読み込むとき</b>：「全部入りのファイル」を読み込めるのは、予製カード検索アプリの v2026.11.12-1 以降です。検索用iPadでは、先に検索アプリの「設定」→「最新の版に更新する」を押してから読み込んでください。それより前の版で読み込むと、検索アプリの中身が空になります（PDFを読み込み直せば戻ります）。</li>
       <li><b>カードを確かめる</b>：氏名・ふりがな・生年月日・医療機関名で探せます。生年月日は、和暦（550327、55.3.27）でも西暦（19800327、1980.3.27）でも探せます。来局予想日（例：12/2）でも探せます。名字と名前の間のスペースは入れなくても大丈夫です。</li>
       <li><b>来局予想日の年</b>：GoodNotesのカードには年が書かれていないため、取り込むときに、PDFを書き出した日にいちばん近い日付として年を付けます（11月に書き出したPDFの「1/25」は、翌年の1月25日）。</li>
       <li><b>読み取り結果の確認</b>：来局予想日・氏名・薬が読み取れなかったカードや、同じ患者さんのカードが2枚あるときは、右上の「設定」の中の「読み取り結果の確認」に一覧で出ます。</li>
@@ -205,6 +358,48 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
   </details>
   <p class="foot">取り込んだカードは、このiPadの中だけで扱います。インターネットには送信しません（外部と通信できない設定にしています）。書き出したファイルには、患者さんの氏名・生年月日・カードの写真が入っています。送り先と保管場所に気をつけてください。</p>
 </div>
+
+<!-- 更新の画面（ふだんの画面と入れ替えて表示する） -->
+<section class="sess" id="sess" hidden>
+  <div class="sess-bar">
+    <span class="ttl" id="sessTitle"></span><span class="cnt" id="sessCount"></span><span class="sp"></span>
+    <span class="sess-nav" id="sessNav">
+      <button class="btn small" type="button" id="sessPrev">← 前の写真</button>
+      <button class="btn small" type="button" id="sessNext">次の写真 →</button>
+      <button class="btn small" type="button" id="sessListBtn">一覧・終わる</button>
+    </span>
+    <button class="btn small" type="button" id="sessLeave">中断する</button>
+  </div>
+  <div class="sess-body">
+    <div class="sess-photo">
+      <div class="photo-scroll" id="photoScroll"></div>
+      <div class="photo-tools"><span class="photo-label" id="photoLabel"></span>
+        <button class="btn small" type="button" id="btnOld" hidden>前の写真を見る</button>
+        <button class="btn small" type="button" id="btnZoom">大きく表示</button></div>
+    </div>
+    <div class="sess-panel" id="sessPanel"></div>
+  </div>
+</section>
+
+<!-- 薬の名前を正式名称にそろえる画面（ふだんの画面と入れ替えて表示する） -->
+<section class="nm" id="nmView" hidden>
+  <div class="nm-bar"><span class="ttl">薬の名前を正式名称にそろえる</span><span class="sp"></span>
+    <button class="btn small" type="button" id="nmList">書き方の一覧を書き出す</button>
+    <button class="btn small" type="button" id="nmBack">ふだんの画面へ</button></div>
+  <section class="panel">
+    <h2>医薬品供給状況のファイル</h2>
+    <p class="set-status" id="nmMaster"></p>
+    <p class="note">厚生労働省の「医薬品の供給状況」のページからダウンロードしたExcelのファイル（例：261214iyakuhinkyoukyu.xlsx）を選びます。新しいファイルを読み込むと、前のファイルと入れ替わります。</p>
+    <p><button class="btn" type="button" id="btnMaster">ファイルを読み込む</button></p>
+    <input id="inMaster" class="vh" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" tabindex="-1" aria-hidden="true">
+  </section>
+  <div id="nmSummary"></div>
+  <div class="chips" id="nmChips"></div>
+  <div id="nmRows"></div>
+  <div class="nm-foot"><div class="nm-foot-in"><span class="info" id="nmFootInfo"></span>
+    <button class="btn" type="button" id="nmUndo" hidden>最後の置き換えを元に戻す</button>
+    <button class="btn primary" type="button" id="nmApply">正式名称に置き換える</button></div></div>
+</section>
 
 <div class="overlay" id="progress" hidden>
   <div class="pbox"><p id="pText">読み込み中…</p><div class="pbar"><div id="pFill"></div></div></div>
@@ -223,6 +418,13 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
       <div id="checkSummary"></div>
       <div class="ck-list" id="checkList"></div>
       <div id="fileErrors"></div>
+    </section>
+    <section class="set-sec" id="throughSec" hidden>
+      <h4>「来局分まで更新済み」の日付</h4>
+      <p class="note">何日に来局した患者さんの分まで、カードを更新し終えているかの日付です。検索アプリの画面の上にも出ます。更新を終わるときに選べますが、ここでも直せます。</p>
+      <div class="date-row"><input type="date" id="throughIn" aria-label="来局分まで更新済みの日付">
+        <button class="btn" id="btnThrough" type="button">この日付にする</button>
+        <button class="btn" id="btnThroughClear" type="button">日付を消す</button></div>
     </section>
     <section class="set-sec" id="pdfSec">
       <h4>最初のデータの取り込み</h4>
@@ -275,8 +477,33 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
   </div>
 </dialog>
 
+<!-- 写真を選んだあと：何日に来局した分かを選ぶ -->
+<dialog id="dateDlg" class="askdlg" aria-labelledby="dateTitle">
+  <div class="ask-body">
+    <h3 id="dateTitle">何日に来局した分の写真ですか？</h3>
+    <p class="note" id="dateInfo"></p>
+    <div class="date-row"><input type="date" id="dateIn" aria-label="来局した日"></div>
+    <div class="quick"><button class="btn small" type="button" data-off="0">今日</button><button class="btn small" type="button" data-off="-1">きのう</button><button class="btn small" type="button" data-off="-2">おととい</button></div>
+    <p class="date-show" id="dateShow"></p>
+    <p class="note">来局予想日の「◯日後」のボタンは、この日から数えます。</p>
+    <div class="ask-btns">
+      <button class="btn" type="button" id="dateCancel">やめる</button>
+      <button class="btn primary" type="button" id="dateStart">この日で始める</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- 更新の途中：写真の一覧 -->
+<dialog id="listDlg" class="listdlg" aria-labelledby="listTitle">
+  <div class="dlg-head"><h3 id="listTitle">写真の一覧</h3><button class="btn small danger" type="button" id="listEnd">更新を終わる</button><button class="btn small" type="button" id="listClose">つづける</button></div>
+  <div class="list-body">
+    <p class="list-sum" id="listSummary"></p>
+    <div class="list-grid" id="listGrid"></div>
+  </div>
+</dialog>
+
 <dialog id="dlg" aria-labelledby="dlgTitle">
-  <div class="dlg-head"><h3 id="dlgTitle"></h3><button class="btn small" type="button" id="dlgClose">閉じる</button></div>
+  <div class="dlg-head"><h3 id="dlgTitle"></h3><button class="btn small" type="button" id="dlgEdit">このカードを直す</button><button class="btn small" type="button" id="dlgClose">閉じる</button></div>
   <div class="dlg-body">
     <div class="dlg-photo" id="dlgPhoto"></div>
     <div class="dlg-info" id="dlgInfo"></div>
@@ -285,7 +512,7 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
 
 <script>
 'use strict';
-const APP_VERSION = 'v2026.11.12-1';
+const APP_VERSION = 'v2026.12.14-1';
 
 /* 文字の変換表：Adobe-Japan1 の文字番号（CID）→ Unicode。
    出典：Adobe "mapping-resources-pdf" Adobe-Japan1-UCS2 (Version 10.002)。異体字セレクタは除去済み。
@@ -1320,6 +1547,9 @@ const state = {
   photoUrl: null, dlgSeq: 0,
   exp: null,        // 書き出しの準備ができたファイル：{ file, name, size, cards, photos, missing, at }
   expUrl: null,
+  sess: null,       // 更新の途中の状態：{ id, date: 来局した日, startedAt, names, pos: 今の写真, items: [{ n, src, status: 'todo'|'done'|'skip', cardId, prev, at }] }
+  pending: null,    // 選んだばかりの写真（来局した日を選ぶまでの間だけ）
+  dlgCard: null,    // 「カードを見る」で開いているカードの番号
 };
 
 /* カード1枚の形（この端末に記憶する内容）
@@ -1382,6 +1612,9 @@ function visitInfo(c, today) {
 }
 // 記憶する時刻は秒までにそろえる（書き出したファイルに入れる時刻が秒までのため。戻したときに同じ値になる）
 const nowSec = () => Math.floor(Date.now() / 1000) * 1000;
+// カードを直した時刻：そのカードの前の更新よりも、最後の書き出しよりも、必ずあとになるようにする
+// （「取り消せるのは、そのカードの最後の更新だけ」「書き出したあとに直したカード」を、時刻で見分けるため）
+const editTime = c => Math.max(nowSec(), (c.updatedAt || 0) + 1000, ((state.info && state.info.lastExportAt) || 0) + 1000);
 const newGen = () => 'g' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
 
 /* =========================================================
@@ -1429,6 +1662,9 @@ async function commitAll(info, cards) {
   cs.clear();
   for (const c of cards) cs.put(toRecord(c));
   tx.objectStore('meta').put(info, 'info');
+  tx.objectStore('meta').delete('session');   // 更新の途中の状態と写真も片づける（下の写真の片づけで一緒に消える）
+  nm.names = { map: nm.names.map, last: null };   // 最後の置き換えの控えは、カードが入れ替わると使えないので消す（決めた内容は残す）
+  tx.objectStore('meta').put(nm.names, 'names');
   const rq = tx.objectStore('photos').openCursor();
   rq.onsuccess = () => {
     const cur = rq.result;
@@ -1437,6 +1673,7 @@ async function commitAll(info, cards) {
     cur.continue();
   };
   await txDone(tx);
+  state.sess = null;
 }
 // 途中でやめた取り込みの写真を片づける
 async function dropPhotosOf(gen) {
@@ -1458,6 +1695,9 @@ async function clearSaved() {
   const db = await idb();
   const tx = db.transaction(['meta', 'cards', 'photos'], 'readwrite');
   tx.objectStore('meta').delete('info');
+  tx.objectStore('meta').delete('session');
+  nm.names = { map: nm.names.map, last: null };
+  tx.objectStore('meta').put(nm.names, 'names');
   tx.objectStore('cards').clear();
   tx.objectStore('photos').clear();
   await txDone(tx);
@@ -1470,12 +1710,17 @@ async function restoreSaved() {
   try {
     const db = await idb();
     const tx = db.transaction(['meta', 'cards'], 'readonly');
-    const [info, recs] = await Promise.all([reqDone(tx.objectStore('meta').get('info')), reqDone(tx.objectStore('cards').getAll())]);
+    const [info, recs, sess] = await Promise.all([reqDone(tx.objectStore('meta').get('info')), reqDone(tx.objectStore('cards').getAll()), reqDone(tx.objectStore('meta').get('session'))]);
     if (!info || info.schema !== SCHEMA || !Array.isArray(recs)) return false;
     if (state.loading || state.info) return false;   // すでに新しく取り込み始めている
     state.cards = recs.map(derive);
     computeDup(state.cards);
     state.info = info;
+    // 更新の途中だったら、続きから始められるようにする
+    if (sess && typeof sess.id === 'string' && parseISODate(sess.date) && Array.isArray(sess.items) && sess.items.length) {
+      sess.pos = Math.max(0, Math.min(sess.items.length - 1, sess.pos | 0));
+      state.sess = sess;
+    }
     return true;
   } catch (e) { return false; }
 }
@@ -1495,17 +1740,23 @@ function loadImage(blob) {
     img.src = url;
   });
 }
-async function uprightJpeg(blob, o) {
+// 写真をJPEGに描き直す：向きを直す（o）・長い辺を maxSide までに縮める（0 なら縮めない）
+async function redrawJpeg(blob, o, maxSide, q) {
   const img = await loadImage(blob);
-  const W = img.naturalWidth, H = img.naturalHeight, cv = document.createElement('canvas');
-  cv.width = o.rot % 180 ? H : W; cv.height = o.rot % 180 ? W : H;
+  const W = img.naturalWidth, H = img.naturalHeight;
+  if (!W || !H) throw new Error('image');
+  const k = maxSide ? Math.min(1, maxSide / Math.max(W, H)) : 1;
+  const w = Math.max(1, Math.round(W * k)), h = Math.max(1, Math.round(H * k)), cv = document.createElement('canvas');
+  cv.width = o.rot % 180 ? h : w; cv.height = o.rot % 180 ? w : h;
   const g = cv.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height);   // 透明な部分のある画像（PNG）は、白地にする
   g.translate(cv.width / 2, cv.height / 2); g.rotate(-o.rot * Math.PI / 180); if (o.mirror) g.scale(1, -1);
-  g.drawImage(img, -W / 2, -H / 2);
-  const out = await new Promise(res => cv.toBlob(res, 'image/jpeg', 0.88));
+  g.drawImage(img, -w / 2, -h / 2, w, h);
+  const out = await new Promise(res => cv.toBlob(res, 'image/jpeg', q));
   if (!out) throw new Error('canvas');
   return out;
 }
+const uprightJpeg = (blob, o) => redrawJpeg(blob, o, 0, 0.88);
 
 /* =========================================================
    9. 取り込み（GoodNotesのPDF）
@@ -1706,8 +1957,9 @@ function isoLocal(d) {
 const fmtMB = n => n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
 
 async function buildExport() {
-  const when = new Date(nowSec());
   const cards = state.cards.slice().sort((a, b) => a.id - b.id);
+  // 書き出した時刻は、どのカードの更新時刻よりも前にならないようにする（「書き出したあとに直したカード」を時刻で見分けるため）
+  const when = new Date(cards.reduce((t, c) => Math.max(t, c.updatedAt || 0), nowSec()));
   const photoEntries = [], photoOf = new Map();
   let missing = 0, lastPause = performance.now();
   for (let i = 0; i < cards.length; i++) {
@@ -1730,9 +1982,10 @@ async function buildExport() {
     updatedThrough: state.info.updatedThrough || null,
     nextId: state.info.nextId,
     source: { kind: state.info.source.kind, importedAt: isoLocal(new Date(state.info.importedAt)) },
+    drugNames: fullNameMap(cards),   // 薬の書き方ごとに決めた正式名称（元に戻すときに使う。検索アプリは使わない）
     cards: cards.map(c => ({
       id: c.id, name: c.name, kana: c.kana, birth: c.birth || null, hospital: c.hospital, visit: c.visit || null,
-      drugs: c.drugs.map(t => ({ text: t })),
+      drugs: c.drugs.map(t => { const yj = yjOf(t); return yj ? { text: t, yj } : { text: t }; }),
       photo: photoOf.get(c.id) || null,
       updatedAt: isoLocal(new Date(c.updatedAt)), paused: !!c.paused,
       import: c.imp ? { file: c.imp.file, page: c.imp.page, raw: c.imp.raw, warns: c.imp.warns, photoNote: c.imp.photoNote || '' } : null,
@@ -1863,6 +2116,17 @@ async function restoreFromFile(file) {
     };
     await commitAll(info, cards);
     state.cards = cards; state.info = info;
+    // 決めた正式名称も戻す（ファイルに入っている分を上書きで足す）
+    if (data.drugNames && typeof data.drugNames === 'object') {
+      const map = Object.assign({}, nm.names.map);
+      for (const [t, v] of Object.entries(data.drugNames)) {
+        if (!v || typeof v !== 'object') continue;
+        if (v.keep) map[str(t)] = { keep: true };
+        else if (/^[0-9A-Z]{4,12}$/.test(str(v.yj)) && str(v.name)) map[str(t)] = { yj: str(v.yj), name: str(v.name) };
+      }
+      nm.names = { map, last: null };
+      try { await nmSaveNames(); } catch (e) { /* 決めた内容は、もう一度決めれば戻る */ }
+    }
   } catch (e) {
     await dropPhotosOf(gen);
     fail('このiPadに記憶できなかったため、読み込みを中止しました。iPadの空き容量を確かめてください。');
@@ -1914,9 +2178,10 @@ function showNotice(text, kind, btnLabel, onClick) {
 
 // 入れ替え・消去の前の確認。「はい」なら true
 let askResolve = null;
-function ask(title, text, yesLabel, danger) {
+function ask(title, text, yesLabel, danger, noLabel) {
   $('#askTitle').textContent = title;
   $('#askText').textContent = text;
+  $('#askNo').textContent = noLabel || 'やめる';
   const y = $('#askYes');
   y.textContent = yesLabel;
   y.className = danger ? 'btn danger' : 'btn primary';
@@ -1959,7 +2224,15 @@ function renderStatus() {
   $('#setStatus').innerHTML = (upd ? upd + '<br>' : '') + esc('カード ' + state.cards.length + ' 枚（写真あり ' + state.cards.filter(c => c.hasPhoto).length + ' 枚）。' + when + ' に、' + from + '取り込みました。このiPadに記憶しています。') +
     (names.length ? '<br>' + esc('ファイル名：' + names.join('、') + (info.source.count > names.length ? ' ほか' : '')) : '');
   const last = info.lastExportAt ? new Date(info.lastExportAt) : null;
-  $('#expLast').innerHTML = last ? '最後の書き出し：<b>' + esc(fmtYMD(last) + ' ' + pad2(last.getHours()) + ':' + pad2(last.getMinutes())) + '</b>' : '最後の書き出し：<b>まだ書き出していません</b>';
+  // 最後に書き出したあとで直したカードの数（検索用iPadへ、まだ渡していない分）
+  const changed = last ? state.cards.filter(c => c.updatedAt > info.lastExportAt).length : 0;
+  $('#expLast').innerHTML = last ? '最後の書き出し：<b>' + esc(fmtYMD(last) + ' ' + pad2(last.getHours()) + ':' + pad2(last.getMinutes())) + '</b>' + (changed ? '／そのあとに直したカード：<b>' + changed + ' 枚</b>' : '') : '最後の書き出し：<b>まだ書き出していません</b>';
+  $('#btnExport').classList.toggle('primary', !last || changed > 0);
+  // 更新の途中かどうか
+  const s = state.sess;
+  $('#btnPhotos').hidden = !!s; $('#btnResume').hidden = !s; $('#btnEndSess').hidden = !s; $('#updResume').hidden = !s;
+  if (s) { const k = sessCount(s); $('#updResume').innerHTML = '更新の途中です：<b>' + esc(fmtDay(s.date)) + '来局分</b>' + esc('（写真 ' + k.n + ' 枚のうち、更新済み ' + k.done + ' 枚・残り ' + k.todo + ' 枚）'); }
+  $('#throughIn').value = info.updatedThrough || '';
 }
 
 function renderAll() {
@@ -1968,6 +2241,7 @@ function renderAll() {
   $('#main').hidden = !has;
   $('#clearSec').hidden = !has;
   $('#checkSec').hidden = !has;
+  $('#throughSec').hidden = !has;
   renderStatus();
   if (!has) {
     $('#checkSummary').innerHTML = $('#checkList').innerHTML = $('#fileErrors').innerHTML = '';
@@ -1976,6 +2250,8 @@ function renderAll() {
   }
   renderCheck();
   renderPatient();
+  nmDirty();
+  $('#nmHome').textContent = nmHomeText();
 }
 
 function sortRows(rows) {
@@ -2063,6 +2339,7 @@ function closeDlg() {
 function openCard(id) {
   const c = state.cards.find(x => x.id === id);
   if (!c) return;
+  state.dlgCard = id;
   const v = visitInfo(c, todayMidnight());
   $('#dlgTitle').textContent = c.name || '（氏名なし）';
   const tags = cardTags(c, true), raw = (c.imp && c.imp.raw) || [];
@@ -2073,7 +2350,8 @@ function openCard(id) {
     '<dt>生年月日</dt><dd>' + (c.birth ? esc(fmtBirth(c.birth)) : '—') + '</dd>' +
     '<dt>医療機関</dt><dd>' + esc(c.hospital || '—') + '</dd>' +
     '<dt>カードの番号</dt><dd>' + c.id + '</dd>' +
-    '<dt>取り込み元</dt><dd>' + esc(whereOf(c) || '—') + '</dd></dl>' +
+    '<dt>最後に直した日</dt><dd>' + esc(fmtYMD(new Date(c.updatedAt))) + '</dd>' +
+    '<dt>取り込み元</dt><dd>' + esc(c.imp ? whereOf(c) || '—' : 'このアプリで作ったカード') + '</dd></dl>' +
     (tags ? '<div>' + tags + '</div>' : '') +
     '<h4>カードの薬（' + c.drugs.length + ' 件）</h4>' +
     (c.drugs.length ? '<ul class="res-drugs">' + c.drugs.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '<p>—</p>') +
@@ -2100,6 +2378,1166 @@ function openCard(id) {
   }
   const dlg = $('#dlg');
   if (!dlg.open) dlg.showModal();
+}
+
+/* =========================================================
+   12b. カードの更新（写真から始める）
+        その日に撮ったカードの写真（CamScannerのPDF）を選ぶ → 1枚ずつ、患者さんを選んで来局予想日・薬を直す → 保存
+        更新の途中の状態（session）と写真は、この端末に記憶する。アプリを閉じても続きから始められる
+   ========================================================= */
+const DAY_CHOICES = [7, 14, 21, 28, 30, 35, 42, 56, 60, 63, 70, 84, 90];   // 「◯日後」のボタン（本人がよく使う日数）
+const PHOTO_KEEP_BYTES = 700 * 1024, PHOTO_SIDE = 1600;                     // これより大きい写真だけ、長い辺を1600pxに縮める
+const all = sel => Array.from(document.querySelectorAll(sel));
+const addDays = (iso, n) => { const d = parseISODate(iso); d.setDate(d.getDate() + n); return isoOf(d); };
+const dayDiff = (a, b) => Math.round((parseISODate(a) - parseISODate(b)) / 86400000);
+const fmtDay = iso => { const d = parseISODate(iso); return d ? fmtMD(d) + '（' + WD[d.getDay()] + '）' : '—'; };
+const sessKey = (s, n) => 'sess:' + s.id + ':' + n;           // この更新で選んだ新しい写真
+const sessOldKey = (s, n) => 'sess:' + s.id + ':old:' + n;    // 差し替える前の写真（取り消し用。更新を終わるまで残す）
+const cardById = id => state.cards.find(c => c.id === id) || null;
+const cardLabel = c => (c.name || '（氏名なし）') + '（' + (c.hospital || '医療機関の記載なし') + '）';
+async function photoByKey(key) {
+  const db = await idb();
+  return reqDone(db.transaction('photos', 'readonly').objectStore('photos').get(key));
+}
+const sessCount = s => ({ n: s.items.length, done: s.items.filter(x => x.status === 'done').length, skip: s.items.filter(x => x.status === 'skip').length, todo: s.items.filter(x => x.status === 'todo').length });
+
+/* ---------- 写真を読み込む（PDFの各ページのいちばん大きい写真・または画像ファイル） ---------- */
+const isJpegBytes = u8 => u8.length > 3 && u8[0] === 0xFF && u8[1] === 0xD8;
+async function fitPhoto(blob, jpeg, o) {
+  const turn = !!(o && (o.rot || o.mirror));
+  if (jpeg && !turn && blob.size <= PHOTO_KEEP_BYTES) return blob;   // ふつうの大きさのJPEGは、手を加えずにそのまま使う
+  try { return await redrawJpeg(blob, o || { rot: 0, mirror: false }, PHOTO_SIDE, 0.85); }
+  catch (e) { if (jpeg && !turn) return blob; throw e; }
+}
+async function readPhotoFiles(files) {
+  const photos = [], notes = { noImage: 0, unsupported: 0, failed: [] };
+  const list = files.slice().sort((a, b) => a.name.localeCompare(b.name, 'ja', { numeric: true }));
+  for (let i = 0; i < list.length; i++) {
+    const f = list[i];
+    setProgress('写真を読み込み中… ' + (i + 1) + ' / ' + list.length + ' 件', i / list.length);
+    await pause();
+    let u8;
+    try { u8 = new Uint8Array(await f.arrayBuffer()); } catch (e) { notes.failed.push(f.name); continue; }
+    const isPdf = (u8.length > 4 && u8[0] === 0x25 && u8[1] === 0x50 && u8[2] === 0x44 && u8[3] === 0x46) || /\.pdf$/i.test(f.name);
+    if (!isPdf) {
+      try { photos.push({ blob: await fitPhoto(new Blob([u8], { type: f.type || 'image/jpeg' }), isJpegBytes(u8), null), src: f.name }); }
+      catch (e) { notes.failed.push(f.name); }
+      continue;
+    }
+    let pdf;
+    try { pdf = await openPdf(u8); } catch (e) { notes.failed.push(f.name); continue; }
+    const pages = pdf.pages(), fontCache = new Map();
+    if (!pages.length) { notes.failed.push(f.name); continue; }
+    for (let p = 0; p < pages.length; p++) {
+      let ex;
+      try { ex = await extractPage(pdf, pages[p], fontCache); } catch (e) { notes.unsupported++; continue; }
+      let ph = null;
+      for (const im of ex.images) if (im.dct && im.ss >= 0 && (!ph || im.w * im.h > ph.w * ph.h)) ph = im;
+      if (!ph) { if (ex.images.length) notes.unsupported++; else notes.noImage++; continue; }
+      try {
+        const blob = await fitPhoto(new Blob([pdf.u8.slice(ph.ss, ph.se)], { type: 'image/jpeg' }), true, orient(ph.m));
+        photos.push({ blob, src: f.name + (pages.length > 1 ? '・' + (p + 1) + 'ページ目' : '') });
+      } catch (e) { notes.unsupported++; }
+      setProgress('写真を読み込み中… ' + (i + 1) + ' / ' + list.length + ' 件（' + (p + 1) + ' / ' + pages.length + ' ページ）', (i + (p + 1) / pages.length) / list.length);
+      if (p % 5 === 4) await pause();
+    }
+  }
+  return { photos, notes, names: list.map(f => f.name) };
+}
+function photoNotes(n) {
+  const a = [];
+  if (n.noImage) a.push('写真が入っていないページ ' + n.noImage + ' ページ');
+  if (n.unsupported) a.push('取り込めない形式の写真 ' + n.unsupported + ' 枚');
+  if (n.failed.length) a.push('読めなかったファイル：' + n.failed.slice(0, 3).join('、') + (n.failed.length > 3 ? ' ほか' : ''));
+  return a.length ? '（' + a.join('／') + 'は、とばしました）' : '';
+}
+async function pickPhotos(files) {
+  if (!state.info || state.loading || state.sess) return;
+  if (typeof DecompressionStream === 'undefined') {
+    showNotice('この端末のブラウザでは読み込めません。iPadはiPadOS 16.4以降のSafari、パソコンはChromeの最新版で開いてください。', 'bad');
+    return;
+  }
+  hideNotice();
+  state.loading = true;
+  $('#progress').hidden = false;
+  setProgress('写真を読み込み中…', 0);
+  let got = null;
+  try { got = await readPhotoFiles(files); } catch (e) { got = null; }
+  state.loading = false; $('#progress').hidden = true;
+  if (!got || !got.photos.length) {
+    showNotice('写真が1枚も見つかりませんでした' + (got ? photoNotes(got.notes) : '') + '。CamScannerのPDF、またはJPEGの画像を選んでください。', 'bad');
+    return;
+  }
+  state.pending = got;
+  $('#dateInfo').textContent = '写真 ' + got.photos.length + ' 枚を読み込みました' + photoNotes(got.notes) + '。';
+  $('#dateIn').value = isoOf(todayMidnight());
+  updateDateDlg();
+  $('#dateDlg').showModal();
+}
+function updateDateDlg() {
+  const v = isoDay($('#dateIn').value), today = isoOf(todayMidnight());
+  $('#dateShow').textContent = v ? fmtYMD(parseISODate(v)) + (v === today ? '　今日' : '　' + relLabel(dayDiff(v, today))) : '日付を選んでください';
+  $('#dateStart').disabled = !v;
+}
+async function beginSession(iso) {
+  const got = state.pending;
+  if (!got || !state.info) return;
+  state.pending = null;
+  const s = {
+    id: 's' + Date.now().toString(36), date: iso, startedAt: nowSec(), names: got.names.slice(0, 20), pos: 0,
+    items: got.photos.map((p, i) => ({ n: i, src: p.src, status: 'todo', cardId: null, prev: null, at: null })),
+  };
+  try {
+    const db = await idb();
+    const tx = db.transaction(['meta', 'photos'], 'readwrite');
+    got.photos.forEach((p, i) => tx.objectStore('photos').put(p.blob, sessKey(s, i)));
+    tx.objectStore('meta').put(s, 'session');
+    await txDone(tx);
+  } catch (e) {
+    showNotice('このiPadに記憶できなかったため、更新を始められませんでした。iPadの空き容量を確かめてください。', 'bad');
+    return;
+  }
+  state.sess = s;
+  openSession();
+}
+async function saveSession() {
+  const db = await idb();
+  const tx = db.transaction('meta', 'readwrite');
+  tx.objectStore('meta').put(state.sess, 'session');
+  await txDone(tx);
+}
+
+/* ---------- 更新の画面（左：写真／右：患者さんを選ぶ・直す） ---------- */
+// ed.single … 写真を使わずに1枚だけ直しているときの、カードの番号（「カードを見る」→「このカードを直す」）
+// ed.mode … 'new'：新しい患者さんのカードを作っているとき／ed.info … 氏名などを直す欄を開いているとき／ed.p … 氏名などの入力中の内容
+const ed = { single: null, cardId: null, visit: null, zoom: false, showOld: false, url: null, seq: 0, listUrls: [], mode: null, info: false, p: null };
+const inSingle = () => ed.single != null;
+const curItem = () => state.sess.items[state.sess.pos];
+const baseDate = () => (inSingle() ? isoOf(todayMidnight()) : state.sess.date);   // 「◯日後」を数え始める日
+function showView(v) {
+  $('#home').hidden = v !== 'home';
+  $('#sess').hidden = v !== 'sess';
+  $('#nmView').hidden = v !== 'nm';
+  window.scrollTo(0, 0);
+}
+function freePhoto() { if (ed.url) { URL.revokeObjectURL(ed.url); ed.url = null; } }
+function resetEd() { ed.cardId = null; ed.visit = null; ed.showOld = false; ed.mode = null; ed.info = false; ed.p = null; ed.drugs = null; }
+// 入力中の薬を控える（「氏名などを直す」の欄を開け閉めしても消えないように）
+const grabDrugs = () => { if ($('#drugRows')) ed.drugs = all('#drugRows .drug-in').map(i => i.value); };
+function openSession() {
+  if (!state.sess) return;
+  hideNotice(); closeDlg(); closeSettings();
+  ed.single = null; resetEd();
+  showView('sess');
+  renderSess();
+}
+function openSingle(id) {
+  const c = cardById(id);
+  if (!c || state.loading) return;
+  hideNotice(); closeDlg(); closeSettings();
+  resetEd();
+  ed.single = id; ed.cardId = id; ed.visit = c.visit;
+  showView('sess');
+  renderSess();
+}
+function leaveSess() {
+  freePhoto();
+  ed.single = null; resetEd();
+  showView('home');
+  renderAll();
+}
+function moveTo(i) {
+  const s = state.sess;
+  s.pos = Math.max(0, Math.min(s.items.length - 1, i));
+  resetEd();
+  saveSession().catch(() => {});
+  renderSess();
+  window.scrollTo(0, 0);
+}
+// 次の「まだ」の写真（今の写真のあとから順に探し、最後まで行ったら最初に戻る）
+function nextTodo() {
+  const s = state.sess, n = s.items.length;
+  for (let k = 1; k <= n; k++) { const i = (s.pos + k) % n; if (s.items[i].status === 'todo' && i !== s.pos) return i; }
+  return -1;
+}
+function renderSess() {
+  const single = inSingle();
+  $('#sessNav').hidden = single;
+  if (single) {
+    const c = cardById(ed.single);
+    $('#sessTitle').textContent = 'カードを直す';
+    $('#sessCount').textContent = c ? cardLabel(c) : '';
+    $('#sessLeave').textContent = 'やめる';
+  } else {
+    const s = state.sess, k = sessCount(s);
+    $('#sessTitle').textContent = fmtDay(s.date) + '来局分の更新';
+    $('#sessCount').textContent = '写真 ' + (s.pos + 1) + ' / ' + k.n + '（更新済み ' + k.done + '・残り ' + k.todo + '）';
+    $('#sessLeave').textContent = '中断する';
+    $('#sessPrev').disabled = s.pos === 0;
+    $('#sessNext').disabled = s.pos === k.n - 1;
+  }
+  renderSessPhoto();
+  renderPanel();
+}
+function renderSessPhoto() {
+  const box = $('#photoScroll'), seq = ++ed.seq, single = inSingle();
+  freePhoto();
+  const it = single ? null : curItem();
+  const card = cardById(single ? ed.single : it.status === 'done' ? it.cardId : ed.cardId);
+  const oldOk = !single && card && ((it.status === 'todo' && card.hasPhoto) || (it.status === 'done' && it.prev && it.prev.hasPhoto));
+  if (!oldOk) ed.showOld = false;
+  let get, label;
+  if (single) { get = card && card.hasPhoto ? savedPhoto(card) : Promise.resolve(null); label = '今のカードの写真'; }
+  else if (ed.showOld) { get = it.status === 'done' ? photoByKey(sessOldKey(state.sess, it.n)) : savedPhoto(card); label = '前の写真（' + (card.name || '氏名なし') + '）'; }
+  else { get = photoByKey(sessKey(state.sess, it.n)); label = '新しい写真（' + it.src + '）'; }
+  $('#photoLabel').textContent = label;
+  $('#btnOld').hidden = !oldOk;
+  $('#btnOld').textContent = ed.showOld ? '新しい写真にもどる' : '前の写真を見る';
+  box.classList.toggle('zoom', ed.zoom);
+  box.classList.toggle('old', ed.showOld);
+  $('#btnZoom').textContent = ed.zoom ? '全体を表示' : '大きく表示';
+  box.innerHTML = '<div class="nophoto">写真を読み込み中…</div>';
+  const none = text => { if (seq === ed.seq) box.innerHTML = '<div class="nophoto">' + esc(text) + '</div>'; };
+  get.then(blob => {
+    if (seq !== ed.seq) return;
+    if (!blob) { none(single ? 'このカードには写真がありません' : '写真を表示できませんでした'); return; }
+    const url = URL.createObjectURL(blob);
+    ed.url = url;
+    const img = new Image();
+    img.alt = label;
+    img.onload = () => { if (seq === ed.seq) { box.innerHTML = ''; box.appendChild(img); } };
+    img.onerror = () => none('写真を表示できませんでした');
+    img.src = url;
+  }).catch(() => none('写真を表示できませんでした'));
+}
+function renderPanel() {
+  if (inSingle()) { renderForm(cardById(ed.single)); return; }
+  const it = curItem(), el = $('#sessPanel');
+  if (it.status === 'done') {
+    const c = cardById(it.cardId);
+    const canUndo = !!c && c.updatedAt === it.at;
+    const created = !!(it.prev && it.prev.created);
+    el.innerHTML = '<div class="done-box"><p class="done-head">' + (created ? '✓ この写真で、新しい患者さんのカードを作りました' : '✓ この写真は、次のカードに入れました') + '</p>' +
+      (c ? '<p class="res-name">' + esc(c.name || '（氏名なし）') + (c.kana ? '<span class="kana">' + esc(c.kana) + '</span>' : '') + '</p><p class="res-sub">' + esc(c.hospital || '医療機関の記載なし') + '</p>' +
+        (created ? '<p>来局予想日：<b>' + esc(c.visit ? fmtYMD(parseISODate(c.visit)) : 'なし') + '</b></p>' :
+        '<p>来局予想日：' + esc(it.prev && it.prev.visit ? fmtDay(it.prev.visit) : 'なし') + ' → <b>' + esc(c.visit ? fmtYMD(parseISODate(c.visit)) : 'なし') + '</b></p>') : '<p>（このカードは、もうありません）</p>') + '</div>' +
+      '<div class="panel-foot">' + (nextTodo() >= 0 ? '<button type="button" class="btn primary big" data-act="next">次の写真へ</button>' : '<button type="button" class="btn primary big" data-act="list">一覧を見る・更新を終わる</button>') +
+      '<button type="button" class="btn" data-act="undo"' + (canUndo ? '' : ' disabled') + '>この更新を取り消す</button></div>' +
+      (canUndo ? '' : '<p class="note">このカードは、そのあとで別の更新をしたため、ここからは取り消せません。</p>');
+  } else if (it.status === 'skip') {
+    el.innerHTML = '<div class="done-box skip"><p class="done-head">この写真は、使わないことにしました</p><p class="note">どのカードにも入れません。更新を終わると、この写真はアプリの中から消えます。</p></div>' +
+      '<div class="panel-foot">' + (nextTodo() >= 0 ? '<button type="button" class="btn primary big" data-act="next">次の写真へ</button>' : '<button type="button" class="btn primary big" data-act="list">一覧を見る・更新を終わる</button>') +
+      '<button type="button" class="btn" data-act="unskip">やっぱり使う</button></div>';
+  } else if (ed.mode === 'new') renderForm(null);
+  else if (ed.cardId != null && cardById(ed.cardId)) renderForm(cardById(ed.cardId));
+  else renderPicker();
+}
+
+/* ---------- 患者さんを選ぶ ---------- */
+function renderPicker() {
+  $('#sessPanel').innerHTML = '<h3>この写真の患者さんを選びます</h3>' +
+    '<div class="searchbox"><input id="pickQ" type="search" placeholder="氏名・ふりがな・生年月日" autocomplete="off" enterkeyhint="search" aria-label="患者さんを探す"></div>' +
+    '<p class="pick-head" id="pickHead"></p><div class="pick-list" id="pickList"></div>' +
+    '<div class="panel-foot"><button type="button" class="btn" data-act="newCard">＋ 新しい患者さんとして登録</button></div>' +
+    '<div class="panel-foot"><button type="button" class="btn" data-act="later">あとで（次の写真へ）</button><button type="button" class="btn" data-act="skip">この写真は使わない</button></div>';
+  $('#pickQ').addEventListener('input', debounce(renderPickList, 120));
+  renderPickList();
+}
+function renderPickList() {
+  const q = $('#pickQ');
+  if (!q) return;
+  const s = state.sess, terms = parsePatientQuery(q.value.trim());
+  const used = new Set(s.items.filter(x => x.status === 'done').map(x => x.cardId));
+  const row = c => ({ c, d: c.visit ? dayDiff(c.visit, s.date) : null });
+  // 来局した日と、カードの来局予想日が近い順に並べる（その日に来る予定だった患者さんが上に来る）
+  const near = (a, b) => {
+    const x = a.d === null ? 1e9 : Math.abs(a.d), y = b.d === null ? 1e9 : Math.abs(b.d);
+    return x - y || (a.c.kanaKey || a.c.nameKey).localeCompare(b.c.kanaKey || b.c.nameKey, 'ja') || a.c.id - b.c.id;
+  };
+  let rows, head;
+  if (terms.length) {
+    rows = state.cards.filter(c => !c.paused && matchPatient(c, terms)).map(row).sort(near);
+    head = rows.length ? rows.length + ' 件（来局予想日が ' + fmtDay(s.date) + ' に近い順）' : '見つかりませんでした。名字だけ、ふりがなの一部だけなど、短くすると見つかることがあります。';
+  } else {
+    rows = state.cards.filter(c => !c.paused && c.visit && !used.has(c.id)).map(row).filter(r => r.d >= -14 && r.d <= 7).sort(near);
+    head = rows.length ? '来局予想日が ' + fmtDay(s.date) + ' に近いカードです。氏名などを入れると、すべてのカードから探せます。' : '氏名・ふりがな・生年月日を入れて探してください。';
+  }
+  $('#pickHead').textContent = head;
+  $('#pickList').innerHTML = rows.slice(0, 40).map(r => {
+    const c = r.c, sub = [c.hospital || '医療機関の記載なし'];
+    if (c.birth) sub.push('生年月日 ' + fmtBirth(c.birth));
+    return '<button type="button" class="pick-row" data-pick="' + c.id + '"><span class="pick-date">' + (c.visit ? esc(fmtDay(c.visit)) : '日付なし') + '</span>' +
+      '<span class="pick-main"><span class="res-name">' + esc(c.name || '（氏名なし）') + (c.kana ? '<span class="kana">' + esc(c.kana) + '</span>' : '') + '</span>' +
+      '<span class="res-sub">' + esc(sub.join('　')) + '</span>' + (used.has(c.id) ? '<span class="tag warn">この更新で更新済み</span>' : '') + '</span></button>';
+  }).join('') + (rows.length > 40 ? '<p class="note">ほか ' + (rows.length - 40) + ' 件。氏名などを入れて、しぼり込んでください。</p>' : '');
+}
+async function pickCard(id) {
+  const c = cardById(id), s = state.sess;
+  if (!c || !s) return;
+  const other = s.items.find(x => x.status === 'done' && x.cardId === id);
+  if (other && !(await ask('この患者さんのカードは、もう更新しています',
+    '「' + cardLabel(c) + '」のカードは、この更新の中で、' + (other.n + 1) + ' 枚目の写真を使って更新済みです。\nこの写真で、もう一度更新しますか？', 'もう一度更新する', false))) return;
+  ed.cardId = id; ed.visit = null; ed.showOld = false;
+  renderSess();
+}
+
+/* ---------- 来局予想日・薬を直す ---------- */
+let drugListCache = { at: -1, html: '' };
+// 薬の名前の候補：すでにカードにある書き方（空白や全角・半角だけが違うものは、いちばん多い書き方にまとめる）
+function drugOptions() {
+  const at = state.info.changedAt || state.info.importedAt;
+  if (drugListCache.at === at) return drugListCache.html;
+  const groups = new Map();
+  for (const c of state.cards) for (const t of c.drugs) {
+    const k = normKey(t);
+    if (!k) continue;
+    let g = groups.get(k);
+    if (!g) groups.set(k, g = { n: 0, forms: new Map() });
+    g.n++; g.forms.set(t, (g.forms.get(t) || 0) + 1);
+  }
+  const html = Array.from(groups.values()).sort((a, b) => b.n - a.n).slice(0, 4000)
+    .map(g => '<option value="' + esc(Array.from(g.forms).sort((a, b) => b[1] - a[1])[0][0]) + '">').join('');
+  drugListCache = { at, html };
+  return html;
+}
+/* ---------- 氏名・ふりがな・生年月日・医療機関（新しい患者さん・直すとき） ---------- */
+const tidy = v => String(v || '').normalize('NFKC').replace(/\s+/g, ' ').trim();
+// 生年月日の入力を読む（カードの読み取りと同じ決まり。和暦・西暦・両方を並べた書き方のどれでも）
+function parseBirthInput(text) {
+  const t = tidy(String(text || '').normalize('NFKC').replace(/[()\[\]]/g, ' '));   // 「1972.03.14（S47.03.14）」のような、かっこつきの書き方も読む
+  if (!t) return { empty: true };
+  const r = takeBirth(t);
+  if (!r || r.rest) return { bad: '生年月日として読み取れません（例：S55.3.27／550327／19800327）' };
+  if (r.mismatch) return { bad: '西暦と和暦が合っていません' };
+  const b = r.birth;
+  if (b.y) { const d = new Date(b.y, b.mm - 1, b.dd); if (d.getMonth() !== b.mm - 1) return { bad: 'ない日付です' }; }
+  return { birth: b };
+}
+// 生年月日を入力欄に入れる形にする（カードの書き方のまま）
+const birthText = b => !b ? '' : (b.src === 'w' || b.src === 'wj') && b.y ? b.y + '.' + pad2(b.mm) + '.' + pad2(b.dd) : (b.era || '') + pad2(b.yy) + '.' + pad2(b.mm) + '.' + pad2(b.dd);
+const pFrom = c => ({ name: c ? c.name : '', kana: c ? c.kana : '', birth: c ? birthText(c.birth) : '', hospital: c ? c.hospital : '', b0: c ? c.birth : null, t0: c ? birthText(c.birth) : '' });
+// 入力中の内容を ed.p に控える（画面を描き直しても消えないように）
+function grabP() {
+  if (!ed.p || !$('#pName')) return;
+  ed.p.name = $('#pName').value; ed.p.kana = $('#pKana').value; ed.p.birth = $('#pBirth').value; ed.p.hospital = $('#pHosp').value;
+}
+function hospOptions() {
+  const n = new Map();
+  for (const c of state.cards) if (c.hospital) n.set(c.hospital, (n.get(c.hospital) || 0) + 1);
+  return Array.from(n).sort((a, b) => b[1] - a[1]).map(([h]) => '<option value="' + esc(h) + '">').join('');
+}
+function pFieldsHtml() {
+  const p = ed.p;
+  return '<div class="pfields">' +
+    '<label>氏名（姓と名の間はスペース）<input id="pName" type="text" autocomplete="off" value="' + esc(p.name) + '"></label>' +
+    '<label>ふりがな<input id="pKana" type="text" autocomplete="off" value="' + esc(p.kana) + '"></label>' +
+    '<label>生年月日（例：S55.3.27／550327／19800327）<input id="pBirth" type="text" autocomplete="off" inputmode="text" value="' + esc(p.birth) + '"><span class="bshow" id="pBirthShow"></span></label>' +
+    '<label>医療機関（大きな病院は科も）<input id="pHosp" type="text" autocomplete="off" list="hospList" value="' + esc(p.hospital) + '"></label>' +
+    '<datalist id="hospList">' + hospOptions() + '</datalist></div>';
+}
+function showBirth() {
+  const el = $('#pBirthShow');
+  if (!el) return;
+  const r = parseBirthInput($('#pBirth').value);
+  el.textContent = r.empty ? '' : r.bad ? r.bad : '→ ' + fmtBirth(r.birth) + (r.birth.y ? '（' + r.birth.y + '年' + r.birth.mm + '月' + r.birth.dd + '日）' : '');
+  el.classList.toggle('bad', !!r.bad);
+}
+// 入力した氏名などを、カードに入れる形にする。読めないときは { msg }
+function readP() {
+  grabP();
+  const p = ed.p, out = { name: tidy(p.name), kana: tidy(p.kana), hospital: tidy(p.hospital), birth: null };
+  if (!out.name) return { msg: '氏名を入れてください。' };
+  if (p.b0 && tidy(p.birth) === tidy(p.t0)) out.birth = p.b0;   // 生年月日を変えていなければ、カードの書き方（和暦・西暦）をそのまま残す
+  else { const r = parseBirthInput(p.birth); if (r.bad) return { msg: '生年月日：' + r.bad }; out.birth = r.birth || null; }
+  return { pat: out };
+}
+const sameKey = (a, b) => normKey(a.name) === normKey(b.name) && normKey(a.hospital) === normKey(b.hospital) &&
+  (a.birth ? pad2(a.birth.yy) + pad2(a.birth.mm) + pad2(a.birth.dd) : '') === (b.birth ? pad2(b.birth.yy) + pad2(b.birth.mm) + pad2(b.birth.dd) : '');
+const patChanged = (c, pat) => pat && (pat.name !== c.name || pat.kana !== c.kana || pat.hospital !== c.hospital || JSON.stringify(pat.birth) !== JSON.stringify(c.birth));
+// 検索欄に入れていた文字を、新しい患者さんの欄に入れておく（ひらがな・カタカナならふりがな、生年月日なら生年月日、それ以外は氏名）
+function pFromQuery(q) {
+  const p = pFrom(null), t = tidy(q);
+  if (!t) return p;
+  if (!parseBirthInput(t).bad) p.birth = t;
+  else if (/^[\p{scx=Hiragana}\p{scx=Katakana}ー ]+$/u.test(t)) p.kana = t;
+  else p.name = t;
+  return p;
+}
+
+function renderForm(c) {
+  const single = inSingle(), base = baseDate(), isNew = ed.mode === 'new';
+  let top;
+  if (isNew) {
+    top = '<div class="pbox-new"><h3>新しい患者さんのカード</h3>' + pFieldsHtml() + '<div class="who-btns"><button type="button" class="btn small" data-act="repick">やめる（患者さんを選ぶ画面へ）</button></div></div>';
+  } else if (ed.info) {
+    top = '<div class="pbox-new"><h3>氏名などを直す</h3>' + pFieldsHtml() +
+      '<p class="note">氏名・生年月日・医療機関を変えると、検索アプリのカレンダーの印は、この患者さんだけ「未作成」に戻ります。</p>' +
+      '<div class="who-btns"><button type="button" class="btn small" data-act="cancelInfo">直すのをやめる</button></div></div>';
+  } else {
+    const sub = [c.hospital || '医療機関の記載なし'];
+    if (c.birth) sub.push('生年月日 ' + fmtBirth(c.birth));
+    top = '<div class="who"><div class="who-main"><div class="res-name">' + esc(c.name || '（氏名なし）') + (c.kana ? '<span class="kana">' + esc(c.kana) + '</span>' : '') + '</div>' +
+      '<div class="res-sub">' + esc(sub.join('　')) + '</div>' +
+      '<div class="who-btns"><button type="button" class="btn small" data-act="editInfo">氏名などを直す</button>' +
+      (single ? '' : '<button type="button" class="btn small" data-act="copyCard">別の医療機関の新しいカードにする</button>') + '</div></div>' +
+      (single ? '' : '<button type="button" class="btn small" data-act="repick">選び直す</button>') + '</div>';
+  }
+  $('#sessPanel').innerHTML = top +
+    '<h4>来局予想日</h4>' +
+    (isNew ? '<p class="old-date">新しいカードです</p>' : '<p class="old-date">' + (single ? '今' : '前') + 'の来局予想日：<b>' + (c.visit ? esc(fmtYMD(parseISODate(c.visit))) : 'なし') + '</b></p>') +
+    '<div class="new-date" id="newDate"></div>' +
+    '<p class="days-cap">' + (single ? '今日' : '来局した日') + '（' + esc(fmtDay(base)) + '）から</p>' +
+    '<div class="days">' + DAY_CHOICES.map(n => '<button type="button" class="day" data-days="' + n + '"><b>' + n + '</b>日後<span>' + esc(fmtMD(parseISODate(addDays(base, n)))) + '</span></button>').join('') + '</div>' +
+    '<div class="date-row"><button type="button" class="btn small" data-nudge="-1">−1日</button><input type="date" id="visitIn" aria-label="来局予想日を日付で選ぶ"><button type="button" class="btn small" data-nudge="1">＋1日</button></div>' +
+    '<h4>薬</h4><div id="drugRows"></div><button type="button" class="btn small" data-act="addDrug">＋ 薬を追加</button>' +
+    '<datalist id="drugList">' + drugOptions() + '</datalist>' +
+    '<p class="form-msg" id="formMsg" hidden></p>' +
+    '<div class="panel-foot"><button type="button" class="btn primary big" data-act="save">' + (single ? '保存する' : '保存して次の写真へ') + '</button>' +
+    (single ? '' : '<button type="button" class="btn" data-act="later">あとで（次の写真へ）</button>') + '</div>';
+  for (const t of (ed.drugs || (c ? c.drugs : []))) addDrugRow(t, false);
+  if (isNew && !(c && c.drugs.length)) addDrugRow('', false);
+  if ($('#pBirth')) { $('#pBirth').addEventListener('input', showBirth); showBirth(); }
+  updateDateUI();
+}
+function addDrugRow(text, focus) {
+  const row = document.createElement('div'); row.className = 'drug-row';
+  const inp = document.createElement('input');
+  inp.type = 'text'; inp.className = 'drug-in'; inp.value = text; inp.placeholder = '薬の名前';
+  inp.setAttribute('list', 'drugList'); inp.setAttribute('autocomplete', 'off'); inp.setAttribute('aria-label', '薬の名前');
+  const del = document.createElement('button');
+  del.type = 'button'; del.className = 'btn small'; del.textContent = '削除'; del.dataset.act = 'delDrug';
+  row.append(inp, del);
+  $('#drugRows').appendChild(row);
+  if (focus) inp.focus();
+}
+function updateDateUI() {
+  const el = $('#newDate');
+  if (!el) return;
+  const base = baseDate();
+  if (ed.visit) {
+    const n = dayDiff(ed.visit, base);
+    el.innerHTML = '<b>' + esc(fmtYMD(parseISODate(ed.visit))) + '</b><span>' + (n > 0 ? n + '日後' : n === 0 ? '同じ日' : (-n) + '日前') + '</span>';
+  } else el.textContent = '下の日数か、日付を選んでください';
+  el.classList.toggle('none', !ed.visit);
+  for (const b of all('#sessPanel .day')) b.classList.toggle('on', !!ed.visit && addDays(base, +b.dataset.days) === ed.visit);
+  const inp = $('#visitIn');
+  if (inp && inp.value !== (ed.visit || '')) inp.value = ed.visit || '';
+}
+function formMsg(t) { const m = $('#formMsg'); if (m) { m.textContent = t; m.hidden = !t; } }
+
+async function saveForm() {
+  if (state.loading) return;
+  const single = inSingle(), isNew = ed.mode === 'new', c = isNew ? null : cardById(ed.cardId);
+  if (!isNew && !c) return;
+  const drugs = all('#drugRows .drug-in').map(i => i.value.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  let pat = null;
+  if (isNew || ed.info) {
+    const r = readP();
+    if (r.msg) { formMsg(r.msg); return; }
+    pat = r.pat;
+  }
+  if (!ed.visit) { formMsg('来局予想日を選んでください。'); return; }
+  formMsg('');
+  if (single && ed.visit === c.visit && JSON.stringify(drugs) === JSON.stringify(c.drugs) && !patChanged(c, pat)) { leaveSess(); showNotice('変更はありませんでした。', 'ok'); return; }
+  // 氏名などを入れた・直したとき：空の項目と、同じ患者さん・医療機関のカードがないかを確かめる
+  if (pat && (isNew || patChanged(c, pat))) {
+    const empty = [!pat.kana && 'ふりがな', !pat.birth && '生年月日', !pat.hospital && '医療機関'].filter(Boolean);
+    if (empty.length && !(await ask(empty.join('・') + 'が入っていません', empty.join('・') + 'が空のまま保存します。\n検索アプリで探すときや、同じ患者さんを見分けるときに使うので、わかる場合は入れてください。', 'このまま保存する', false))) return;
+    const twin = state.cards.find(x => x !== c && !x.paused && sameKey(x, pat));
+    if (twin && !(await ask('同じ患者さん・医療機関のカードがあります',
+      '「' + cardLabel(twin) + '」（生年月日 ' + (twin.birth ? fmtBirth(twin.birth) : 'なし') + '・来局予想日 ' + (twin.visit ? fmtYMD(parseISODate(twin.visit)) : 'なし') + '）のカードが、すでにあります。\n' +
+      (isNew ? '同じ患者さんなら「やめる」を押し、患者さんを選ぶ画面でそのカードを選んでください。\n別の患者さんのときだけ、このまま保存してください。' : 'このまま保存すると、同じ患者さん・医療機関のカードが2枚になります。'),
+      'このまま保存する', false))) return;
+  }
+  if (!single && ed.visit <= state.sess.date) {
+    if (!(await ask('来局予想日を確かめてください', '来局予想日（' + fmtYMD(parseISODate(ed.visit)) + '）が、来局した日（' + fmtYMD(parseISODate(state.sess.date)) + '）と同じか、それより前です。\nこのまま保存しますか？', 'このまま保存する', false))) return;
+  } else if (!single && !isNew && ed.visit === c.visit) {
+    if (!(await ask('来局予想日が、前と同じです', '来局予想日（' + fmtYMD(parseISODate(ed.visit)) + '）が、前のカードと同じ日付です。\nこのまま保存しますか？', 'このまま保存する', false))) return;
+  }
+  if (!drugs.length && !(await ask('薬が1つも入っていません', '薬の名前が、1つも入っていません。\nこのまま保存しますか？', 'このまま保存する', false))) return;
+  state.loading = true;
+  let made = null;
+  try {
+    if (isNew) made = await createItem(drugs, pat);
+    else if (single) await saveSingle(c, drugs, pat);
+    else await saveItem(c, drugs, pat);
+  } catch (e) { state.loading = false; formMsg('保存できませんでした。もう一度試してください。'); return; }
+  state.loading = false;
+  if (single) { leaveSess(); showNotice('「' + (c.name || '氏名なし') + '」のカードを直しました。', 'ok'); return; }
+  if (made) showNotice('「' + made.name + '」さんの新しいカードを作りました（カードの番号 ' + made.id + '）。', 'ok');
+  const nx = nextTodo();
+  if (nx >= 0) moveTo(nx);
+  else { resetEd(); renderSess(); openList(); }
+}
+const PAT_KEYS = ['name', 'kana', 'birth', 'hospital'];
+// 写真つきの更新：カード・写真の差し替え・前の写真の控え・更新の途中の状態を、1回の処理で記憶する（途中で止まっても半端にならない）
+async function saveItem(c, drugs, pat) {
+  const s = state.sess, it = curItem(), now = editTime(c);
+  const [newBlob, oldBlob] = await Promise.all([photoByKey(sessKey(s, it.n)), c.hasPhoto ? savedPhoto(c) : Promise.resolve(null)]);
+  if (!newBlob) throw new Error('nophoto');
+  const prev = { visit: c.visit, drugs: c.drugs.slice(), hasPhoto: c.hasPhoto && !!oldBlob, updatedAt: c.updatedAt };
+  if (patChanged(c, pat)) for (const k of PAT_KEYS) prev[k] = c[k];   // 氏名などを直したときは、取り消し用に前の内容も控える
+  const rec = Object.assign(toRecord(c), pat || {}, { visit: ed.visit, drugs, hasPhoto: true, updatedAt: now });
+  const s2 = JSON.parse(JSON.stringify(s));
+  Object.assign(s2.items[s.pos], { status: 'done', cardId: c.id, prev, at: now });
+  const info2 = Object.assign({}, state.info, { changedAt: now });
+  const db = await idb();
+  const tx = db.transaction(['meta', 'cards', 'photos'], 'readwrite');
+  const ph = tx.objectStore('photos');
+  if (oldBlob) ph.put(oldBlob, sessOldKey(s, it.n));
+  ph.put(newBlob, photoKey(state.info.gen, c.id));
+  tx.objectStore('cards').put(rec);
+  tx.objectStore('meta').put(s2, 'session');
+  tx.objectStore('meta').put(info2, 'info');
+  await txDone(tx);
+  Object.assign(c, rec); derive(c); computeDup(state.cards);
+  state.sess = s2; state.info = info2;
+}
+// 新しい患者さんのカードを作る（番号は次の番号。写真は今の写真）
+async function createItem(drugs, pat) {
+  const s = state.sess, it = curItem(), id = state.info.nextId;
+  const now = Math.max(nowSec(), ((state.info && state.info.lastExportAt) || 0) + 1000);
+  const newBlob = await photoByKey(sessKey(s, it.n));
+  if (!newBlob) throw new Error('nophoto');
+  const rec = { id, name: pat.name, kana: pat.kana, birth: pat.birth, hospital: pat.hospital, visit: ed.visit, drugs, hasPhoto: true, updatedAt: now, paused: false, imp: null };
+  const s2 = JSON.parse(JSON.stringify(s));
+  Object.assign(s2.items[s.pos], { status: 'done', cardId: id, prev: { created: true }, at: now });
+  const info2 = Object.assign({}, state.info, { changedAt: now, nextId: id + 1 });
+  const db = await idb();
+  const tx = db.transaction(['meta', 'cards', 'photos'], 'readwrite');
+  tx.objectStore('photos').put(newBlob, photoKey(state.info.gen, id));
+  tx.objectStore('cards').put(rec);
+  tx.objectStore('meta').put(s2, 'session');
+  tx.objectStore('meta').put(info2, 'info');
+  await txDone(tx);
+  const c = derive(Object.assign({}, rec));
+  state.cards.push(c); computeDup(state.cards);
+  state.sess = s2; state.info = info2;
+  return c;
+}
+async function saveSingle(c, drugs, pat) {
+  const now = editTime(c);
+  const rec = Object.assign(toRecord(c), pat || {}, { visit: ed.visit, drugs, updatedAt: now });
+  const info2 = Object.assign({}, state.info, { changedAt: now });
+  const db = await idb();
+  const tx = db.transaction(['meta', 'cards'], 'readwrite');
+  tx.objectStore('cards').put(rec);
+  tx.objectStore('meta').put(info2, 'info');
+  await txDone(tx);
+  Object.assign(c, rec); derive(c); computeDup(state.cards);
+  state.info = info2;
+}
+// 取り消し：カードの内容と写真を、この写真を入れる前に戻す（新しく作ったカードは消す）
+async function undoItem() {
+  const s = state.sess, it = curItem(), c = cardById(it.cardId);
+  if (state.loading || !c || it.status !== 'done' || c.updatedAt !== it.at) return;
+  const created = !!(it.prev && it.prev.created);
+  if (!(await ask(created ? 'この新しいカードを取り消しますか？' : 'この更新を取り消しますか？',
+    created ? '「' + cardLabel(c) + '」の新しいカードを消します。写真は、どのカードにも入っていない状態に戻ります。'
+      : '「' + cardLabel(c) + '」のカードを、この写真を入れる前の内容（来局予想日・薬・写真' + (it.prev.name !== undefined ? '・氏名など' : '') + '）に戻します。', '取り消す', false))) return;
+  state.loading = true;
+  try {
+    const s2 = JSON.parse(JSON.stringify(s));
+    Object.assign(s2.items[s.pos], { status: 'todo', cardId: null, prev: null, at: null });
+    const info2 = Object.assign({}, state.info, { changedAt: nowSec() });
+    const db = await idb();
+    if (created) {
+      const tx = db.transaction(['meta', 'cards', 'photos'], 'readwrite');
+      tx.objectStore('photos').delete(photoKey(state.info.gen, c.id));
+      tx.objectStore('cards').delete(c.id);
+      tx.objectStore('meta').put(s2, 'session');
+      tx.objectStore('meta').put(info2, 'info');
+      await txDone(tx);
+      state.cards = state.cards.filter(x => x !== c); computeDup(state.cards);
+    } else {
+      const oldBlob = it.prev.hasPhoto ? await photoByKey(sessOldKey(s, it.n)) : null;
+      if (it.prev.hasPhoto && !oldBlob) throw new Error('nophoto');
+      const back = { visit: it.prev.visit, drugs: it.prev.drugs.slice(), hasPhoto: it.prev.hasPhoto, updatedAt: it.prev.updatedAt };
+      for (const k of PAT_KEYS) if (it.prev[k] !== undefined) back[k] = it.prev[k];
+      const rec = Object.assign(toRecord(c), back);
+      const tx = db.transaction(['meta', 'cards', 'photos'], 'readwrite');
+      const ph = tx.objectStore('photos');
+      if (oldBlob) ph.put(oldBlob, photoKey(state.info.gen, c.id)); else ph.delete(photoKey(state.info.gen, c.id));
+      ph.delete(sessOldKey(s, it.n));
+      tx.objectStore('cards').put(rec);
+      tx.objectStore('meta').put(s2, 'session');
+      tx.objectStore('meta').put(info2, 'info');
+      await txDone(tx);
+      Object.assign(c, rec); derive(c); computeDup(state.cards);
+    }
+    state.sess = s2; state.info = info2;
+  } catch (e) { state.loading = false; showNotice('取り消せませんでした。もう一度試してください。', 'bad'); return; }
+  state.loading = false;
+  resetEd();
+  renderSess();
+  showNotice(created ? '新しいカードを取り消しました。この写真の患者さんを、選び直してください。' : '取り消しました。この写真の患者さんを、選び直してください。', 'ok');
+}
+async function setSkip(on) {
+  const it = curItem();
+  if ((on && it.status !== 'todo') || (!on && it.status !== 'skip')) return;
+  it.status = on ? 'skip' : 'todo';
+  try { await saveSession(); } catch (e) { /* 記憶できなくても、画面の上では続けられる */ }
+  resetEd();
+  if (on && nextTodo() >= 0) moveTo(nextTodo()); else renderSess();
+}
+
+/* ---------- 写真の一覧・更新を終わる ---------- */
+function closeList() { const d = $('#listDlg'); if (d.open) d.close(); }
+function openList() {
+  const s = state.sess;
+  if (!s) return;
+  const k = sessCount(s);
+  $('#listSummary').innerHTML = (k.todo === 0 ? '<b class="ok">すべての写真が終わりました。</b>「更新を終わる」を押してください。<br>' : '') +
+    esc('写真 ' + k.n + ' 枚：更新済み ' + k.done + ' 枚' + (k.skip ? '／使わない ' + k.skip + ' 枚' : '') + '／残り ' + k.todo + ' 枚');
+  $('#listGrid').innerHTML = s.items.map(it => {
+    const c = it.status === 'done' ? cardById(it.cardId) : null;
+    const label = it.status === 'done' ? (c ? c.name || '（氏名なし）' : '更新済み') : it.status === 'skip' ? '使わない' : 'まだ';
+    return '<button type="button" class="li ' + it.status + (it.n === s.pos ? ' cur' : '') + '" data-go="' + it.n + '"><span class="li-img" data-thumb="' + it.n + '"></span><span class="li-no">' + (it.n + 1) + '</span><span class="li-st">' + esc(label) + '</span></button>';
+  }).join('');
+  for (const it of s.items) {
+    photoByKey(sessKey(s, it.n)).then(blob => {
+      const box = $('#listGrid [data-thumb="' + it.n + '"]');
+      if (!blob || !box || !$('#listDlg').open) return;
+      const url = URL.createObjectURL(blob);
+      ed.listUrls.push(url);
+      const img = new Image(); img.alt = ''; img.src = url;
+      box.appendChild(img);
+    }).catch(() => {});
+  }
+  if (!$('#listDlg').open) $('#listDlg').showModal();
+}
+async function finishSession() {
+  const s = state.sess;
+  if (!s || state.loading) return;
+  const k = sessCount(s);
+  if (k.todo && !(await ask('まだ更新していない写真が ' + k.todo + ' 枚あります',
+    '更新を終わると、まだカードに入れていない写真 ' + k.todo + ' 枚は、このアプリの中から消えます（元のPDFは「ファイル」に残っています）。\n更新済みの ' + k.done + ' 枚は、そのまま残ります。', '更新を終わる', true))) return;
+  const cur = state.info.updatedThrough;
+  let through = cur;
+  if (k.done && (!cur || s.date > cur)) {
+    if (await ask('「' + fmtDay(s.date) + '来局分まで更新済み」にしますか？',
+      fmtYMD(parseISODate(s.date)) + ' に来局した患者さんのカードを、すべて更新し終えたときは「はい」を選んでください。\nまだ残っているときは「今は変えない」を選びます。あとから、設定で直せます。' + (cur ? '\n\n今の日付：' + fmtYMD(parseISODate(cur)) : ''),
+      'はい（更新済みにする）', false, '今は変えない')) through = s.date;
+  }
+  state.loading = true;
+  try {
+    const info2 = Object.assign({}, state.info, { updatedThrough: through });
+    const db = await idb();
+    const tx = db.transaction(['meta', 'photos'], 'readwrite');
+    const rq = tx.objectStore('photos').openCursor();
+    rq.onsuccess = () => { const c = rq.result; if (!c) return; if (String(c.key).startsWith('sess:')) c.delete(); c.continue(); };
+    tx.objectStore('meta').delete('session');
+    tx.objectStore('meta').put(info2, 'info');
+    await txDone(tx);
+    state.info = info2; state.sess = null;
+  } catch (e) { state.loading = false; showNotice('更新を終われませんでした。もう一度試してください。', 'bad'); return; }
+  state.loading = false;
+  closeList();
+  leaveSess();
+  if (k.done) showNotice('更新を終わりました（' + k.done + ' 枚）。検索用iPadへ渡すときは、「全部入りのファイルを書き出す」を押してください。', 'ok');
+  else showNotice('更新を終わりました（カードは変えていません）。', 'ok');
+}
+async function setThrough(iso) {
+  if (!state.info || state.loading) return;
+  state.info.updatedThrough = iso;
+  try { await saveInfo(); } catch (e) { showNotice('記憶できませんでした。もう一度試してください。', 'bad'); return; }
+  renderAll();
+  showNotice(iso ? '「' + fmtDay(iso) + '来局分まで更新済み」にしました。' : '「来局分まで更新済み」の日付を消しました。', 'ok');
+}
+
+function initStage2() {
+  $('#btnPhotos').addEventListener('click', () => { if (state.info && !state.loading && !state.sess) $('#inPhotos').click(); });
+  $('#inPhotos').addEventListener('change', e => { const fs = Array.from(e.target.files); e.target.value = ''; if (fs.length) pickPhotos(fs); });
+  $('#btnResume').addEventListener('click', openSession);
+  $('#btnEndSess').addEventListener('click', finishSession);
+  // 何日の来局分かを選ぶ
+  const dd = $('#dateDlg');
+  const cancelDate = () => { state.pending = null; if (dd.open) dd.close(); };
+  $('#dateIn').addEventListener('input', updateDateDlg);
+  dd.addEventListener('click', e => {
+    const b = e.target.closest('[data-off]');
+    if (b) { $('#dateIn').value = addDays(isoOf(todayMidnight()), +b.dataset.off); updateDateDlg(); }
+    else if (e.target === dd) cancelDate();
+  });
+  dd.addEventListener('cancel', e => { e.preventDefault(); cancelDate(); });
+  $('#dateCancel').addEventListener('click', cancelDate);
+  $('#dateStart').addEventListener('click', () => { const v = isoDay($('#dateIn').value); if (!v) return; dd.close(); beginSession(v); });
+  // 更新の画面
+  $('#sessPrev').addEventListener('click', () => moveTo(state.sess.pos - 1));
+  $('#sessNext').addEventListener('click', () => moveTo(state.sess.pos + 1));
+  $('#sessListBtn').addEventListener('click', openList);
+  $('#sessLeave').addEventListener('click', leaveSess);
+  $('#btnZoom').addEventListener('click', () => { ed.zoom = !ed.zoom; $('#photoScroll').classList.toggle('zoom', ed.zoom); $('#btnZoom').textContent = ed.zoom ? '全体を表示' : '大きく表示'; });
+  $('#btnOld').addEventListener('click', () => { ed.showOld = !ed.showOld; renderSessPhoto(); });
+  $('#sessPanel').addEventListener('click', e => {
+    const pick = e.target.closest('[data-pick]');
+    if (pick) { pickCard(+pick.dataset.pick); return; }
+    const day = e.target.closest('[data-days]');
+    if (day) { ed.visit = addDays(baseDate(), +day.dataset.days); formMsg(''); updateDateUI(); return; }
+    const nudge = e.target.closest('[data-nudge]');
+    if (nudge) { ed.visit = addDays(ed.visit || baseDate(), +nudge.dataset.nudge); formMsg(''); updateDateUI(); return; }
+    const act = e.target.closest('[data-act]');
+    if (!act) return;
+    const a = act.dataset.act;
+    if (a === 'repick') { resetEd(); renderSess(); }
+    else if (a === 'newCard') { const q = $('#pickQ') ? $('#pickQ').value : ''; resetEd(); ed.mode = 'new'; ed.p = pFromQuery(q); renderSess(); const f = $('#pName'); if (f && !ed.p.name) f.focus(); }
+    else if (a === 'copyCard') { const c = cardById(ed.cardId); if (!c) return; resetEd(); ed.mode = 'new'; ed.p = pFrom(c); ed.p.hospital = ''; renderSess(); const f = $('#pHosp'); if (f) f.focus(); }
+    else if (a === 'editInfo') { const c = cardById(ed.cardId); if (!c) return; grabDrugs(); ed.info = true; ed.p = pFrom(c); renderPanel(); }
+    else if (a === 'cancelInfo') { grabDrugs(); ed.info = false; ed.p = null; renderPanel(); }
+    else if (a === 'later' || a === 'next') { const nx = nextTodo(); moveTo(nx >= 0 ? nx : Math.min(state.sess.pos + 1, state.sess.items.length - 1)); }
+    else if (a === 'skip') setSkip(true);
+    else if (a === 'unskip') setSkip(false);
+    else if (a === 'addDrug') addDrugRow('', true);
+    else if (a === 'delDrug') act.closest('.drug-row').remove();
+    else if (a === 'save') saveForm();
+    else if (a === 'undo') undoItem();
+    else if (a === 'list') openList();
+  });
+  $('#sessPanel').addEventListener('input', e => {
+    if (e.target.id !== 'visitIn') return;
+    const v = isoDay(e.target.value);
+    if (v) { ed.visit = v; formMsg(''); updateDateUI(); }
+  });
+  // 写真の一覧
+  const ld = $('#listDlg');
+  $('#listGrid').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { closeList(); moveTo(+b.dataset.go); } });
+  $('#listEnd').addEventListener('click', finishSession);
+  $('#listClose').addEventListener('click', closeList);
+  ld.addEventListener('click', e => { if (e.target === ld) closeList(); });
+  ld.addEventListener('close', () => { for (const u of ed.listUrls) URL.revokeObjectURL(u); ed.listUrls = []; $('#listGrid').innerHTML = ''; });
+  // カードを見る → このカードを直す
+  $('#dlgEdit').addEventListener('click', () => { if (state.dlgCard != null) openSingle(state.dlgCard); });
+  // 設定：「来局分まで更新済み」の日付
+  $('#btnThrough').addEventListener('click', () => { const v = isoDay($('#throughIn').value); if (v) setThrough(v); });
+  $('#btnThroughClear').addEventListener('click', () => setThrough(null));
+}
+
+/* =========================================================
+   14. 薬の名前を正式名称にそろえる（厚生労働省の医薬品供給状況のExcelを使う）
+       master … 供給状況の品目（YJコード・正式名称・製造販売業者・製品区分・出荷対応）。この端末に記憶する
+       names  … 書き方ごとに決めた内容 { map: { 書き方: { yj, name } または { keep: true } }, last: 最後の置き換えの控え }
+   ========================================================= */
+const nm = { master: null, names: { map: {}, last: null }, filter: null, limit: 100, cache: null, open: null, q: '' };
+
+/* ---------- Excel（.xlsx）を読む：ZIPの中の文字の表（sharedStrings）と1枚目のシートを、ライブラリを使わずに読む ---------- */
+function xmlText(s) {
+  return s.replace(/_x000[dD]_/g, '').replace(/&(#x[0-9a-fA-F]+|#\d+|amp|lt|gt|quot|apos);/g, (m, e) =>
+    e === 'amp' ? '&' : e === 'lt' ? '<' : e === 'gt' ? '>' : e === 'quot' ? '"' : e === 'apos' ? "'" :
+    String.fromCodePoint(e[1] === 'x' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10)));
+}
+const colIndex = ref => { let n = 0; for (const ch of ref) { const c = ch.charCodeAt(0); if (c < 65 || c > 90) break; n = n * 26 + c - 64; } return n - 1; };
+async function readXlsxRows(file) {
+  const ents = await listZip(file);
+  const sheets = ents.filter(e => /^xl\/worksheets\/sheet\d+\.xml$/.test(e.name)).sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }));
+  if (!sheets.length) throw new Error('notxlsx');
+  const dec = new TextDecoder('utf-8'), strs = [];
+  const ssEnt = ents.find(e => e.name === 'xl/sharedStrings.xml');
+  if (ssEnt) {
+    const x = dec.decode(await zipEntryBytes(file, ssEnt));
+    const re = /<si>([\s\S]*?)<\/si>|<si\/>/g;
+    let m;
+    while ((m = re.exec(x))) {
+      const inner = (m[1] || '').replace(/<rPh\b[\s\S]*?<\/rPh>/g, '');   // ふりがな（ルビ）の部分は除く
+      let t = '';
+      const rt = /<t\b[^>]*>([\s\S]*?)<\/t>|<t\b[^>]*\/>/g;
+      let k;
+      while ((k = rt.exec(inner))) t += k[1] || '';
+      strs.push(xmlText(t));
+    }
+  }
+  await pause();
+  const x = dec.decode(await zipEntryBytes(file, sheets[0]));
+  const rows = [], rowRe = /<row\b[^>]*>([\s\S]*?)<\/row>/g, cellRe = /<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g;
+  let m;
+  while ((m = rowRe.exec(x))) {
+    const row = [];
+    let c, auto = 0;
+    while ((c = cellRe.exec(m[1]))) {
+      const attrs = c[1], body = c[2] || '';
+      const r = /\br="([A-Z]+)\d+"/.exec(attrs), t = /\bt="([a-zA-Z]+)"/.exec(attrs);
+      const col = r ? colIndex(r[1]) : auto;
+      auto = col + 1;
+      let v = '';
+      if (t && t[1] === 'inlineStr') { let k; const rt = /<t\b[^>]*>([\s\S]*?)<\/t>/g; while ((k = rt.exec(body))) v += xmlText(k[1]); }
+      else {
+        const vv = /<v>([\s\S]*?)<\/v>/.exec(body);
+        if (vv) v = t && t[1] === 's' ? (strs[+vv[1]] || '') : xmlText(vv[1]);
+      }
+      row[col] = v;
+    }
+    rows.push(row);
+  }
+  return rows;
+}
+
+/* ---------- 供給状況のファイルから品目を取り出す ---------- */
+const nfkc = v => String(v || '').normalize('NFKC');
+function masterFromRows(rows) {
+  let h = -1, col = null;
+  for (let i = 0; i < Math.min(rows.length, 30) && h < 0; i++) {
+    const r = (rows[i] || []).map(v => nfkc(v).replace(/\s+/g, ''));
+    const find = w => r.findIndex(v => v && v.includes(w));
+    const yj = find('YJコード'), name = find('品名');
+    if (yj >= 0 && name >= 0) { h = i; col = { yj, name, maker: find('製造販売業者名'), kubun: find('製品区分'), ship: find('出荷対応') }; }
+  }
+  if (h < 0) throw new Error('notmaster');
+  const items = [], seen = new Set();
+  for (let i = h + 1; i < rows.length; i++) {
+    const r = rows[i] || [];
+    const yj = nfkc(r[col.yj]).trim().toUpperCase(), name = nfkc(r[col.name]).replace(/\s+/g, ' ').trim();
+    if (!/^[0-9A-Z]{4,12}$/.test(yj) || !name || seen.has(yj)) continue;   // YJコードは12けた（医療用ガスなどは短い番号）
+    seen.add(yj);
+    const g = j => (j >= 0 ? nfkc(r[j]).replace(/\s+/g, ' ').trim() : '');
+    items.push([yj, name, g(col.maker), g(col.kubun).replace(/^\d+[:：]\s*/, ''), g(col.ship).replace(/^[①-⑳\d]+\s*/, '')]);
+  }
+  if (!items.length) throw new Error('notmaster');
+  return items;
+}
+
+/* ---------- 書き方のそろえ方と、候補の見つけ方 ----------
+   strict … 全角半角・空白・大文字小文字の違いだけを無視
+   loose  … さらに「錠」「カプセル」「mg」を無視し、メーカー（かぎかっこの中）を分ける */
+const strictKey = t => nfkc(t).replace(/\s+/g, '').toUpperCase();
+function looseParts(t) {
+  let s = strictKey(t).replace(/[（(]/g, '(').replace(/[）)]/g, ')');
+  let maker = '';
+  const m = /^(.*)「([^「」]*)」?\s*$/.exec(s) || /^(.*\D)\(([^()]*)\)\s*$/.exec(s);
+  if (m && m[2]) { maker = m[2]; s = m[1]; }
+  const base = s.replace(/錠|カプセル|MG|ΜG|ミリグラム/g, '').replace(/(^|[^\d])\.(\d)/g, '$10.$2');
+  const nums = base.match(/\d+(?:\.\d+)?/g) || [];
+  const words = base.split(/\d+(?:\.\d+)?/).filter(w => w && !/^[.%/×X\-]+$/.test(w));
+  return { base, maker, nums, words, head: base.slice(0, 2) };
+}
+function buildMasterIndex(items) {
+  const byStrict = new Map(), byLoose = new Map(), byHead = new Map(), byYj = new Map(), list = [];
+  for (const it of items) {
+    const o = { yj: it[0], name: it[1], maker: it[2], kubun: it[3], ship: it[4], strict: strictKey(it[1]), lp: looseParts(it[1]) };
+    list.push(o); byYj.set(o.yj, o);
+    if (!byStrict.has(o.strict)) byStrict.set(o.strict, o);
+    const lk = o.lp.base;
+    if (!byLoose.has(lk)) byLoose.set(lk, []);
+    byLoose.get(lk).push(o);
+    if (!byHead.has(o.lp.head)) byHead.set(o.lp.head, []);
+    byHead.get(o.lp.head).push(o);
+  }
+  return { list, byStrict, byLoose, byHead, byYj };
+}
+// 書き方に合う正式名称の候補（点数の高い順）。100：空白などの違いだけ／90：名前・規格・メーカーが同じ／70：メーカーの書き忘れ／50：名前の一部と数字が合う
+function candidatesFor(text) {
+  const M = nm.master;
+  if (!M) return [];
+  const out = new Map(), add = (o, sc) => { if (!out.has(o.yj) || out.get(o.yj).score < sc) out.set(o.yj, { o, score: sc }); };
+  const st = M.byStrict.get(strictKey(text));
+  if (st) add(st, 100);
+  const lp = looseParts(text);
+  for (const o of M.byLoose.get(lp.base) || []) {
+    if (lp.maker && o.lp.maker && strictKey(lp.maker) === strictKey(o.lp.maker)) add(o, 90);
+    else if (!lp.maker && !o.lp.maker) add(o, 90);
+    else if (!lp.maker) add(o, 70);
+    else add(o, 40);
+  }
+  if (lp.words.length && lp.words[0].length >= 2) {
+    for (const o of M.byHead.get(lp.head) || []) {
+      if (out.has(o.yj) || o.lp.nums.join('/') !== lp.nums.join('/')) continue;
+      if (lp.maker && o.lp.maker && strictKey(lp.maker) !== strictKey(o.lp.maker)) continue;
+      let pos = 0, okw = true;
+      for (const w of lp.words) { const i = o.lp.base.indexOf(w, pos); if (i < 0) { okw = false; break; } pos = i + w.length; }
+      if (okw && o.lp.base.startsWith(lp.words[0])) add(o, 50);
+    }
+  }
+  return Array.from(out.values()).sort((a, b) => b.score - a.score || a.o.name.localeCompare(b.o.name, 'ja'));
+}
+// 書き方の状態：done＝正式名称そのもの／decided＝決めた／auto＝自動で1つに決まった／choose＝候補から選ぶ／none＝見つからない／keep＝このままにする／nomaster＝ファイル待ち
+function classify(text) {
+  const m = nm.names.map[text];
+  if (m && m.keep) return { st: 'keep' };
+  if (m && m.yj) return { st: m.name === text ? 'done' : 'decided', to: m };
+  if (!nm.master) return { st: 'nomaster' };
+  const cs = candidatesFor(text);
+  if (cs.length && cs[0].score === 100 && cs[0].o.name === text) return { st: 'done', to: { yj: cs[0].o.yj, name: cs[0].o.name } };
+  const strong = cs.filter(c => c.score >= 90);
+  if (strong.length === 1) return { st: 'auto', to: { yj: strong[0].o.yj, name: strong[0].o.name }, cands: cs };
+  return { st: cs.length ? 'choose' : 'none', cands: cs };
+}
+// カードに出てくる書き方の一覧（使っているカードの枚数つき）と、それぞれの状態
+function nmRowsAll() {
+  if (nm.cache) return nm.cache;
+  const cnt = new Map();
+  for (const c of state.cards) for (const t of new Set(c.drugs)) cnt.set(t, (cnt.get(t) || 0) + 1);
+  const rows = Array.from(cnt, ([text, n]) => Object.assign({ text, n }, classify(text)));
+  rows.sort((a, b) => b.n - a.n || a.text.localeCompare(b.text, 'ja'));
+  nm.cache = rows;
+  return rows;
+}
+const nmDirty = () => { nm.cache = null; };
+// 置き換える先（決めた・自動で決まった、で、今の書き方と違うもの）
+const targetOf = r => ((r.st === 'decided' || r.st === 'auto') && r.to && r.to.name !== r.text ? r.to : null);
+// YJコード（全部入りのファイルに入れる）
+function yjOf(text) {
+  const m = nm.names.map[text];
+  if (m && m.yj) return m.yj;
+  if (nm.master) { const o = nm.master.byStrict.get(strictKey(text)); if (o && o.name === text) return o.yj; }
+  return null;
+}
+
+// 書き出すときの「書き方 → 正式名称」：決めた内容に、ファイルの正式名称そのものの書き方も足す（ファイルを読んでいない端末でもYJコードがわかるように）
+function fullNameMap(cards) {
+  const map = Object.assign({}, nm.names.map);
+  for (const c of cards) for (const t of c.drugs) if (!map[t]) { const yj = yjOf(t); if (yj) map[t] = { yj, name: t }; }
+  return map;
+}
+
+/* ---------- 記憶 ---------- */
+async function nmSaveNames() {
+  const db = await idb();
+  const tx = db.transaction('meta', 'readwrite');
+  tx.objectStore('meta').put(nm.names, 'names');
+  await txDone(tx);
+}
+async function nmLoad() {
+  try {
+    const db = await idb();
+    const tx = db.transaction('meta', 'readonly');
+    const [names, meta] = await Promise.all([reqDone(tx.objectStore('meta').get('names')), reqDone(tx.objectStore('meta').get('masterInfo'))]);
+    if (names && names.map && typeof names.map === 'object') nm.names = { map: names.map, last: names.last || null };
+    nm.masterInfo = meta || null;
+  } catch (e) { /* 何もしない */ }
+}
+async function nmLoadMaster() {
+  if (nm.master || !nm.masterInfo) return;
+  try {
+    const db = await idb();
+    const items = await reqDone(db.transaction('meta', 'readonly').objectStore('meta').get('master'));
+    if (Array.isArray(items) && items.length) { nm.master = buildMasterIndex(items); nmDirty(); }
+  } catch (e) { /* 読めなければ、もう一度ファイルを読み込んでもらう */ }
+}
+async function importMaster(file) {
+  if (typeof DecompressionStream === 'undefined') { showNotice('この端末のブラウザでは読み込めません。iPadはiPadOS 16.4以降のSafari、パソコンはChromeの最新版で開いてください。', 'bad'); return; }
+  state.loading = true;
+  $('#progress').hidden = false;
+  setProgress('医薬品供給状況のファイルを読み込み中…', 0.2);
+  let items;
+  try {
+    const rows = await readXlsxRows(file);
+    setProgress('品目を取り出しています…', 0.7);
+    await pause();
+    items = masterFromRows(rows);
+  } catch (e) {
+    state.loading = false; $('#progress').hidden = true;
+    showNotice(e && e.message === 'notmaster' ? 'このファイルには「YJコード」と「品名」の列が見つかりませんでした。厚生労働省の医薬品供給状況のファイルを選んでください。' : 'Excelのファイル（.xlsx）として読み取れませんでした。', 'bad');
+    return;
+  }
+  const d = dateFromName(file.name, new Date());
+  const info = { name: file.name, at: nowSec(), date: d ? isoOf(d) : null, count: items.length };
+  try {
+    const db = await idb();
+    const tx = db.transaction('meta', 'readwrite');
+    tx.objectStore('meta').put(items, 'master');
+    tx.objectStore('meta').put(info, 'masterInfo');
+    await txDone(tx);
+  } catch (e) { state.loading = false; $('#progress').hidden = true; showNotice('このiPadに記憶できませんでした。iPadの空き容量を確かめてください。', 'bad'); return; }
+  nm.master = buildMasterIndex(items); nm.masterInfo = info; nmDirty(); nm.filter = null; nm.open = null;
+  state.loading = false; $('#progress').hidden = true;
+  renderNames();
+  showNotice('医薬品供給状況のファイルを読み込みました（' + items.length.toLocaleString() + ' 品目）。', 'ok');
+}
+
+/* ---------- 画面 ---------- */
+const NM_LABEL = { choose: '選んでください', none: '見つからない', auto: '自動で決まった', decided: '決めた', keep: 'このまま', done: '正式名称', nomaster: 'ファイル待ち' };
+const NM_ORDER = ['choose', 'none', 'auto', 'decided', 'keep', 'done'];
+async function openNames() {
+  if (!state.info || state.loading) return;
+  hideNotice(); closeDlg(); closeSettings();
+  showView('nm');
+  await nmLoadMaster();
+  renderNames();
+}
+function masterLine(o) {
+  return '<span class="n-meta">' + esc([o.maker, o.kubun].filter(Boolean).join('・')) + '　YJ ' + esc(o.yj) + '</span>' +
+    (o.ship && !/通常出荷/.test(o.ship) ? '<span class="n-tag ship">' + esc(o.ship) + '</span>' : '');
+}
+function nmHomeText() {
+  if (!state.info) return '';
+  if (!nm.masterInfo) return 'まだ医薬品供給状況のファイルを読み込んでいません。';
+  const rows = nm.master ? nmRowsAll() : null;
+  const head = 'ファイル：' + nm.masterInfo.name + '（' + nm.masterInfo.count.toLocaleString() + ' 品目）';
+  if (!rows) return head;
+  const done = rows.filter(r => r.st === 'done').length, need = rows.filter(r => r.st === 'choose' || r.st === 'none').length, ready = rows.filter(targetOf).length;
+  return head + '／薬の書き方 ' + rows.length + ' 種類のうち、正式名称 ' + done + '・置き換え待ち ' + ready + '・選んでください ' + need;
+}
+function renderNames() {
+  const mi = nm.masterInfo;
+  $('#nmMaster').innerHTML = mi ? '<b>' + esc(mi.name) + '</b>（' + mi.count.toLocaleString() + ' 品目' + (mi.date ? '・' + esc(fmtYMD(parseISODate(mi.date))) + ' 版' : '') + '）／' + esc(fmtDT(new Date(mi.at))) + ' に読み込み'
+    : 'まだ読み込んでいません。';
+  const rows = nmRowsAll();
+  const counts = {};
+  for (const r of rows) counts[r.st] = (counts[r.st] || 0) + 1;
+  if (!nm.filter || !(counts[nm.filter] || nm.filter === 'all')) nm.filter = NM_ORDER.find(k => counts[k]) || 'all';
+  const cards = state.cards.length;
+  $('#nmSummary').innerHTML = '<p class="summary">カード ' + cards + ' 枚に出てくる薬の書き方：<b>' + rows.length + ' 種類</b>' +
+    (mi ? '' : '　<span class="n-tag ship">先に、上のファイルを読み込んでください</span>') + '</p>';
+  $('#nmChips').innerHTML = NM_ORDER.concat(['nomaster']).filter(k => counts[k]).map(k =>
+    '<button type="button" class="chip' + (nm.filter === k ? ' on' : '') + ((k === 'choose' || k === 'none') ? ' need' : '') + '" data-nmf="' + k + '">' + NM_LABEL[k] + '<b>' + counts[k] + '</b></button>').join('') +
+    '<button type="button" class="chip' + (nm.filter === 'all' ? ' on' : '') + '" data-nmf="all">すべて<b>' + rows.length + '</b></button>';
+  const list = nm.filter === 'all' ? rows : rows.filter(r => r.st === nm.filter);
+  nm.view = list;
+  let html = list.slice(0, nm.limit).map((r, i) => nmRowHtml(r, i)).join('');
+  if (list.length > nm.limit) html += '<button type="button" class="btn more" data-nmmore="1">さらに表示（残り ' + (list.length - nm.limit) + ' 種類）</button>';
+  if (!list.length) html = '<p class="hint">ここに入る書き方はありません。</p>';
+  $('#nmRows').innerHTML = html;
+  if (nm.open != null && $('#nmQ')) { $('#nmQ').value = nm.q; nmSearchResults(); }
+  const tg = rows.filter(targetOf), ncard = state.cards.filter(c => c.drugs.some(t => tg.some(r => r.text === t))).length;
+  $('#nmFootInfo').textContent = tg.length ? '置き換える書き方：' + tg.length + ' 種類（カード ' + ncard + ' 枚）' : '置き換える書き方はありません';
+  $('#nmApply').disabled = !tg.length;
+  $('#nmUndo').hidden = !(nm.names.last && nm.names.last.changes && nm.names.last.changes.length);
+}
+function nmRowHtml(r, i) {
+  let body = '';
+  const to = r.to && nm.master ? nm.master.byYj.get(r.to.yj) : null;
+  const toLine = (lab) => '<p class="n-to"><span class="arrow">' + lab + '</span><b>' + esc(r.to.name) + '</b></p>' + (to ? '<div>' + masterLine(to) + '</div>' : '<div class="n-meta">YJ ' + esc(r.to.yj) + '</div>');
+  if (r.st === 'done') body = '<p class="n-msg">正式名称です。</p>' + (to ? '<div>' + masterLine(to) + '</div>' : '');
+  else if (r.st === 'auto') body = toLine('→ 自動で決まった：') + '<div class="n-acts"><button type="button" class="btn small" data-nmi="' + i + '" data-nma="change">ほかの候補にする</button><button type="button" class="btn small" data-nmi="' + i + '" data-nma="keep">このままにする</button></div>';
+  else if (r.st === 'decided') body = toLine('→ 決めた：') + '<div class="n-acts"><button type="button" class="btn small" data-nmi="' + i + '" data-nma="reset">決め直す</button></div>';
+  else if (r.st === 'keep') body = '<p class="n-msg">この書き方のままにします（正式名称にしない）。</p><div class="n-acts"><button type="button" class="btn small" data-nmi="' + i + '" data-nma="reset">決め直す</button></div>';
+  else if (r.st === 'nomaster') body = '<p class="n-msg">医薬品供給状況のファイルを読み込むと、候補が出ます。</p>';
+  if (r.st === 'choose' || r.st === 'none' || nm.open === r.text) {
+    const cs = (r.cands || candidatesFor(r.text)).slice(0, 8);
+    body += (cs.length ? '<div class="n-cands">' + cs.map(c => '<button type="button" class="n-cand" data-nmi="' + i + '" data-nmyj="' + c.o.yj + '"><b>' + esc(c.o.name) + '</b><br>' + masterLine(c.o) + '</button>').join('') + '</div>'
+      : '<p class="n-msg">候補が見つかりませんでした。下の欄に名前の一部を入れて探してください。</p>') +
+      (nm.open === r.text ? '<input class="n-search" id="nmQ" type="search" placeholder="名前の一部で探す（例：マンジャロ）" autocomplete="off"><div class="n-cands" id="nmQRes"></div>' : '') +
+      '<div class="n-acts">' + (nm.open === r.text ? '' : '<button type="button" class="btn small" data-nmi="' + i + '" data-nma="search">名前で探す</button>') +
+      '<button type="button" class="btn small" data-nmi="' + i + '" data-nma="keep">このままにする</button>' +
+      (r.st === 'auto' ? '<button type="button" class="btn small" data-nmi="' + i + '" data-nma="close">閉じる</button>' : '') + '</div>';
+  }
+  return '<div class="nrow st-' + r.st + '" data-nmrow="' + i + '"><div class="n-src">' + esc(r.text) + '<span class="cnt">カード ' + r.n + ' 枚</span></div>' + body + '</div>';
+}
+function nmSearchResults() {
+  const box = $('#nmQRes');
+  if (!box || !nm.master) return;
+  const q = looseParts(nm.q).base;
+  if (q.length < 2) { box.innerHTML = '<p class="n-msg">2文字以上入れてください。</p>'; return; }
+  const i = nm.view.findIndex(r => r.text === nm.open);
+  const hits = nm.master.list.filter(o => o.lp.base.includes(q) || o.strict.includes(strictKey(nm.q))).slice(0, 30);
+  box.innerHTML = hits.length ? hits.map(o => '<button type="button" class="n-cand" data-nmi="' + i + '" data-nmyj="' + o.yj + '"><b>' + esc(o.name) + '</b><br>' + masterLine(o) + '</button>').join('') + (hits.length === 30 ? '<p class="n-msg">30件まで表示しています。もう少し長く入れると、しぼり込めます。</p>' : '')
+    : '<p class="n-msg">見つかりませんでした。</p>';
+}
+async function nmDecide(text, val) {
+  if (val) nm.names.map[text] = val; else delete nm.names.map[text];
+  nm.open = null; nmDirty();
+  renderNames();
+  try { await nmSaveNames(); } catch (e) { showNotice('記憶できませんでした。もう一度試してください。', 'bad'); }
+}
+
+/* ---------- 一括で置き換える・元に戻す ---------- */
+async function applyNames() {
+  if (state.loading) return;
+  if (state.sess) { showNotice('写真からの更新の途中です。「更新を終わる」を押してから置き換えてください。', 'warn'); return; }
+  const rows = nmRowsAll(), tg = new Map(rows.filter(targetOf).map(r => [r.text, r.to]));
+  if (!tg.size) return;
+  const changes = [];
+  for (const c of state.cards) {
+    const after = c.drugs.map(t => (tg.has(t) ? tg.get(t).name : t));
+    if (JSON.stringify(after) !== JSON.stringify(c.drugs)) changes.push([c.id, c.drugs.slice(), after]);
+  }
+  if (!(await ask('正式名称に置き換えますか？', '薬の書き方 ' + tg.size + ' 種類を正式名称に置き換えます。変わるカードは ' + changes.length + ' 枚です。\n置き換えたあとでも、「最後の置き換えを元に戻す」で戻せます（そのあとにカードを直していなければ）。', '置き換える', false))) return;
+  state.loading = true;
+  try {
+    const map = Object.assign({}, nm.names.map);
+    for (const [t, to] of tg) { map[t] = { yj: to.yj, name: to.name }; map[to.name] = { yj: to.yj, name: to.name }; }
+    const db = await idb();
+    const tx = db.transaction(['meta', 'cards'], 'readwrite');
+    const cs = tx.objectStore('cards'), recs = [];
+    for (const [id, , after] of changes) {
+      const c = cardById(id), rec = Object.assign(toRecord(c), { drugs: after, updatedAt: editTime(c) });
+      cs.put(rec); recs.push([c, rec]);
+    }
+    const last = { at: nowSec(), changes: recs.map(([c, rec], k) => [c.id, changes[k][1], rec.drugs, rec.updatedAt]) };
+    const names2 = { map, last };
+    const info2 = Object.assign({}, state.info, { changedAt: nowSec() });
+    tx.objectStore('meta').put(names2, 'names');
+    tx.objectStore('meta').put(info2, 'info');
+    await txDone(tx);
+    for (const [c, rec] of recs) { Object.assign(c, rec); derive(c); }
+    computeDup(state.cards);
+    nm.names = names2; state.info = info2; nmDirty(); drugListCache.at = -1;
+  } catch (e) { state.loading = false; showNotice('置き換えられませんでした。もう一度試してください。', 'bad'); return; }
+  state.loading = false;
+  renderNames();
+  showNotice('正式名称に置き換えました（カード ' + changes.length + ' 枚）。検索用iPadへは「全部入りのファイル」を書き出して渡してください。', 'ok');
+}
+async function undoNames() {
+  const last = nm.names.last;
+  if (state.loading || !last || !last.changes || !last.changes.length) return;
+  if (state.sess) { showNotice('写真からの更新の途中です。「更新を終わる」を押してから戻してください。', 'warn'); return; }
+  const back = [], skip = [];
+  for (const [id, before, after, at] of last.changes) {
+    const c = cardById(id);
+    if (c && c.updatedAt === at && JSON.stringify(c.drugs) === JSON.stringify(after)) back.push([c, before]); else if (c) skip.push(c);
+  }
+  if (!(await ask('最後の置き換えを元に戻しますか？', 'カード ' + back.length + ' 枚の薬の名前を、置き換える前の書き方に戻します。' + (skip.length ? '\n置き換えたあとに直したカード ' + skip.length + ' 枚は、そのままにします。' : '') + '\n決めた内容（どの書き方をどの正式名称にするか）は残ります。', '元に戻す', false))) return;
+  state.loading = true;
+  try {
+    const db = await idb();
+    const tx = db.transaction(['meta', 'cards'], 'readwrite');
+    const recs = back.map(([c, before]) => [c, Object.assign(toRecord(c), { drugs: before, updatedAt: editTime(c) })]);
+    for (const [, rec] of recs) tx.objectStore('cards').put(rec);
+    const names2 = { map: nm.names.map, last: null };
+    tx.objectStore('meta').put(names2, 'names');
+    await txDone(tx);
+    for (const [c, rec] of recs) { Object.assign(c, rec); derive(c); }
+    computeDup(state.cards);
+    nm.names = names2; nmDirty(); drugListCache.at = -1;
+  } catch (e) { state.loading = false; showNotice('元に戻せませんでした。もう一度試してください。', 'bad'); return; }
+  state.loading = false;
+  renderNames();
+  showNotice('元に戻しました（カード ' + back.length + ' 枚）。', 'ok');
+}
+
+/* ---------- 書き方の一覧を書き出す（患者さんの情報は入れない） ---------- */
+async function exportNameList() {
+  const rows = nmRowsAll(), d = new Date(nowSec());
+  const lines = ['カードの枚数\t状態\tカードの書き方\t正式名称\tYJコード'];
+  for (const r of rows) lines.push([r.n, NM_LABEL[r.st], r.text, r.to ? r.to.name : '', r.to ? r.to.yj : ''].join('\t'));
+  const name = 'yosei-drug-names-' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '.txt';
+  const file = new File(['﻿' + lines.join('\r\n') + '\r\n'], name, { type: 'text/plain' });
+  if (canShareFile(file)) {
+    try { await navigator.share({ files: [file] }); } catch (e) { if (!e || e.name !== 'AbortError') showNotice('共有できませんでした。', 'warn'); }
+    return;
+  }
+  const url = URL.createObjectURL(file), a = document.createElement('a');
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  showNotice('書き方の一覧を書き出しました（' + name + '）。患者さんの情報は入っていません。', 'ok');
+}
+
+function initNames() {
+  $('#btnNames').addEventListener('click', openNames);
+  $('#nmBack').addEventListener('click', () => { showView('home'); renderAll(); });
+  $('#btnMaster').addEventListener('click', () => $('#inMaster').click());
+  $('#inMaster').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) importMaster(f); });
+  $('#nmApply').addEventListener('click', applyNames);
+  $('#nmUndo').addEventListener('click', undoNames);
+  $('#nmList').addEventListener('click', exportNameList);
+  $('#nmView').addEventListener('input', debounce(() => { const q = $('#nmQ'); if (q) { nm.q = q.value; nmSearchResults(); } }, 200));
+  $('#nmView').addEventListener('click', e => {
+    const f = e.target.closest('[data-nmf]');
+    if (f) { nm.filter = f.dataset.nmf; nm.limit = 100; nm.open = null; renderNames(); window.scrollTo(0, 0); return; }
+    if (e.target.closest('[data-nmmore]')) { nm.limit += 100; renderNames(); return; }
+    const b = e.target.closest('[data-nmi]');
+    if (!b) return;
+    const r = nm.view[+b.dataset.nmi];
+    if (!r) return;
+    if (b.dataset.nmyj) {
+      const o = nm.master && nm.master.byYj.get(b.dataset.nmyj);
+      if (o) nmDecide(r.text, { yj: o.yj, name: o.name });
+      return;
+    }
+    const a = b.dataset.nma;
+    if (a === 'keep') nmDecide(r.text, { keep: true });
+    else if (a === 'reset') nmDecide(r.text, null);
+    else if (a === 'change' || a === 'search') { nm.open = r.text; nm.q = ''; renderNames(); const q = $('#nmQ'); if (q && a === 'search') q.focus(); }
+    else if (a === 'close') { nm.open = null; renderNames(); }
+  });
 }
 
 /* =========================================================
@@ -2148,7 +3586,7 @@ function init() {
       'すべて消す', true))) return;
     closeDlg(); closeSettings();
     try { await clearSaved(); } catch (e) { showNotice('消せませんでした。もう一度試してください。', 'bad'); return; }
-    state.cards = []; state.info = null; state.exp = null;
+    state.cards = []; state.info = null; state.exp = null; state.sess = null; state.pending = null;
     $('#qPatient').value = '';
     renderAll();
     showNotice('このiPadから消しました。', 'ok');
@@ -2201,10 +3639,14 @@ function init() {
   $('#dlg').addEventListener('click', e => { if (e.target === $('#dlg')) closeDlg(); });
   $('#dlg').addEventListener('close', () => { if (state.photoUrl) { URL.revokeObjectURL(state.photoUrl); state.photoUrl = null; } $('#dlgPhoto').innerHTML = ''; });
 
+  initStage2();
+  initNames();
   renderAll();
   // 前回このiPadに記憶した内容があれば、すぐに使えるようにする
-  restoreSaved().then(ok => {
-    if (ok) renderAll();
+  Promise.all([restoreSaved(), nmLoad()]).then(([ok]) => {
+    if (ok || nm.masterInfo) renderAll();
+    // 医薬品供給状況のファイルは少し大きいので、画面が出たあとで読み出す
+    nmLoadMaster().then(() => { if (nm.master && state.info) { nmDirty(); $('#nmHome').textContent = nmHomeText(); } });
     let from = null;
     try { from = sessionStorage.getItem(UPDATE_KEY); sessionStorage.removeItem(UPDATE_KEY); } catch (e) { /* 何もしない */ }
     if (from && from !== APP_VERSION) showNotice('新しい版（' + APP_VERSION + '）に更新しました。', 'ok');
