@@ -45,6 +45,10 @@
 .pz-box p{margin:0 0 6px}
 .pz-box label{display:block;margin:8px 0;font-size:16px}
 .pz-box input[type=date],.pz-box input[type=text]{display:block;width:100%;max-width:420px;font:inherit;font-size:17px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-top:4px;background:#fff}
+.pz-msg{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:17px;font-weight:700}
+.pz-msg.ok{background:var(--ok-bg);color:var(--ok-ink)}
+.pz-msg.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.pz-msg.bad{background:var(--danger-bg);color:var(--danger-ink)}
 .pz-due{margin-top:12px;border:1px solid #e7c79c;background:var(--warn-bg);border-radius:10px;padding:10px 12px}
 .pz-due p{margin:0 0 8px}
 .pz-fy{margin:16px 0 6px;font-size:19px}
@@ -616,7 +620,7 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
 
 <script>
 'use strict';
-const APP_VERSION = 'v2026.12.14-5';
+const APP_VERSION = 'v2026.12.14-6';
 
 /* 文字の変換表：Adobe-Japan1 の文字番号（CID）→ Unicode。
    出典：Adobe "mapping-resources-pdf" Adobe-Japan1-UCS2 (Version 10.002)。異体字セレクタは除去済み。
@@ -3956,6 +3960,16 @@ function initPk() {
 const PZ_JSON = 'yosei-kyushi.json', PZ_MEMO_MAX = 60;
 const pz = { formId: null, arch: null, urls: [] };
 const todayISO = () => isoOf(todayMidnight());
+// お知らせ：カードの画面や一覧（重ねて開く画面）が開いていると、ふだんのお知らせはその下に隠れて見えない。
+// そのときは、開いている画面の中にお知らせを出す
+function pzMsg(text, kind) {
+  const el = $('#dlg').open ? $('#pzMsg') : $('#pzDlg').open ? $('#pzListMsg') : null;
+  if (!el) { showNotice(text, kind); return; }
+  el.textContent = text;
+  el.className = 'pz-msg ' + (kind || 'ok');
+  el.hidden = false;
+  try { el.scrollIntoView({ block: 'nearest' }); } catch (e) { /* 古いブラウザ */ }
+}
 // 年度（4月始まり）・令和の表記
 const fyOf = iso => { const d = parseISODate(iso); return d ? (d.getMonth() >= 3 ? d.getFullYear() : d.getFullYear() - 1) : null; };
 const eraYear = y => (y >= 2019 ? 'R' + (y - 2018) : 'H' + (y - 1988));
@@ -3986,7 +4000,8 @@ function renderPzHome() {
 }
 
 /* ---------- カードの画面の中：休止にする・再開する ---------- */
-function pzCardHtml(c) {
+function pzCardHtml(c) { return '<p class="pz-msg" id="pzMsg" role="status" hidden></p>' + pzCardBody(c); }
+function pzCardBody(c) {
   if (pz.formId === c.id) {
     return '<div class="pz-box"><h4 style="margin-top:0">' + (c.paused ? 'やめた日・メモを直す' : 'この予製をやめる（休止にする）') + '</h4>' +
       '<label>やめると決めた日<input type="date" id="pzDate" value="' + esc(c.pausedOn || todayISO()) + '" max="' + todayISO() + '"></label>' +
@@ -4020,27 +4035,26 @@ async function pzWrite(c, patch, msg) {
   renderAll();
   if ($('#pzDlg').open && !pz.arch) renderPzList();
   openCard(c.id);
-  showNotice(msg, 'ok');
+  pzMsg(msg, 'ok');
 }
 async function pzAct(a) {
   const c = cardById(state.dlgCard);
   if (!c || state.loading) return;
-  if (a !== 'cancel' && state.sess) { showNotice('写真からの更新の途中です。「更新を終わる」を押してから、休止・再開をしてください。', 'warn'); return; }
   if (a === 'stop' || a === 'edit') { pz.formId = c.id; openCard(c.id); const d = $('#pzDate'); if (d) d.focus(); return; }
   if (a === 'cancel') { pz.formId = null; openCard(c.id); return; }
   if (a === 'save') {
     const day = $('#pzDate').value, memo = $('#pzMemo').value.replace(/\s+/g, ' ').trim().slice(0, PZ_MEMO_MAX);
-    if (!parseISODate(day) || isoOf(parseISODate(day)) !== day) { showNotice('やめると決めた日を選んでください。', 'warn'); return; }
-    if (day > todayISO()) { showNotice('やめると決めた日に、明日より先の日付は選べません。', 'warn'); return; }
+    if (!parseISODate(day) || isoOf(parseISODate(day)) !== day) { pzMsg('やめると決めた日を選んでください。', 'warn'); return; }
+    if (day > todayISO()) { pzMsg('やめると決めた日に、明日より先の日付は選べません。', 'warn'); return; }
     const first = !c.paused;
     try { await pzWrite(c, { paused: true, pausedOn: day, pauseMemo: memo }, first ? '「' + cardLabel(c) + '」を休止にしました。' : 'やめた日・メモを直しました。'); }
-    catch (e) { showNotice('保存できませんでした。もう一度試してください。', 'bad'); }
+    catch (e) { pzMsg('保存できませんでした。もう一度試してください。', 'bad'); }
     return;
   }
   if (a === 'resume') {
     if (!(await ask('予製を再開しますか？', '「' + cardLabel(c) + '」の休止を解いて、ふだんのカードに戻します。やめた日とメモは消えます。\n来局予想日と薬は、休止にしたときのままです。写真からの更新で直してください。', '再開する', false))) return;
     try { await pzWrite(c, { paused: false, pausedOn: null, pauseMemo: '' }, '「' + cardLabel(c) + '」を再開しました。'); }
-    catch (e) { showNotice('保存できませんでした。もう一度試してください。', 'bad'); }
+    catch (e) { pzMsg('保存できませんでした。もう一度試してください。', 'bad'); }
   }
 }
 
@@ -4069,7 +4083,7 @@ function renderPzList() {
   const list = pzCards(), byFy = new Map();
   for (const c of list) { const fy = fyOf(c.pausedOn); const k = fy == null ? 'none' : fy; if (!byFy.has(k)) byFy.set(k, []); byFy.get(k).push(c); }
   const keys = Array.from(byFy.keys()).sort((a, b) => (a === 'none' ? 1 : b === 'none' ? -1 : b - a));
-  let html = list.length ? '<p class="list-sum">休止中 <b>' + list.length + ' 枚</b>。紙のカードと同じように、やめると決めた月ごとに並べています。</p>' : '<p>休止中のカードはありません。休止にするときは、カードを開いて「この予製をやめる（休止にする）」を押します。</p>';
+  let html = '<p class="pz-msg" id="pzListMsg" role="status" hidden></p>' + (list.length ? '<p class="list-sum">休止中 <b>' + list.length + ' 枚</b>。紙のカードと同じように、やめると決めた月ごとに並べています。</p>' : '<p>休止中のカードはありません。休止にするときは、カードを開いて「この予製をやめる（休止にする）」を押します。</p>');
   for (const k of keys) {
     const g = byFy.get(k);
     if (k === 'none') { html += '<h3 class="pz-fy">やめた日の記録がないカード（' + g.length + ' 枚）</h3><p class="pz-fy-note">カードを開いて「やめた日・メモを直す」で日付を入れると、年度に分けられます。</p>'; }
@@ -4096,7 +4110,7 @@ function openPzList() {
 /* ---------- 年度ごとの控えを書き出して、iPadから消す ---------- */
 async function startArchive(fy) {
   if (!state.info || state.loading) return;
-  if (state.sess) { showNotice('写真からの更新の途中です。「更新を終わる」を押してから書き出してください。', 'warn'); return; }
+  if (state.sess) { pzMsg('写真からの更新の途中（中断中も含む）は、控えの書き出しができません。「カードを更新する」の「続きから始める」→「一覧・終わる」→「更新を終わる」を押してから書き出してください。', 'warn'); return; }
   if (!fyDue(fy)) return;
   const cards = pzCards().filter(c => fyOf(c.pausedOn) === fy).sort((a, b) => a.id - b.id);
   if (!cards.length) return;
@@ -4204,7 +4218,7 @@ function renderArchive() {
   const a = pz.arch;
   $('#pzTitle').textContent = '休止カードの控え' + (a.label ? '（' + a.label + '）' : '');
   const idx = new Map(a.cards.map((c, i) => [c, i]));
-  $('#pzBody').innerHTML = '<p class="list-sum">' + esc(a.name) + (a.at ? '（' + fmtYMD(new Date(a.at)) + ' に書き出し）' : '') + '／カード <b>' + a.cards.length + ' 枚</b>。見るだけでは、今のカードは変わりません。</p>' +
+  $('#pzBody').innerHTML = '<p class="pz-msg" id="pzListMsg" role="status" hidden></p><p class="list-sum">' + esc(a.name) + (a.at ? '（' + fmtYMD(new Date(a.at)) + ' に書き出し）' : '') + '／カード <b>' + a.cards.length + ' 枚</b>。見るだけでは、今のカードは変わりません。</p>' +
     pzMonthsHtml(a.cards, c => {
       const i = idx.get(c);
       return '<button type="button" class="btn small" data-archview="' + i + '">見る</button>' +
@@ -4248,10 +4262,10 @@ function openArchCard(i) {
 async function archBack(i) {
   const s = archCard(i);
   if (!s || pz.arch.back.has(i) || state.loading) return;
-  if (!state.info) { showNotice('このiPadにカードがありません。先に、全部入りのファイルから元に戻すか、カードを取り込んでください。', 'warn'); return; }
-  if (state.sess) { showNotice('写真からの更新の途中です。「更新を終わる」を押してから再開してください。', 'warn'); return; }
+  if (!state.info) { pzMsg('このiPadにカードがありません。先に、全部入りのファイルから元に戻すか、カードを取り込んでください。', 'warn'); return; }
+  if (state.sess) { pzMsg('写真からの更新の途中（中断中も含む）は、控えからの再開ができません。「カードを更新する」の「続きから始める」→「一覧・終わる」→「更新を終わる」を押してから再開してください。', 'warn'); return; }
   const same = cardById(s.id);
-  if (same && same.nameKey === s.nameKey && same.birthDigits === s.birthDigits) { showNotice('このカードは、まだこのiPadにあります。「休止中のカード」の一覧から再開してください。', 'warn'); return; }
+  if (same && same.nameKey === s.nameKey && same.birthDigits === s.birthDigits) { pzMsg('このカードは、まだこのiPadにあります。「休止中のカード」の一覧から再開してください。', 'warn'); return; }
   const twin = state.cards.find(x => !x.paused && x.nameKey && x.nameKey === s.nameKey && x.birthDigits === s.birthDigits && x.hospKey === s.hospKey);
   const msg = '「' + cardLabel(s) + '」のカードを、控えのファイルからこのiPadに戻して、ふだんのカードにします。やめた日とメモは消えます。来局予想日と薬は、休止にしたときのままです。' +
     (twin ? '\n\n※ 同じ氏名・生年月日・医療機関のカードが、すでにこのiPadにあります（カードの番号 ' + twin.id + '）。同じ患者さんなら、そちらを使ってください。' : '');
@@ -4276,13 +4290,13 @@ async function archBack(i) {
     state.cards.sort((a, b) => a.id - b.id);
     computeDup(state.cards);
     pz.arch.back.add(i);
-  } catch (e) { state.loading = false; showNotice('戻せませんでした。もう一度試してください。', 'bad'); return; }
+  } catch (e) { state.loading = false; pzMsg('戻せませんでした。もう一度試してください。', 'bad'); return; }
   state.loading = false;
   closeDlg();
   nmDirty();
   renderAll();
   renderArchive();
-  showNotice('「' + cardLabel(s) + '」を再開しました（カードの番号 ' + (same ? state.info.nextId - 1 : s.id) + '）。', 'ok');
+  pzMsg('「' + cardLabel(s) + '」を再開しました（カードの番号 ' + (same ? state.info.nextId - 1 : s.id) + '）。', 'ok');
 }
 function initPz() {
   $('#btnPz').addEventListener('click', openPzList);
