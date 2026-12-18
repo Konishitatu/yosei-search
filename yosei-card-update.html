@@ -49,6 +49,7 @@
 .tag.ok{background:var(--ok-bg);color:var(--ok-ink);font-weight:700}
 .tag.pz{background:#e4e2dc;color:#4a463e;font-weight:700}
 .pz-box{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;background:var(--soft)}
+.dup-box{border-color:#e4a5a0;background:#fff6f5}
 .pz-box.on{background:#ecebe6;border-color:#a9a59b}
 .pz-box p{margin:0 0 6px}
 .pz-box label{display:block;margin:8px 0;font-size:16px}
@@ -96,7 +97,11 @@ h1{font-size:26px;margin:0;letter-spacing:.02em}
 .empty ol{margin:8px 0;padding-left:1.4em}
 .empty li{margin:4px 0}
 .note{color:var(--muted);font-size:16px;margin:8px 0 0}
+#notice{position:fixed;top:8px;left:50%;transform:translateX(-50%);width:min(820px,calc(100% - 20px));z-index:40;pointer-events:none}
+#notice .notice{pointer-events:auto;box-shadow:0 6px 20px rgba(0,0,0,.22);margin:0}
 .notice{border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:17px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;transition:opacity .3s}
+.notice span{white-space:pre-line}
+#dateInfo{white-space:pre-line}
 .notice.warn{background:var(--warn-bg);color:var(--warn-ink)}
 .notice.bad{background:var(--danger-bg);color:var(--danger-ink)}
 .notice.ok{background:var(--ok-bg);color:var(--ok-ink)}
@@ -109,6 +114,11 @@ h1{font-size:26px;margin:0;letter-spacing:.02em}
 .exp-last b{color:var(--ink)}
 .sec-title{font-size:21px;margin:22px 0 8px}
 .searchbox input{width:100%;font:inherit;font-size:21px;padding:12px 14px;border:2px solid #b9b5ab;border-radius:10px;background:#fff;color:var(--ink)}
+/* iPadで、ボタンを素早く2回押したときに画面が拡大されないようにする（指2本で広げる拡大はそのまま使える） */
+html,body,button,input,select,textarea,label,a,.btn{touch-action:manipulation}
+.paste-box{display:flex;gap:8px;align-items:stretch}
+.paste-box input{flex:1 1 auto;min-width:0}
+.paste-box .btn{flex:0 0 auto}
 .searchbox input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-weak)}
 .summary{margin:12px 0 10px;font-size:17px}
 .summary p{margin:4px 0}
@@ -320,6 +330,8 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
 </head>
 <body>
 <div class="band"></div>
+<!-- お知らせ：ふだんの画面だけでなく、更新の画面などでも見えるように、画面の上に浮かせて出す -->
+<div id="notice" aria-live="polite"></div>
 <div class="wrap" id="home">
   <header class="top">
     <div class="title"><h1>予製カード更新</h1><span class="role">編集用</span><span class="ver" id="ver"></span></div>
@@ -334,7 +346,6 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
     <input id="inPhotos" class="vh" type="file" accept="application/pdf,.pdf,image/jpeg,image/png,.jpg,.jpeg,.png" multiple tabindex="-1" aria-hidden="true">
   </header>
   <p class="status" id="status">まだカードを取り込んでいません</p>
-  <div id="notice"></div>
 
   <section class="panel empty" id="empty">
     <h2>はじめに：今の予製カードを取り込みます</h2>
@@ -428,6 +439,7 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
       <li><b>患者さんの選び方</b>：はじめは、来局予想日がその日に近いカードが並びます。氏名・ふりがな・生年月日を入れると、すべてのカードから探せます。</li>
       <li><b>まちがえたとき</b>：「← 前の写真」や「一覧・終わる」でその写真にもどり、「この更新を取り消す」を押すと、そのカードは写真を入れる前の内容にもどります。取り消せるのは「更新を終わる」を押すまでです。</li>
       <li><b>途中でやめるとき</b>：「中断する」を押すと、ふだんの画面にもどります。アプリを閉じても、「続きから始める」で続きができます。全部終わったら「一覧・終わる」→「更新を終わる」を押します。</li>
+      <li><b>写真の氏名で探す</b>：更新の画面で、写真の氏名の部分を指で長押しすると、iPadが文字を読み取って選べるようになります（iPadの「テキスト認識表示」。読み取りはiPadの中だけで行います）。「コピー」を押してから、探す欄の横の「貼り付け」を押すと、その文字で探せます。「様」や改行などは自動で外します。ぴったり合うカードがないときは、読みまちがいを考えて、同じ文字が多い名前を出します。</li>
       <li><b>写真をあとから追加する（取り込んでおく）</b>：更新の途中でも、ふだんの画面の「写真を追加する」（または更新の画面の「一覧・終わる」→「写真を追加する」）で、ほかの日に撮った写真を選べます。何日に来局した分かを選ぶと、今の更新の後ろに追加されます。終わっていない写真はそのまま残ります。「◯日後」のボタンや患者さんの候補は、写真ごとの来局日で数えます。時間があるときに取り込んでおき、あとで「続きから始める」で更新してください。</li>
       <li><b>薬の順番を変える</b>：薬の欄の右の「↑」「↓」で、1つ上・1つ下へ動かせます。新しい薬は一番下に追加されるので、紙のカードで途中の行に書き足したときは、「↑」で同じ位置まで動かしてください。一包化の印も一緒に動きます。</li>
       <li><b>更新の画面の一包化の印</b>：ふだんは印のボタンを閉じて、薬の欄の右に付いている印（一包化・バラ／分割錠）だけを出しています。付けるとき・直すときは、薬の上の「印を付ける」（または「印を直す」）を押すとボタンが開きます。「印のボタンを閉じる」で元に戻ります。</li>
@@ -446,6 +458,7 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
       <li><b>カードを確かめる</b>：氏名・ふりがな・生年月日・医療機関名で探せます。生年月日は、和暦（550327、55.3.27）でも西暦（19800327、1980.3.27）でも探せます。来局予想日（例：12/2）でも探せます。名字と名前の間のスペースは入れなくても大丈夫です。</li>
       <li><b>来局予想日の年</b>：GoodNotesのカードには年が書かれていないため、取り込むときに、PDFを書き出した日にいちばん近い日付として年を付けます（11月に書き出したPDFの「1/25」は、翌年の1月25日）。</li>
       <li><b>読み取り結果の確認</b>：来局予想日・氏名・薬が読み取れなかったカードや、同じ患者さんのカードが2枚あるときは、右上の「設定」の中の「読み取り結果の確認」に一覧で出ます。</li>
+      <li><b>重複したカードを消す</b>：同じ氏名・生年月日・医療機関のカードが2枚以上あると、カードに「同じ患者さん・医療機関のカードが ◯ 枚」の印が付きます（「設定」→「読み取り結果の確認」に一覧が出ます）。カードを開くと、ほかのカードの来局予想日・薬の数・最後に直した日が並ぶので、見比べて、いらないほうで「この重複カードを消す」を押します。カードと写真が消え、元には戻せません。心配なときは、先に「全部入りのファイル」を書き出してください。消せるのは重複の印があるカードだけです。</li>
       <li><b>アプリの更新</b>：新しいファイルをGitHubに上げたあと、右上の「設定」→「最新の版に更新する」を押すと、新しい版に切り替わります。取り込んだ内容はそのまま残ります。</li>
       <li><b>気をつけること</b>：ホーム画面のこのアプリのアイコンを削除すると、中に記憶したカードも消えます。削除する前に、必ず「全部入りのファイル」を書き出して保管してください。</li>
     </ul>
@@ -640,7 +653,7 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
 
 <script>
 'use strict';
-const APP_VERSION = 'v2026.12.17-1';
+const APP_VERSION = 'v2026.12.18-3';
 
 /* 文字の変換表：Adobe-Japan1 の文字番号（CID）→ Unicode。
    出典：Adobe "mapping-resources-pdf" Adobe-Japan1-UCS2 (Version 10.002)。異体字セレクタは除去済み。
@@ -1755,6 +1768,9 @@ function computeDup(cards) {
   for (const g of groups.values()) if (g.length > 1) for (const c of g) c.dup = g.length;
 }
 const cardHasIssue = c => c.issues.length > 0 || c.dup > 1;
+const dupKey = c => c.nameKey + '|' + c.birthDigits + '|' + c.hospKey;
+// 同じ患者さん・医療機関の、ほかのカード（休止中を除く）
+const dupOthers = c => (c.dup > 1 ? state.cards.filter(x => x.id !== c.id && !x.paused && x.nameKey && dupKey(x) === dupKey(c)) : []);
 // 来局予想日（年つき）と、今日から何日後か
 function visitInfo(c, today) {
   const d = parseISODate(c.visit);
@@ -2538,7 +2554,7 @@ function openCard(id) {
     '<dt>カードの番号</dt><dd>' + c.id + '</dd>' +
     '<dt>最後に直した日</dt><dd>' + esc(fmtYMD(new Date(c.updatedAt))) + '</dd>' +
     '<dt>取り込み元</dt><dd>' + esc(c.imp ? whereOf(c) || '—' : 'このアプリで作ったカード') + '</dd></dl>' +
-    pzCardHtml(c) +
+    pzCardHtml(c) + dupBoxHtml(c) +
     (tags ? '<div>' + tags + '</div>' : '') +
     '<h4>カードの薬（' + c.drugs.length + ' 件）</h4>' +
     (c.drugs.length && !c.pk ? '<p><span class="tag pk-u">一包化の印：未設定</span></p>' : '') +
@@ -2610,7 +2626,7 @@ async function fitPhoto(blob, jpeg, o) {
   catch (e) { if (jpeg && !turn) return blob; throw e; }
 }
 async function readPhotoFiles(files) {
-  const photos = [], notes = { noImage: 0, unsupported: 0, failed: [] };
+  const photos = [], notes = { noImage: 0, unsupported: 0, failed: [], empty: [] };
   const list = files.slice().sort((a, b) => a.name.localeCompare(b.name, 'ja', { numeric: true }));
   for (let i = 0; i < list.length; i++) {
     const f = list[i];
@@ -2618,6 +2634,7 @@ async function readPhotoFiles(files) {
     await pause();
     let u8;
     try { u8 = new Uint8Array(await f.arrayBuffer()); } catch (e) { notes.failed.push(f.name); continue; }
+    if (!u8.length) { notes.empty.push(f.name); continue; }   // 中身が空（Dropboxなどのファイルが、まだこのiPadにダウンロードされていないことがある）
     const isPdf = (u8.length > 4 && u8[0] === 0x25 && u8[1] === 0x50 && u8[2] === 0x44 && u8[3] === 0x46) || /\.pdf$/i.test(f.name);
     if (!isPdf) {
       try { photos.push({ blob: await fitPhoto(new Blob([u8], { type: f.type || 'image/jpeg' }), isJpegBytes(u8), null), src: f.name }); }
@@ -2649,10 +2666,14 @@ function photoNotes(n) {
   if (n.noImage) a.push('写真が入っていないページ ' + n.noImage + ' ページ');
   if (n.unsupported) a.push('取り込めない形式の写真 ' + n.unsupported + ' 枚');
   if (n.failed.length) a.push('読めなかったファイル：' + n.failed.slice(0, 3).join('、') + (n.failed.length > 3 ? ' ほか' : ''));
+  if (n.empty && n.empty.length) a.push('中身が空だったファイル：' + n.empty.slice(0, 3).join('、') + (n.empty.length > 3 ? ' ほか' : ''));
   return a.length ? '（' + a.join('／') + 'は、とばしました）' : '';
 }
+// 中身が空のファイルがあったときの案内（Dropboxのファイルは、iPadにダウンロードされるまで中身が空のことがある）
+const EMPTY_HELP = '\n中身が空のファイルは、Dropboxのファイルが、まだこのiPadにダウンロードされていない可能性があります。「ファイル」アプリでそのPDFを一度開いて表示されるのを待つか、「このiPad内」にコピーしてから、もう一度選んでください。';
 async function pickPhotos(files) {
-  if (!state.info || state.loading) return;
+  if (!state.info) return;
+  if (state.loading) { showNotice('前の処理の途中です。終わってから、もう一度選んでください。', 'warn'); return; }
   const adding = !!state.sess;   // 更新の途中なら、今の更新に写真を追加する
   if (typeof DecompressionStream === 'undefined') {
     showNotice('この端末のブラウザでは読み込めません。iPadはiPadOS 16.4以降のSafari、パソコンはChromeの最新版で開いてください。', 'bad');
@@ -2666,7 +2687,7 @@ async function pickPhotos(files) {
   try { got = await readPhotoFiles(files); } catch (e) { got = null; }
   state.loading = false; $('#progress').hidden = true;
   if (!got || !got.photos.length) {
-    showNotice('写真が1枚も見つかりませんでした' + (got ? photoNotes(got.notes) : '') + '。CamScannerのPDF、またはJPEGの画像を選んでください。', 'bad');
+    showNotice('写真が1枚も見つかりませんでした' + (got ? photoNotes(got.notes) : '') + '。CamScannerのPDF、またはJPEGの画像を選んでください。' + (got && got.notes.empty.length ? EMPTY_HELP : ''), 'bad');
     return;
   }
   // 同じ名前のファイルを、もう追加していないか
@@ -2676,7 +2697,7 @@ async function pickPhotos(files) {
   state.pending = got;
   $('#dateTitle').textContent = adding ? '追加する写真は、何日に来局した分ですか？' : '何日に来局した分の写真ですか？';
   $('#dateStart').textContent = adding ? 'この日の分として追加する' : 'この日で始める';
-  $('#dateInfo').textContent = '写真 ' + got.photos.length + ' 枚を読み込みました' + photoNotes(got.notes) + '。' +
+  $('#dateInfo').textContent = '写真 ' + got.photos.length + ' 枚を読み込みました' + photoNotes(got.notes) + '。' + (got.notes.empty.length ? EMPTY_HELP + '\n' : '') +
     (adding ? '今の更新（残り ' + sessCount(state.sess).todo + ' 枚）の後ろに追加します。' : '');
   $('#dateIn').value = isoOf(todayMidnight());
   updateDateDlg();
@@ -2880,12 +2901,54 @@ function renderPanel() {
 /* ---------- 患者さんを選ぶ ---------- */
 function renderPicker() {
   $('#sessPanel').innerHTML = '<h3>この写真の患者さんを選びます</h3>' +
-    '<div class="searchbox"><input id="pickQ" type="search" placeholder="氏名・ふりがな・生年月日" autocomplete="off" enterkeyhint="search" aria-label="患者さんを探す"></div>' +
+    '<div class="searchbox paste-box"><input id="pickQ" type="search" placeholder="氏名・ふりがな・生年月日" autocomplete="off" enterkeyhint="search" aria-label="患者さんを探す">' +
+    '<button type="button" class="btn" id="pickPaste">貼り付け</button></div>' +
+    '<p class="note" style="margin-top:6px">写真の氏名を長押し →「コピー」→「貼り付け」で、写真の文字のまま探せます。</p>' +
     '<p class="pick-head" id="pickHead"></p><div class="pick-list" id="pickList"></div>' +
     '<div class="panel-foot"><button type="button" class="btn" data-act="newCard">＋ 新しい患者さんとして登録</button></div>' +
     '<div class="panel-foot"><button type="button" class="btn" data-act="later">あとで（次の写真へ）</button><button type="button" class="btn" data-act="skip">この写真は使わない</button></div>';
   $('#pickQ').addEventListener('input', debounce(renderPickList, 120));
+  // 貼り付けた文字は、探すのに使わない文字（「様」や改行など）を取ってから入れる
+  $('#pickQ').addEventListener('paste', e => {
+    const t = e.clipboardData && e.clipboardData.getData('text');
+    if (!t) return;
+    e.preventDefault();
+    $('#pickQ').value = cleanPasted(t);
+    renderPickList();
+  });
+  $('#pickPaste').addEventListener('click', pastePick);
   renderPickList();
+}
+// iPadのテキスト認識表示（写真の文字を長押しして「コピー」）で取った文字を、探す言葉にそろえる
+function cleanPasted(t) {
+  return String(t || '').normalize('NFKC')
+    .replace(/(様方|様|殿|さん|ちゃん|くん)(?=\s|$)/g, ' ')       // 名前のあとの「様」など
+    .replace(/(氏名|患者名?|名前|フリガナ|ふりがな)[:：]?/g, ' ')
+    .replace(/[^0-9A-Za-z\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff々〆ヵヶ.\/\-]+/g, ' ')   // 文字・数字・日付の区切り以外は空白に
+    .replace(/\s+/g, ' ').trim().slice(0, 60);
+}
+async function pastePick() {
+  const q = $('#pickQ');
+  if (!q) return;
+  let t = '';
+  try { t = await navigator.clipboard.readText(); } catch (e) { t = ''; }
+  if (!t) { q.focus(); showNotice('貼り付けできませんでした。探す欄を長押しして、「ペースト」を選んでください。', 'warn'); return; }
+  q.value = cleanPasted(t);
+  renderPickList();
+}
+// ぴったり合わないとき：読み取りのまちがい（1〜2文字の違い）を考えて、同じ文字が多いカードを出す
+function similarCards(terms, pool) {
+  const chars = new Set();
+  for (const t of terms) if (t.txt) for (const ch of t.txt) if (/[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff々]/.test(ch)) chars.add(ch);
+  if (chars.size < 2) return [];
+  const need = Math.max(2, Math.ceil(chars.size * 0.5));
+  const out = [];
+  for (const c of pool) {
+    let n = 0;
+    for (const ch of chars) if (c.nameKey.includes(ch) || c.kanaKey.includes(ch)) n++;
+    if (n >= need) out.push({ c, score: n });
+  }
+  return out;
 }
 function renderPickList() {
   const q = $('#pickQ');
@@ -2902,6 +2965,14 @@ function renderPickList() {
   if (terms.length) {
     rows = state.cards.filter(c => !c.paused && matchPatient(c, terms)).map(row).sort(near);
     head = rows.length ? rows.length + ' 件（来局予想日が ' + fmtDay(day) + ' に近い順）' : '見つかりませんでした。名字だけ、ふりがなの一部だけなど、短くすると見つかることがあります。';
+    if (!rows.length) {
+      // 写真の文字の読みまちがいを考えて、同じ文字の多い名前を出す（多い順・同じなら来局予想日が近い順）
+      const sim = similarCards(terms, state.cards.filter(c => !c.paused));
+      if (sim.length) {
+        rows = sim.map(x => Object.assign(row(x.c), { score: x.score })).sort((a, b) => b.score - a.score || near(a, b)).slice(0, 20);
+        head = 'ぴったり合うカードはありませんでした。読み取りのまちがいを考えて、同じ文字が多い名前を出しています（' + rows.length + ' 件）。';
+      }
+    }
   } else {
     rows = state.cards.filter(c => !c.paused && c.visit && !used.has(c.id)).map(row).filter(r => r.d >= -14 && r.d <= 7).sort(near);
     head = rows.length ? '来局予想日が ' + fmtDay(day) + ' に近いカードです。氏名などを入れると、すべてのカードから探せます。' : '氏名・ふりがな・生年月日を入れて探してください。';
@@ -4133,6 +4204,60 @@ function renderPzHome() {
     '<button type="button" class="btn primary" data-pzarch="' + fy + '">' + fyLabel(fy) + 'の分を、控えに書き出して消す</button>').join('');
 }
 
+/* ---------- 重複したカードを消す（重複の印があるカードだけ。本人の希望） ---------- */
+// カード1枚の短い説明（どちらを残すか見比べるため）
+function cardBrief(c) {
+  const v = c.visit ? fmtYMD(parseISODate(c.visit)) : 'なし';
+  return 'カードの番号 ' + c.id + '／来局予想日 ' + v + '／薬 ' + c.drugs.length + ' 種類／写真 ' + (c.hasPhoto ? 'あり' : 'なし') + '／最後に直した日 ' + fmtYMD(new Date(c.updatedAt));
+}
+function dupBoxHtml(c) {
+  const others = dupOthers(c);
+  if (!others.length || c.paused) return '';
+  return '<div class="pz-box dup-box"><p><b>同じ患者さん・医療機関のカードが、ほかに ' + others.length + ' 枚あります</b></p>' +
+    '<p class="note" style="margin-top:0">このカード：' + esc(cardBrief(c)) + '</p>' +
+    others.map(o => '<p class="note" style="margin-top:0">ほかのカード：' + esc(cardBrief(o)) + '　<button type="button" class="btn small" data-open="' + o.id + '">見る</button></p>').join('') +
+    '<p class="note">見比べて、いらないほうのカードで「この重複カードを消す」を押してください。</p>' +
+    '<div class="who-btns"><button type="button" class="btn danger" data-dupdel="' + c.id + '">この重複カードを消す</button></div></div>';
+}
+async function deleteDup(id) {
+  const c = cardById(id);
+  if (!c || state.loading) return;
+  const others = dupOthers(c);
+  if (!others.length) { pzMsg('このカードには、重複の印がありません（同じ患者さん・医療機関のカードがほかにない）。重複の印があるカードだけ消せます。', 'warn'); return; }
+  const s = state.sess;
+  if ((s && s.items.some(it => it.cardId === id)) || ed.cardId === id) {
+    pzMsg('このカードは、写真からの更新の中で使っています。「更新を終わる」を押してから消してください。', 'warn'); return;
+  }
+  const last = state.info.lastExportAt ? fmtYMD(new Date(state.info.lastExportAt)) : 'まだ書き出していません';
+  if (!(await ask('この重複カードを消しますか？',
+    '消すカード：「' + cardLabel(c) + '」\n　' + cardBrief(c) + '\n\n残るカード：\n' + others.map(o => '　' + cardBrief(o)).join('\n') +
+    '\n\nカードと写真を、このiPadから消します。元には戻せません。\n心配なときは、先に「全部入りのファイル」を書き出してください（最後の書き出し：' + last + '）。\n検索用iPadからは、次に全部入りのファイルを渡したときに消えます。',
+    '消す', true))) return;
+  state.loading = true;
+  const info2 = Object.assign({}, state.info, { changedAt: nowSec() });
+  try {
+    const db = await idb();
+    const tx = db.transaction(['meta', 'cards', 'photos'], 'readwrite');
+    tx.objectStore('cards').delete(id);
+    tx.objectStore('photos').delete(photoKey(state.info.gen, id));
+    tx.objectStore('meta').put(info2, 'info');
+    await txDone(tx);
+  } catch (e) { state.loading = false; pzMsg('消せませんでした。もう一度試してください。', 'bad'); return; }
+  state.loading = false;
+  state.cards = state.cards.filter(x => x.id !== id);
+  state.info = info2;
+  computeDup(state.cards);
+  nmDirty();
+  closeDlg();
+  renderAll();
+  const msg = '「' + cardLabel(c) + '」の重複カード（番号 ' + id + '）を消しました。';
+  if ($('#setDlg').open) {   // 設定の「読み取り結果の確認」から開いたときは、その一覧を作り直して、中にお知らせを出す
+    renderCheck();
+    $('#checkSummary').insertAdjacentHTML('afterbegin', '<p class="pz-msg ok">' + esc(msg) + '</p>');
+  } else if ($('#pzDlg').open) pzMsg(msg, 'ok');
+  else showNotice(msg, 'ok');
+}
+
 /* ---------- カードの画面の中：休止にする・再開する ---------- */
 function pzCardHtml(c) { return '<p class="pz-msg" id="pzMsg" role="status" hidden></p>' + pzCardBody(c); }
 function pzCardBody(c) {
@@ -4444,7 +4569,8 @@ function initPz() {
   });
   $('#pzDue').addEventListener('click', e => { const f = e.target.closest('[data-pzarch]'); if (f) startArchive(+f.dataset.pzarch); });
   $('#dlgInfo').addEventListener('click', e => {
-    const a = e.target.closest('[data-pz]'), b = e.target.closest('[data-archback]');
+    const a = e.target.closest('[data-pz]'), b = e.target.closest('[data-archback]'), d = e.target.closest('[data-dupdel]');
+    if (d) { deleteDup(+d.dataset.dupdel); return; }
     if (a) pzAct(a.dataset.pz);
     else if (b) archBack(+b.dataset.archback);
   });
