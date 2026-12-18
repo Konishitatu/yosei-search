@@ -277,6 +277,11 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
 .date-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
 .date-row input[type=date]{font:inherit;font-size:18px;min-height:44px;padding:6px 10px;border:1px solid #b9b5ab;border-radius:8px;background:#fff;color:var(--ink);flex:1 1 170px;min-width:0}
 .drug-row{display:flex;flex-wrap:wrap;gap:6px 8px;margin-bottom:12px}
+.drug-sug{flex:1 1 100%;order:9;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.12);overflow:hidden}
+.drug-sug .sug{appearance:none;-webkit-appearance:none;font:inherit;font-size:17px;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);padding:10px 12px;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.drug-sug .sug:last-child{border-bottom:0}
+.drug-sug .sug span{font-size:13px;color:var(--muted);white-space:nowrap}
+.drug-sug .sug:active{background:var(--soft)}
 .drug-row .mv{min-width:44px;font-size:19px;padding:4px 0}
 .drug-in{flex:1 1 120px;min-width:0;font:inherit;font-size:18px;min-height:44px;padding:6px 10px;border:1px solid #b9b5ab;border-radius:8px;background:#fff;color:var(--ink)}
 .drug-in:focus,.date-row input[type=date]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-weak)}
@@ -653,7 +658,7 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
 
 <script>
 'use strict';
-const APP_VERSION = 'v2026.12.18-3';
+const APP_VERSION = 'v2026.12.18-4';
 
 /* 文字の変換表：Adobe-Japan1 の文字番号（CID）→ Unicode。
    出典：Adobe "mapping-resources-pdf" Adobe-Japan1-UCS2 (Version 10.002)。異体字セレクタは除去済み。
@@ -2997,11 +3002,12 @@ async function pickCard(id) {
 }
 
 /* ---------- 来局予想日・薬を直す ---------- */
-let drugListCache = { at: -1, html: '' };
+let drugListCache = { at: -1, list: [] };
 // 薬の名前の候補：すでにカードにある書き方（空白や全角・半角だけが違うものは、いちばん多い書き方にまとめる）
+// iPadのSafariの「入力候補」（datalist）は、文字を打つたびにカーソルが消えることがあったため使わず、アプリ自身の候補の一覧で出す
 function drugOptions() {
   const at = state.info.changedAt || state.info.importedAt;
-  if (drugListCache.at === at) return drugListCache.html;
+  if (drugListCache.at === at) return drugListCache.list;
   const groups = new Map();
   for (const c of state.cards) for (const t of c.drugs) {
     const k = normKey(t);
@@ -3010,11 +3016,38 @@ function drugOptions() {
     if (!g) groups.set(k, g = { n: 0, forms: new Map() });
     g.n++; g.forms.set(t, (g.forms.get(t) || 0) + 1);
   }
-  const html = Array.from(groups.values()).sort((a, b) => b.n - a.n).slice(0, 4000)
-    .map(g => '<option value="' + esc(Array.from(g.forms).sort((a, b) => b[1] - a[1])[0][0]) + '">').join('');
-  drugListCache = { at, html };
-  return html;
+  const list = Array.from(groups.values()).sort((a, b) => b.n - a.n)
+    .map(g => { const name = Array.from(g.forms).sort((a, b) => b[1] - a[1])[0][0]; return { name, n: g.n, key: drugKey(name) }; });
+  drugListCache = { at, list };
+  return list;
 }
+// 打った文字に合う候補（カードにある書き方を、先頭が合うもの→使っている枚数の多い順。足りなければ供給状況の正式名称から）
+const SUG_MAX = 8;
+function drugSuggest(text) {
+  const q = drugKey(text);
+  if (!q) return [];
+  const hits = drugOptions().filter(o => o.key.includes(q) && o.name !== text)
+    .sort((a, b) => (b.key.startsWith(q) - a.key.startsWith(q)) || b.n - a.n).slice(0, SUG_MAX).map(o => ({ name: o.name, n: o.n }));
+  if (hits.length < SUG_MAX && nm.master && q.length >= 2) {
+    const have = new Set(hits.map(h => h.name));
+    for (const o of nm.master.list) {
+      if (hits.length >= SUG_MAX) break;
+      if (!have.has(o.name) && o.name !== text && drugKey(o.name).includes(q)) { hits.push({ name: o.name, n: 0 }); have.add(o.name); }
+    }
+  }
+  return hits;
+}
+// 薬の欄のすぐ下に候補を出す（日本語の変換中は出さない。変換を決めたら出す）
+function showDrugSug(inp) {
+  const row = inp.closest('.drug-row');
+  if (!row) return;
+  let box = row.querySelector('.drug-sug');
+  const hits = drugSuggest(inp.value.trim());
+  if (!hits.length) { if (box) box.remove(); return; }
+  if (!box) { box = document.createElement('div'); box.className = 'drug-sug'; box.setAttribute('role', 'listbox'); inp.insertAdjacentElement('afterend', box); }
+  box.innerHTML = hits.map(h => '<button type="button" class="sug" data-sug="' + esc(h.name) + '">' + esc(h.name) + '<span>' + (h.n ? 'カード ' + h.n + ' 枚' : '正式名称') + '</span></button>').join('');
+}
+function hideDrugSug(row) { const b = row && row.querySelector('.drug-sug'); if (b) b.remove(); }
 /* ---------- 氏名・ふりがな・生年月日・医療機関（新しい患者さん・直すとき） ---------- */
 const tidy = v => String(v || '').normalize('NFKC').replace(/\s+/g, ' ').trim();
 // 生年月日の入力を読む（カードの読み取りと同じ決まり。和暦・西暦・両方を並べた書き方のどれでも）
@@ -3105,7 +3138,6 @@ function renderForm(c) {
     '<div class="days">' + DAY_CHOICES.map(n => '<button type="button" class="day" data-days="' + n + '"><b>' + n + '</b>日後<span>' + esc(fmtMD(parseISODate(addDays(base, n)))) + '</span></button>').join('') + '</div>' +
     '<div class="date-row"><button type="button" class="btn small" data-nudge="-1">−1日</button><input type="date" id="visitIn" aria-label="来局予想日を日付で選ぶ"><button type="button" class="btn small" data-nudge="1">＋1日</button></div>' +
     '<h4>薬と一包化の印</h4><div class="pk-bar" id="pkBar"></div><div id="drugRows"></div><button type="button" class="btn small" data-act="addDrug">＋ 薬を追加</button>' +
-    '<datalist id="drugList">' + drugOptions() + '</datalist>' +
     '<p class="form-msg" id="formMsg" hidden></p>' +
     '<div class="panel-foot"><button type="button" class="btn primary big" data-act="save">' + (single ? '保存する' : '保存して次の写真へ') + '</button>' +
     (single ? '' : '<button type="button" class="btn" data-act="later">あとで（次の写真へ）</button>') + '</div>';
@@ -3127,7 +3159,11 @@ function addDrugRow(text, focus, pk) {
   row.dataset.pk = pk || '';
   const inp = document.createElement('input');
   inp.type = 'text'; inp.className = 'drug-in'; inp.value = text; inp.placeholder = '薬の名前';
-  inp.setAttribute('list', 'drugList'); inp.setAttribute('autocomplete', 'off'); inp.setAttribute('aria-label', '薬の名前');
+  inp.setAttribute('autocomplete', 'off'); inp.setAttribute('autocorrect', 'off'); inp.setAttribute('autocapitalize', 'off'); inp.setAttribute('spellcheck', 'false'); inp.setAttribute('aria-label', '薬の名前');
+  // 候補：打つたびに、すぐ下に出す（変換中は待つ）。欄から離れたら閉じる
+  inp.addEventListener('input', e => { if (!e.isComposing) showDrugSug(inp); });
+  inp.addEventListener('compositionend', () => showDrugSug(inp));
+  inp.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== inp) hideDrugSug(row); }, 150));
   const del = document.createElement('button');
   del.type = 'button'; del.className = 'btn small'; del.textContent = '削除'; del.dataset.act = 'delDrug';
   // 順番を変えるボタン（紙のカードで、途中の行に書き足した薬を、同じ位置に動かすため）
@@ -3457,7 +3493,16 @@ function initStage2() {
   $('#sessLeave').addEventListener('click', leaveSess);
   $('#btnZoom').addEventListener('click', () => { ed.zoom = !ed.zoom; $('#photoScroll').classList.toggle('zoom', ed.zoom); $('#btnZoom').textContent = ed.zoom ? '全体を表示' : '大きく表示'; });
   $('#btnOld').addEventListener('click', () => { ed.showOld = !ed.showOld; renderSessPhoto(); });
+  // 候補を押すとき、入力欄からカーソルが外れないようにする（押した瞬間の「欄から離れる」を止める）
+  $('#sessPanel').addEventListener('pointerdown', e => { if (e.target.closest('[data-sug]')) e.preventDefault(); });
+  $('#sessPanel').addEventListener('mousedown', e => { if (e.target.closest('[data-sug]')) e.preventDefault(); });
   $('#sessPanel').addEventListener('click', e => {
+    const sg = e.target.closest('[data-sug]');
+    if (sg) {
+      const row = sg.closest('.drug-row'), inp = row && row.querySelector('.drug-in');
+      if (inp) { inp.value = sg.dataset.sug; hideDrugSug(row); inp.focus(); }
+      return;
+    }
     if (pkClick(e)) return;
     const pick = e.target.closest('[data-pick]');
     if (pick) { pickCard(+pick.dataset.pick); return; }
@@ -3484,8 +3529,9 @@ function initStage2() {
       if (!to) return;
       if (a === 'upDrug') row.parentNode.insertBefore(row, to); else row.parentNode.insertBefore(to, row);
       updatePkUI();
+      hideDrugSug(row);
       const b = row.querySelector('[data-act="' + a + '"]');
-      (b && !b.disabled ? b : row.querySelector('.drug-in')).focus();
+      (b && !b.disabled ? b : row.querySelector('.drug-in')).focus();   // 続けて押せるように、押したボタンに置く
     }
     else if (a === 'save') saveForm();
     else if (a === 'undo') undoItem();
