@@ -50,6 +50,9 @@
 .tag.pz{background:#e4e2dc;color:#4a463e;font-weight:700}
 .pz-box{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;background:var(--soft)}
 .dup-box{border-color:#e4a5a0;background:#fff6f5}
+.ofields{border:1px solid var(--line);border-radius:10px;padding:8px 12px 10px;margin:10px 0 0;background:#fff}
+.ofields legend{font-weight:700;padding:0 6px}
+.who2{white-space:nowrap}
 .pz-box.on{background:#ecebe6;border-color:#a9a59b}
 .pz-box p{margin:0 0 6px}
 .pz-box label{display:block;margin:8px 0;font-size:16px}
@@ -463,6 +466,7 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
       <li><b>カードを確かめる</b>：氏名・ふりがな・生年月日・医療機関名で探せます。生年月日は、和暦（550327、55.3.27）でも西暦（19800327、1980.3.27）でも探せます。来局予想日（例：12/2）でも探せます。名字と名前の間のスペースは入れなくても大丈夫です。</li>
       <li><b>来局予想日の年</b>：GoodNotesのカードには年が書かれていないため、取り込むときに、PDFを書き出した日にいちばん近い日付として年を付けます（11月に書き出したPDFの「1/25」は、翌年の1月25日）。</li>
       <li><b>読み取り結果の確認</b>：来局予想日・氏名・薬が読み取れなかったカードや、同じ患者さんのカードが2枚あるときは、右上の「設定」の中の「読み取り結果の確認」に一覧で出ます。</li>
+      <li><b>1枚のカードで2人分（ご家族）</b>：同じカード・同じ袋で予製を作るご家族は、カードの「氏名などを直す」（新しい患者さんの登録でも）→「＋ 2人目の患者さんを足す」で、2人目の氏名・ふりがな・生年月日（医療機関がちがうときは医療機関も）を入れます。2人目の名前や生年月日でも探せるようになり、氏名は「1人目・2人目」と並んで出ます。薬は2人分をまとめてカードに書きます。外すときは「2人目を外す」。</li>
       <li><b>重複したカードを消す</b>：同じ氏名・生年月日・医療機関のカードが2枚以上あると、カードに「同じ患者さん・医療機関のカードが ◯ 枚」の印が付きます（「設定」→「読み取り結果の確認」に一覧が出ます）。カードを開くと、ほかのカードの来局予想日・薬の数・最後に直した日が並ぶので、見比べて、いらないほうで「この重複カードを消す」を押します。カードと写真が消え、元には戻せません。心配なときは、先に「全部入りのファイル」を書き出してください。消せるのは重複の印があるカードだけです。</li>
       <li><b>アプリの更新</b>：新しいファイルをGitHubに上げたあと、右上の「設定」→「最新の版に更新する」を押すと、新しい版に切り替わります。取り込んだ内容はそのまま残ります。</li>
       <li><b>気をつけること</b>：ホーム画面のこのアプリのアイコンを削除すると、中に記憶したカードも消えます。削除する前に、必ず「全部入りのファイル」を書き出して保管してください。</li>
@@ -658,7 +662,7 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
 
 <script>
 'use strict';
-const APP_VERSION = 'v2026.12.18-4';
+const APP_VERSION = 'v2026.12.21-1';
 
 /* 文字の変換表：Adobe-Japan1 の文字番号（CID）→ Unicode。
    出典：Adobe "mapping-resources-pdf" Adobe-Japan1-UCS2 (Version 10.002)。異体字セレクタは除去済み。
@@ -1707,10 +1711,11 @@ const state = {
      visit: 来局予想日 'YYYY-MM-DD' または null, drugs: ['薬の名前', …], hasPhoto: 写真があるか,
      updatedAt: 最後に内容が変わった時刻（ミリ秒）, paused: 休止,
      imp: 取り込み元 { file, page, raw: [PDFから読み取った文字], warns: [取り込み時の注意], photoNote: 写真がない理由 },
+     others: 同じカード（同じ袋）で予製を作る、2人目の患者さん [{ name, kana, birth, hospital }]（ご家族など。hospital は1人目と同じなら ''）,
      pausedOn: 予製をやめると決めた日（'2026-12-14'。休止中だけ）, pauseMemo: 休止のメモ,
      pk: 一包化の印。null＝未設定／配列＝drugs と同じ順に '' （印なし）・'p'（一包化・バラ）・'h'（分割錠＝半錠・1/4錠などに割って分包） }
    検索のための「そろえた文字」や確認事項（issues・warns・dup）は、開くたびに作り直す（記憶しない） */
-const STORED = ['id', 'name', 'kana', 'birth', 'hospital', 'visit', 'drugs', 'hasPhoto', 'updatedAt', 'paused', 'imp', 'pk', 'pausedOn', 'pauseMemo'];
+const STORED = ['id', 'name', 'kana', 'birth', 'hospital', 'visit', 'drugs', 'hasPhoto', 'updatedAt', 'paused', 'imp', 'pk', 'pausedOn', 'pauseMemo', 'others'];
 function toRecord(c) { const r = {}; for (const k of STORED) r[k] = c[k]; return r; }
 // 一包化の印：画面の言葉（本人が決めた表記）と、全部入りのファイルに書く値（表記を変えても変わらないように別にしておく）
 const PK_LABEL = { '': 'なし', p: '一包化・バラ', h: '分割錠' };
@@ -1726,6 +1731,32 @@ function cleanPk(pk, n) {
 }
 
 const isoOf = d => d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+// 2人目の患者さん：知らない値は捨てて、氏名のある人だけにする（今は1人まで）
+function cleanOthers(a) {
+  return (Array.isArray(a) ? a : []).filter(o => o && typeof o === 'object' && typeof o.name === 'string' && o.name.trim())
+    .slice(0, 1).map(o => ({ name: tidy(o.name), kana: typeof o.kana === 'string' ? tidy(o.kana) : '', birth: cleanBirth(o.birth), hospital: typeof o.hospital === 'string' ? tidy(o.hospital) : '' }));
+}
+// 1人分の見分け用の値（氏名・ふりがな・生年月日・医療機関）
+function derive2(p) {
+  const s = { name: p.name, kana: p.kana, birth: p.birth, hospital: p.hospital };
+  s.birthDigits = p.birth ? pad2(p.birth.yy) + pad2(p.birth.mm) + pad2(p.birth.dd) : '';
+  s.birthWs = [];
+  if (p.birth) {
+    const b = p.birth, tail = pad2(b.mm) + pad2(b.dd);
+    if (b.y) s.birthWs.push(b.y + tail);
+    else if (!b.era) for (const [e, max] of [['S', 64], ['H', 31], ['R', new Date().getFullYear() - 2018], ['T', 15]]) if (b.yy >= 1 && b.yy <= max) s.birthWs.push((ERA_BASE[e] + b.yy) + tail);
+  }
+  s.nameKey = normKey(p.name); s.kanaKey = normKey(p.kana); s.hospKey = normKey(p.hospital);
+  return s;
+}
+// 1人目か2人目のどちらかが当てはまるカード
+const matchCard = (c, terms) => matchPatient(c, terms) || (c.subs || []).some(s => matchPatient(s, terms));
+// 氏名の表示（2人目がいれば「・」でつなぐ）
+const namesText = c => [c.name || '（氏名なし）'].concat((c.others || []).map(o => o.name)).join('・');
+function nameHtml(c) {
+  return esc(c.name || '（氏名なし）') + (c.kana ? '<span class="kana">' + esc(c.kana) + '</span>' : '') +
+    (c.others || []).map(o => '<span class="who2">・' + esc(o.name) + (o.kana ? '<span class="kana">' + esc(o.kana) + '</span>' : '') + '</span>').join('');
+}
 // 検索のための「そろえた文字」と、確認事項を付け足す
 function derive(c) {
   c.pk = cleanPk(c.pk, c.drugs.length);
@@ -1743,6 +1774,13 @@ function derive(c) {
     else if (!b.era) for (const [e, max] of [['S', 64], ['H', 31], ['R', new Date().getFullYear() - 2018], ['T', 15]]) if (b.yy >= 1 && b.yy <= max) c.birthWs.push((ERA_BASE[e] + b.yy) + tail);
   }
   c.nameKey = normKey(c.name); c.kanaKey = normKey(c.kana); c.hospKey = normKey(c.hospital);
+  // 2人目の患者さん（同じ袋で作るご家族）。探すときは、2人目の氏名・ふりがな・生年月日でも見つかるようにする
+  c.others = cleanOthers(c.others);
+  c.subs = c.others.map(o => {
+    const s = derive2({ name: o.name, kana: o.kana, birth: o.birth, hospital: o.hospital || c.hospital });
+    s.month = c.month; s.day = c.day;
+    return s;
+  });
   c.issues = [];
   if (!c.name && !c.drugs.length && !c.visit) c.issues.push('文字がありません（写真だけのページ）');
   else {
@@ -2141,6 +2179,7 @@ function cardJson(c, photo) {
     photo,
     updatedAt: isoLocal(new Date(c.updatedAt)), paused: !!c.paused,
   };
+  if (c.others && c.others.length) o.others = c.others.map(x => ({ name: x.name, kana: x.kana, birth: x.birth || null, hospital: x.hospital || '' }));   // 2人目の患者さん（同じ袋のご家族）
   if (c.paused) { o.pausedOn = c.pausedOn || null; o.pauseMemo = c.pauseMemo || ''; }   // 予製をやめると決めた日とメモ
   o.import = c.imp ? { file: c.imp.file, page: c.imp.page, raw: c.imp.raw, warns: c.imp.warns, photoNote: c.imp.photoNote || '' } : null;
   return o;
@@ -2254,6 +2293,7 @@ function cardFromJson(s, id, now) {
     drugs: ds.map(d => d[0]), pk: s.packSet === true ? ds.map(d => d[1]) : null,
     hasPhoto: false, updatedAt: timeOf(s.updatedAt, now), paused: !!s.paused,
     pausedOn: s.paused ? isoDay(s.pausedOn) : null, pauseMemo: s.paused ? str(s.pauseMemo, PZ_MEMO_MAX) : '',
+    others: cleanOthers(s.others),
     imp: im ? { file: str(im.file), page: int(im.page, 1, 100000) || 0, raw: (Array.isArray(im.raw) ? im.raw : []).map(x => str(x, 2000)), warns: (Array.isArray(im.warns) ? im.warns : []).map(x => str(x)), photoNote: str(im.photoNote) } : null,
   };
 }
@@ -2481,7 +2521,7 @@ function resultRow(r) {
   if (c.birth) sub.push('生年月日 ' + fmtBirth(c.birth));
   return '<article class="res" data-card="' + c.id + '">' +
     '<div class="res-date ' + cls + '">' + date + '</div>' +
-    '<div class="res-main"><div class="res-name">' + esc(c.name || '（氏名なし）') + (c.kana ? '<span class="kana">' + esc(c.kana) + '</span>' : '') + (c.paused ? ' <span class="tag pz">休止中</span>' : '') + '</div>' +
+    '<div class="res-main"><div class="res-name">' + nameHtml(c) + (c.paused ? ' <span class="tag pz">休止中</span>' : '') + '</div>' +
     '<div class="res-sub">' + esc(sub.join('　')) + '</div>' +
     (c.drugs.length ? '<ul class="res-drugs">' + c.drugs.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '') + '</div>' +
     '<div class="res-act"><button type="button" class="btn small" data-open="' + c.id + '">カードを見る</button></div></article>';
@@ -2495,7 +2535,7 @@ function renderPatient() {
     return;
   }
   const today = todayMidnight();
-  const rows = sortRows(state.cards.filter(c => matchPatient(c, terms)).map(c => ({ c, v: visitInfo(c, today) })));
+  const rows = sortRows(state.cards.filter(c => matchCard(c, terms)).map(c => ({ c, v: visitInfo(c, today) })));
   sumEl.innerHTML = rows.length ? '<p><b>' + rows.length + ' 件</b>見つかりました</p>' : '<p class="hint">見つかりませんでした。名字だけ、ふりがなの一部だけなど、短くすると見つかることがあります。</p>';
   let html = rows.slice(0, state.limit).map(resultRow).join('');
   if (rows.length > state.limit) html += '<button type="button" class="btn more" data-more="1">さらに表示（残り ' + (rows.length - state.limit) + ' 件）</button>';
@@ -2528,7 +2568,7 @@ function renderCheck() {
   $('#checkList').innerHTML = bad.map(c => {
     const v = visitInfo(c, today), w = whereOf(c);
     return '<div class="ck-item" data-card="' + c.id + '"><div class="ck-main">' +
-      '<div class="ck-name">' + esc(c.name || '（氏名なし）') + (c.kana ? '<span class="kana">' + esc(c.kana) + '</span>' : '') + '</div>' +
+      '<div class="ck-name">' + nameHtml(c) + '</div>' +
       '<div class="ck-sub">' + esc(w) + (v ? (w ? '／' : '') + '来局予想日 ' + esc(fmtYMD(v.date)) : '') + '</div>' +
       '<div>' + cardTags(c, false) + '</div></div>' +
       '<button type="button" class="btn small" data-open="' + c.id + '">見る</button></div>';
@@ -2548,7 +2588,7 @@ function openCard(id) {
   state.dlgCard = id;
   $('#dlgEdit').hidden = !!c.paused;            // 休止中のカードは、再開してから直す
   const v = visitInfo(c, todayMidnight());
-  $('#dlgTitle').textContent = c.name || '（氏名なし）';
+  $('#dlgTitle').textContent = namesText(c);
   const tags = cardTags(c, true), raw = (c.imp && c.imp.raw) || [];
   $('#dlgInfo').innerHTML =
     '<dl class="kv">' +
@@ -2558,7 +2598,8 @@ function openCard(id) {
     '<dt>医療機関</dt><dd>' + esc(c.hospital || '—') + '</dd>' +
     '<dt>カードの番号</dt><dd>' + c.id + '</dd>' +
     '<dt>最後に直した日</dt><dd>' + esc(fmtYMD(new Date(c.updatedAt))) + '</dd>' +
-    '<dt>取り込み元</dt><dd>' + esc(c.imp ? whereOf(c) || '—' : 'このアプリで作ったカード') + '</dd></dl>' +
+    '<dt>取り込み元</dt><dd>' + esc(c.imp ? whereOf(c) || '—' : 'このアプリで作ったカード') + '</dd>' +
+    (c.others || []).map(o => '<dt>2人目の患者さん</dt><dd>' + esc(o.name + (o.kana ? '（' + o.kana + '）' : '') + (o.birth ? '　' + fmtBirth(o.birth) : '') + (o.hospital ? '　' + o.hospital : '')) + '</dd>').join('') + '</dl>' +
     pzCardHtml(c) + dupBoxHtml(c) +
     (tags ? '<div>' + tags + '</div>' : '') +
     '<h4>カードの薬（' + c.drugs.length + ' 件）</h4>' +
@@ -2603,7 +2644,7 @@ const fmtDay = iso => { const d = parseISODate(iso); return d ? fmtMD(d) + '（'
 const sessKey = (s, n) => 'sess:' + s.id + ':' + n;           // この更新で選んだ新しい写真
 const sessOldKey = (s, n) => 'sess:' + s.id + ':old:' + n;    // 差し替える前の写真（取り消し用。更新を終わるまで残す）
 const cardById = id => state.cards.find(c => c.id === id) || null;
-const cardLabel = c => (c.name || '（氏名なし）') + '（' + (c.hospital || '医療機関の記載なし') + '）';
+const cardLabel = c => namesText(c) + '（' + (c.hospital || '医療機関の記載なし') + '）';
 async function photoByKey(key) {
   const db = await idb();
   return reqDone(db.transaction('photos', 'readonly').objectStore('photos').get(key));
@@ -2888,7 +2929,7 @@ function renderPanel() {
     const canUndo = !!c && c.updatedAt === it.at;
     const created = !!(it.prev && it.prev.created);
     el.innerHTML = '<div class="done-box"><p class="done-head">' + (created ? '✓ この写真で、新しい患者さんのカードを作りました' : '✓ この写真は、次のカードに入れました') + '</p>' +
-      (c ? '<p class="res-name">' + esc(c.name || '（氏名なし）') + (c.kana ? '<span class="kana">' + esc(c.kana) + '</span>' : '') + '</p><p class="res-sub">' + esc(c.hospital || '医療機関の記載なし') + '</p>' +
+      (c ? '<p class="res-name">' + nameHtml(c) + '</p><p class="res-sub">' + esc(c.hospital || '医療機関の記載なし') + '</p>' +
         (created ? '<p>来局予想日：<b>' + esc(c.visit ? fmtYMD(parseISODate(c.visit)) : 'なし') + '</b></p>' :
         '<p>来局予想日：' + esc(it.prev && it.prev.visit ? fmtDay(it.prev.visit) : 'なし') + ' → <b>' + esc(c.visit ? fmtYMD(parseISODate(c.visit)) : 'なし') + '</b></p>') : '<p>（このカードは、もうありません）</p>') + '</div>' +
       '<div class="panel-foot">' + (nextTodo() >= 0 ? '<button type="button" class="btn primary big" data-act="next">次の写真へ</button>' : '<button type="button" class="btn primary big" data-act="list">一覧を見る・更新を終わる</button>') +
@@ -2950,7 +2991,8 @@ function similarCards(terms, pool) {
   const out = [];
   for (const c of pool) {
     let n = 0;
-    for (const ch of chars) if (c.nameKey.includes(ch) || c.kanaKey.includes(ch)) n++;
+    const keys = [c.nameKey + c.kanaKey].concat((c.subs || []).map(s => s.nameKey + s.kanaKey));
+    n = Math.max(...keys.map(k => { let m = 0; for (const ch of chars) if (k.includes(ch)) m++; return m; }));
     if (n >= need) out.push({ c, score: n });
   }
   return out;
@@ -2968,7 +3010,7 @@ function renderPickList() {
   };
   let rows, head;
   if (terms.length) {
-    rows = state.cards.filter(c => !c.paused && matchPatient(c, terms)).map(row).sort(near);
+    rows = state.cards.filter(c => !c.paused && matchCard(c, terms)).map(row).sort(near);
     head = rows.length ? rows.length + ' 件（来局予想日が ' + fmtDay(day) + ' に近い順）' : '見つかりませんでした。名字だけ、ふりがなの一部だけなど、短くすると見つかることがあります。';
     if (!rows.length) {
       // 写真の文字の読みまちがいを考えて、同じ文字の多い名前を出す（多い順・同じなら来局予想日が近い順）
@@ -2987,7 +3029,7 @@ function renderPickList() {
     const c = r.c, sub = [c.hospital || '医療機関の記載なし'];
     if (c.birth) sub.push('生年月日 ' + fmtBirth(c.birth));
     return '<button type="button" class="pick-row" data-pick="' + c.id + '"><span class="pick-date">' + (c.visit ? esc(fmtDay(c.visit)) : '日付なし') + '</span>' +
-      '<span class="pick-main"><span class="res-name">' + esc(c.name || '（氏名なし）') + (c.kana ? '<span class="kana">' + esc(c.kana) + '</span>' : '') + '</span>' +
+      '<span class="pick-main"><span class="res-name">' + nameHtml(c) + '</span>' +
       '<span class="res-sub">' + esc(sub.join('　')) + '</span>' + (used.has(c.id) ? '<span class="tag warn">この更新で更新済み</span>' : '') + '</span></button>';
   }).join('') + (rows.length > 40 ? '<p class="note">ほか ' + (rows.length - 40) + ' 件。氏名などを入れて、しぼり込んでください。</p>' : '');
 }
@@ -3063,11 +3105,15 @@ function parseBirthInput(text) {
 }
 // 生年月日を入力欄に入れる形にする（カードの書き方のまま）
 const birthText = b => !b ? '' : (b.src === 'w' || b.src === 'wj') && b.y ? b.y + '.' + pad2(b.mm) + '.' + pad2(b.dd) : (b.era || '') + pad2(b.yy) + '.' + pad2(b.mm) + '.' + pad2(b.dd);
-const pFrom = c => ({ name: c ? c.name : '', kana: c ? c.kana : '', birth: c ? birthText(c.birth) : '', hospital: c ? c.hospital : '', b0: c ? c.birth : null, t0: c ? birthText(c.birth) : '' });
+const pFrom = c => ({ name: c ? c.name : '', kana: c ? c.kana : '', birth: c ? birthText(c.birth) : '', hospital: c ? c.hospital : '', b0: c ? c.birth : null, t0: c ? birthText(c.birth) : '',
+  others: c ? (c.others || []).map(o => ({ name: o.name, kana: o.kana, birth: birthText(o.birth), hospital: o.hospital, b0: o.birth, t0: birthText(o.birth) })) : [] });
 // 入力中の内容を ed.p に控える（画面を描き直しても消えないように）
 function grabP() {
   if (!ed.p || !$('#pName')) return;
   ed.p.name = $('#pName').value; ed.p.kana = $('#pKana').value; ed.p.birth = $('#pBirth').value; ed.p.hospital = $('#pHosp').value;
+  if (!ed.p.others) ed.p.others = [];
+  const o = ed.p.others[0];
+  if (o && $('#oName')) { o.name = $('#oName').value; o.kana = $('#oKana').value; o.birth = $('#oBirth').value; o.hospital = $('#oHosp').value; }
 }
 function hospOptions() {
   const n = new Map();
@@ -3081,12 +3127,26 @@ function pFieldsHtml() {
     '<label>ふりがな<input id="pKana" type="text" autocomplete="off" value="' + esc(p.kana) + '"></label>' +
     '<label>生年月日（例：S55.3.27／550327／19800327）<input id="pBirth" type="text" autocomplete="off" inputmode="text" value="' + esc(p.birth) + '"><span class="bshow" id="pBirthShow"></span></label>' +
     '<label>医療機関（大きな病院は科も）<input id="pHosp" type="text" autocomplete="off" list="hospList" value="' + esc(p.hospital) + '"></label>' +
-    '<datalist id="hospList">' + hospOptions() + '</datalist></div>';
+    '<datalist id="hospList">' + hospOptions() + '</datalist>' + otherFieldsHtml() + '</div>';
+}
+// 2人目の患者さん（同じカード・同じ袋で予製を作るご家族）の欄
+function otherFieldsHtml() {
+  const o = (ed.p.others || [])[0];
+  if (!o) return '<div class="who-btns" style="margin-top:6px"><button type="button" class="btn small" data-act="addOther">＋ 2人目の患者さんを足す（同じカード・同じ袋のご家族）</button></div>';
+  return '<fieldset class="ofields"><legend>2人目の患者さん（同じカード・同じ袋）</legend>' +
+    '<label>氏名<input id="oName" type="text" autocomplete="off" value="' + esc(o.name) + '"></label>' +
+    '<label>ふりがな<input id="oKana" type="text" autocomplete="off" value="' + esc(o.kana) + '"></label>' +
+    '<label>生年月日<input id="oBirth" type="text" autocomplete="off" inputmode="text" value="' + esc(o.birth) + '"><span class="bshow" id="oBirthShow"></span></label>' +
+    '<label>医療機関（1人目と同じなら空のまま）<input id="oHosp" type="text" autocomplete="off" list="hospList" value="' + esc(o.hospital) + '"></label>' +
+    '<div class="who-btns"><button type="button" class="btn small" data-act="delOther">2人目を外す</button></div></fieldset>';
 }
 function showBirth() {
-  const el = $('#pBirthShow');
-  if (!el) return;
-  const r = parseBirthInput($('#pBirth').value);
+  showBirthOf('pBirth', 'pBirthShow'); showBirthOf('oBirth', 'oBirthShow');
+}
+function showBirthOf(inId, outId) {
+  const el = $('#' + outId), inp = $('#' + inId);
+  if (!el || !inp) return;
+  const r = parseBirthInput(inp.value);
   el.textContent = r.empty ? '' : r.bad ? r.bad : '→ ' + fmtBirth(r.birth) + (r.birth.y ? '（' + r.birth.y + '年' + r.birth.mm + '月' + r.birth.dd + '日）' : '');
   el.classList.toggle('bad', !!r.bad);
 }
@@ -3097,11 +3157,21 @@ function readP() {
   if (!out.name) return { msg: '氏名を入れてください。' };
   if (p.b0 && tidy(p.birth) === tidy(p.t0)) out.birth = p.b0;   // 生年月日を変えていなければ、カードの書き方（和暦・西暦）をそのまま残す
   else { const r = parseBirthInput(p.birth); if (r.bad) return { msg: '生年月日：' + r.bad }; out.birth = r.birth || null; }
+  out.others = [];
+  for (const o of (p.others || [])) {
+    const x = { name: tidy(o.name), kana: tidy(o.kana), hospital: tidy(o.hospital), birth: null };
+    if (!x.name) return { msg: '2人目の患者さんの氏名を入れてください（足さないときは「2人目を外す」を押します）。' };
+    if (x.hospital && normKey(x.hospital) === normKey(out.hospital)) x.hospital = '';   // 1人目と同じなら空にしておく
+    if (o.b0 && tidy(o.birth) === tidy(o.t0)) x.birth = o.b0;
+    else { const r = parseBirthInput(o.birth); if (r.bad) return { msg: '2人目の生年月日：' + r.bad }; x.birth = r.birth || null; }
+    out.others.push(x);
+  }
   return { pat: out };
 }
 const sameKey = (a, b) => normKey(a.name) === normKey(b.name) && normKey(a.hospital) === normKey(b.hospital) &&
   (a.birth ? pad2(a.birth.yy) + pad2(a.birth.mm) + pad2(a.birth.dd) : '') === (b.birth ? pad2(b.birth.yy) + pad2(b.birth.mm) + pad2(b.birth.dd) : '');
-const patChanged = (c, pat) => pat && (pat.name !== c.name || pat.kana !== c.kana || pat.hospital !== c.hospital || JSON.stringify(pat.birth) !== JSON.stringify(c.birth));
+const patChanged = (c, pat) => pat && (pat.name !== c.name || pat.kana !== c.kana || pat.hospital !== c.hospital || JSON.stringify(pat.birth) !== JSON.stringify(c.birth) ||
+  JSON.stringify(pat.others || []) !== JSON.stringify(c.others || []));
 // 検索欄に入れていた文字を、新しい患者さんの欄に入れておく（ひらがな・カタカナならふりがな、生年月日なら生年月日、それ以外は氏名）
 function pFromQuery(q) {
   const p = pFrom(null), t = tidy(q);
@@ -3124,7 +3194,7 @@ function renderForm(c) {
   } else {
     const sub = [c.hospital || '医療機関の記載なし'];
     if (c.birth) sub.push('生年月日 ' + fmtBirth(c.birth));
-    top = '<div class="who"><div class="who-main"><div class="res-name">' + esc(c.name || '（氏名なし）') + (c.kana ? '<span class="kana">' + esc(c.kana) + '</span>' : '') + '</div>' +
+    top = '<div class="who"><div class="who-main"><div class="res-name">' + nameHtml(c) + '</div>' +
       '<div class="res-sub">' + esc(sub.join('　')) + '</div>' +
       '<div class="who-btns"><button type="button" class="btn small" data-act="editInfo">氏名などを直す</button>' +
       (single ? '' : '<button type="button" class="btn small" data-act="copyCard">別の医療機関の新しいカードにする</button>') + '</div></div>' +
@@ -3149,6 +3219,7 @@ function renderForm(c) {
   if (isNew && !(c && c.drugs.length) && !ed.drugs) addDrugRow('', false);
   updatePkUI();
   if ($('#pBirth')) { $('#pBirth').addEventListener('input', showBirth); showBirth(); }
+  if ($('#oBirth')) $('#oBirth').addEventListener('input', showBirth);
   updateDateUI();
 }
 // 一包化の印のボタン（なし／一包化・バラ／分割錠）。どこでも同じ並び
@@ -3286,7 +3357,7 @@ async function saveForm() {
   if (nx >= 0) moveTo(nx);
   else { resetEd(); renderSess(); openList(); }
 }
-const PAT_KEYS = ['name', 'kana', 'birth', 'hospital'];
+const PAT_KEYS = ['name', 'kana', 'birth', 'hospital', 'others'];
 // 写真つきの更新：カード・写真の差し替え・前の写真の控え・更新の途中の状態を、1回の処理で記憶する（途中で止まっても半端にならない）
 async function saveItem(c, drugs, pat, pk) {
   const s = state.sess, it = curItem(), now = editTime(c);
@@ -3316,7 +3387,7 @@ async function createItem(drugs, pat, pk) {
   const now = Math.max(nowSec(), ((state.info && state.info.lastExportAt) || 0) + 1000);
   const newBlob = await photoByKey(sessKey(s, it.n));
   if (!newBlob) throw new Error('nophoto');
-  const rec = { id, name: pat.name, kana: pat.kana, birth: pat.birth, hospital: pat.hospital, visit: ed.visit, drugs, hasPhoto: true, updatedAt: now, paused: false, imp: null, pk };
+  const rec = { id, name: pat.name, kana: pat.kana, birth: pat.birth, hospital: pat.hospital, others: pat.others || [], visit: ed.visit, drugs, hasPhoto: true, updatedAt: now, paused: false, imp: null, pk };
   const s2 = JSON.parse(JSON.stringify(s));
   Object.assign(s2.items[s.pos], { status: 'done', cardId: id, prev: { created: true }, at: now });
   const info2 = Object.assign({}, state.info, { changedAt: now, nextId: id + 1 });
@@ -3515,9 +3586,11 @@ function initStage2() {
     const a = act.dataset.act;
     if (a === 'repick') { resetEd(); renderSess(); }
     else if (a === 'newCard') { const q = $('#pickQ') ? $('#pickQ').value : ''; resetEd(); ed.mode = 'new'; ed.p = pFromQuery(q); renderSess(); const f = $('#pName'); if (f && !ed.p.name) f.focus(); }
-    else if (a === 'copyCard') { const c = cardById(ed.cardId); if (!c) return; resetEd(); ed.mode = 'new'; ed.p = pFrom(c); ed.p.hospital = ''; renderSess(); const f = $('#pHosp'); if (f) f.focus(); }
+    else if (a === 'copyCard') { const c = cardById(ed.cardId); if (!c) return; resetEd(); ed.mode = 'new'; ed.p = pFrom(c); ed.p.hospital = ''; ed.p.others = []; renderSess(); const f = $('#pHosp'); if (f) f.focus(); }
     else if (a === 'editInfo') { const c = cardById(ed.cardId); if (!c) return; grabDrugs(); ed.info = true; ed.p = pFrom(c); renderPanel(); }
     else if (a === 'cancelInfo') { grabDrugs(); ed.info = false; ed.p = null; renderPanel(); }
+    else if (a === 'addOther') { grabDrugs(); grabP(); ed.p.others = [{ name: '', kana: '', birth: '', hospital: '' }]; renderPanel(); const f = $('#oName'); if (f) f.focus(); }
+    else if (a === 'delOther') { grabDrugs(); grabP(); ed.p.others = []; renderPanel(); }
     else if (a === 'later' || a === 'next') { const nx = nextTodo(); moveTo(nx >= 0 ? nx : Math.min(state.sess.pos + 1, state.sess.items.length - 1)); }
     else if (a === 'skip') setSkip(true);
     else if (a === 'unskip') setSkip(false);
@@ -3888,7 +3961,7 @@ function nmRowHtml(r, i) {
     const list = state.cards.filter(c => c.drugs.includes(r.text)).sort((a, b) => (a.kanaKey || a.nameKey || '').localeCompare(b.kanaKey || b.nameKey || '', 'ja') || a.id - b.id);
     const shown = list.slice(0, nm.cardsLimit);
     cards = '<div class="n-cards">' + shown.map(c => '<button type="button" class="n-card" data-nmcard="' + c.id + '"><span class="n-thumb" data-nmthumb="' + c.id + '">' + (c.hasPhoto ? '' : '写真なし') + '</span>' +
-      '<span class="n-cname">' + esc(c.name || '（氏名なし）') + (c.paused ? ' <span class="tag pz">休止中</span>' : '') + '</span><span class="n-csub">' + esc(c.hospital || '') + '</span></button>').join('') + '</div>' +
+      '<span class="n-cname">' + esc(namesText(c)) + (c.paused ? ' <span class="tag pz">休止中</span>' : '') + '</span><span class="n-csub">' + esc(c.hospital || '') + '</span></button>').join('') + '</div>' +
       (list.length > shown.length ? '<div class="n-acts"><button type="button" class="btn small" data-nmi="' + i + '" data-nma="morecards">あと ' + (list.length - shown.length) + ' 枚を出す</button></div>' : '') +
       '<p class="n-msg">写真を押すと、大きく表示します。</p>';
   }
@@ -4100,7 +4173,7 @@ function renderPk() {
   }
   const sub = [c.hospital || '医療機関の記載なし'];
   if (c.birth) sub.push('生年月日 ' + fmtBirth(c.birth));
-  el.innerHTML = '<div class="who"><div class="who-main"><div class="res-name">' + esc(c.name || '（氏名なし）') + (c.kana ? '<span class="kana">' + esc(c.kana) + '</span>' : '') + '</div>' +
+  el.innerHTML = '<div class="who"><div class="who-main"><div class="res-name">' + nameHtml(c) + '</div>' +
     '<div class="res-sub">' + esc(sub.join('　')) + '</div>' +
     '<div class="res-sub">来局予想日 ' + (c.visit ? esc(fmtYMD(parseISODate(c.visit))) : 'なし') + '　カードの番号 ' + c.id + '</div></div></div>' +
     '<h4>薬と一包化の印</h4>' +
@@ -4367,7 +4440,7 @@ async function pzAct(a) {
 function pzRowHtml(c, btns) {
   const sub = [c.hospital || '医療機関の記載なし'];
   if (c.birth) sub.push('生年月日 ' + fmtBirth(c.birth));
-  return '<div class="pz-row"><div class="pz-main"><div class="pz-name">' + esc(c.name || '（氏名なし）') + (c.kana ? '<span class="kana">' + esc(c.kana) + '</span>' : '') + '</div>' +
+  return '<div class="pz-row"><div class="pz-main"><div class="pz-name">' + nameHtml(c) + '</div>' +
     '<div class="pz-sub">' + esc(sub.join('　')) + '</div>' +
     '<div class="pz-sub">やめた日 ' + esc(pzDayText(c.pausedOn)) + (c.pauseMemo ? '　メモ：' + esc(c.pauseMemo) : '') + '</div></div>' +
     '<div class="pz-btns">' + btns + '</div></div>';
