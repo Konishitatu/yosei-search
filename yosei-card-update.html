@@ -50,6 +50,19 @@
 .tag.pz{background:#e4e2dc;color:#4a463e;font-weight:700}
 .pz-box{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;background:var(--soft)}
 .dup-box{border-color:#e4a5a0;background:#fff6f5}
+.hp-group{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:10px 0;background:var(--soft)}
+.hp-row{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0}
+.hp-row.changed{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}
+.hp-src{font-size:18px;font-weight:700;overflow-wrap:anywhere}
+.hp-note{font-size:14px;color:var(--warn-ink);margin-top:2px}
+.hp-to{display:block;font-size:14px;color:var(--muted);margin-top:6px}
+.hp-to input{display:block;width:100%;font:inherit;font-size:17px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;margin-top:2px}
+.hp-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.hp-chips .sugg{border-color:var(--accent);color:var(--accent)}
+.hp-cards{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+.hp-card{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0}
+.hp-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:#fff}
+.hp-foot .sp{flex:1 1 auto}
 .ofields{border:1px solid var(--line);border-radius:10px;padding:8px 12px 10px;margin:10px 0 0;background:#fff}
 .ofields legend{font-weight:700;padding:0 6px}
 .who2{white-space:nowrap}
@@ -57,7 +70,7 @@
 .pz-box p{margin:0 0 6px}
 .pz-box label{display:block;margin:8px 0;font-size:16px}
 .pz-box input[type=date],.pz-box input[type=text]{display:block;width:100%;max-width:420px;font:inherit;font-size:17px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-top:4px;background:#fff}
-.pz-msg{border-radius:8px;padding:8px 12px;margin:8px 0;font-size:17px;font-weight:700}
+.pz-msg{white-space:pre-line;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:17px;font-weight:700}
 .pz-msg.ok{background:var(--ok-bg);color:var(--ok-ink)}
 .pz-msg.warn{background:var(--warn-bg);color:var(--warn-ink)}
 .pz-msg.bad{background:var(--danger-bg);color:var(--danger-ink)}
@@ -280,6 +293,7 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
 .date-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
 .date-row input[type=date]{font:inherit;font-size:18px;min-height:44px;padding:6px 10px;border:1px solid #b9b5ab;border-radius:8px;background:#fff;color:var(--ink);flex:1 1 170px;min-width:0}
 .drug-row{display:flex;flex-wrap:wrap;gap:6px 8px;margin-bottom:12px}
+.pfields .drug-sug{margin-top:4px}
 .drug-sug{flex:1 1 100%;order:9;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.12);overflow:hidden}
 .drug-sug .sug{appearance:none;-webkit-appearance:none;font:inherit;font-size:17px;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);padding:10px 12px;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .drug-sug .sug:last-child{border-bottom:0}
@@ -434,6 +448,18 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
       <div class="pz-due" id="pzDue" hidden></div>
     </section>
 
+    <!-- 医療機関の書き方をそろえる -->
+    <section class="panel">
+      <div class="exp">
+        <div class="exp-main">
+          <h2>医療機関の書き方をそろえる</h2>
+          <p class="note" style="margin-top:0">同じ医療機関なのに書き方がちがうもの（空白・略し方・科の書き方・「一包化」などの書き込み）を、1つの書き方にそろえます。</p>
+          <p class="exp-last" id="hpHome"></p>
+        </div>
+        <button class="btn big" type="button" id="btnHp">開く</button>
+      </div>
+    </section>
+
     <h2 class="sec-title">カードを確かめる・直す</h2>
     <div class="searchbox"><input id="qPatient" type="search" placeholder="氏名・ふりがな・生年月日（例：ふるかわ／550327）" autocomplete="off" enterkeyhint="search" aria-label="患者さんを探す"></div>
     <div class="summary" id="patientSummary"></div>
@@ -467,6 +493,7 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
       <li><b>来局予想日の年</b>：GoodNotesのカードには年が書かれていないため、取り込むときに、PDFを書き出した日にいちばん近い日付として年を付けます（11月に書き出したPDFの「1/25」は、翌年の1月25日）。</li>
       <li><b>読み取り結果の確認</b>：来局予想日・氏名・薬が読み取れなかったカードや、同じ患者さんのカードが2枚あるときは、右上の「設定」の中の「読み取り結果の確認」に一覧で出ます。</li>
       <li><b>1枚のカードで2人分（ご家族）</b>：同じカード・同じ袋で予製を作るご家族は、カードの「氏名などを直す」（新しい患者さんの登録でも）→「＋ 2人目の患者さんを足す」で、2人目の氏名・ふりがな・生年月日（医療機関がちがうときは医療機関も）を入れます。2人目の名前や生年月日でも探せるようになり、氏名は「1人目・2人目」と並んで出ます。薬は2人分をまとめてカードに書きます。外すときは「2人目を外す」。</li>
+      <li><b>医療機関の書き方をそろえる</b>：ふだんの画面の「医療機関の書き方をそろえる」→「開く」。似ている書き方が組になって並びます。書き方ごとに、下の候補（「提案：」が付いたものは、空白や書き込みを外した形）を押すか、「そろえる書き方」に打ち込みます。「カード ◯ 枚（見る）」で、その書き方のカードと写真を確かめられます。最後に「そろえる」を押すと、すべてのカードで一度に置きかわります。「一包化」などの書き込みは、カードの「医療機関の欄の書き込み」に残ります。まちがえたときは「最後のそろえを元に戻す」。</li>
       <li><b>重複したカードを消す</b>：同じ氏名・生年月日・医療機関のカードが2枚以上あると、カードに「同じ患者さん・医療機関のカードが ◯ 枚」の印が付きます（「設定」→「読み取り結果の確認」に一覧が出ます）。カードを開くと、ほかのカードの来局予想日・薬の数・最後に直した日が並ぶので、見比べて、いらないほうで「この重複カードを消す」を押します。カードと写真が消え、元には戻せません。心配なときは、先に「全部入りのファイル」を書き出してください。消せるのは重複の印があるカードだけです。</li>
       <li><b>アプリの更新</b>：新しいファイルをGitHubに上げたあと、右上の「設定」→「最新の版に更新する」を押すと、新しい版に切り替わります。取り込んだ内容はそのまま残ります。</li>
       <li><b>気をつけること</b>：ホーム画面のこのアプリのアイコンを削除すると、中に記憶したカードも消えます。削除する前に、必ず「全部入りのファイル」を書き出して保管してください。</li>
@@ -646,6 +673,13 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
   </div>
 </dialog>
 
+<!-- 医療機関の書き方をそろえる -->
+<dialog id="hpDlg" class="listdlg" aria-labelledby="hpTitle">
+  <div class="dlg-head"><h3 id="hpTitle">医療機関の書き方をそろえる</h3><button class="btn small" type="button" id="hpClose">閉じる</button></div>
+  <div class="list-body" id="hpBody"></div>
+  <div class="hp-foot"><span id="hpSum"></span><span class="sp"></span><button class="btn small" type="button" id="hpUndo">最後のそろえを元に戻す</button><button class="btn primary" type="button" id="hpApply">そろえる</button></div>
+</dialog>
+
 <!-- 休止中のカードの一覧・休止カードの控え -->
 <dialog id="pzDlg" class="listdlg" aria-labelledby="pzTitle">
   <div class="dlg-head"><h3 id="pzTitle">休止中のカード</h3><button class="btn small" type="button" id="pzClose">閉じる</button></div>
@@ -662,7 +696,7 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
 
 <script>
 'use strict';
-const APP_VERSION = 'v2026.12.21-1';
+const APP_VERSION = 'v2026.12.21-2';
 
 /* 文字の変換表：Adobe-Japan1 の文字番号（CID）→ Unicode。
    出典：Adobe "mapping-resources-pdf" Adobe-Japan1-UCS2 (Version 10.002)。異体字セレクタは除去済み。
@@ -1711,11 +1745,12 @@ const state = {
      visit: 来局予想日 'YYYY-MM-DD' または null, drugs: ['薬の名前', …], hasPhoto: 写真があるか,
      updatedAt: 最後に内容が変わった時刻（ミリ秒）, paused: 休止,
      imp: 取り込み元 { file, page, raw: [PDFから読み取った文字], warns: [取り込み時の注意], photoNote: 写真がない理由 },
+     hospNote: 医療機関の書き方をそろえたときに、医療機関の欄から外した書き込み（「一包化」など）,
      others: 同じカード（同じ袋）で予製を作る、2人目の患者さん [{ name, kana, birth, hospital }]（ご家族など。hospital は1人目と同じなら ''）,
      pausedOn: 予製をやめると決めた日（'2026-12-14'。休止中だけ）, pauseMemo: 休止のメモ,
      pk: 一包化の印。null＝未設定／配列＝drugs と同じ順に '' （印なし）・'p'（一包化・バラ）・'h'（分割錠＝半錠・1/4錠などに割って分包） }
    検索のための「そろえた文字」や確認事項（issues・warns・dup）は、開くたびに作り直す（記憶しない） */
-const STORED = ['id', 'name', 'kana', 'birth', 'hospital', 'visit', 'drugs', 'hasPhoto', 'updatedAt', 'paused', 'imp', 'pk', 'pausedOn', 'pauseMemo', 'others'];
+const STORED = ['id', 'name', 'kana', 'birth', 'hospital', 'visit', 'drugs', 'hasPhoto', 'updatedAt', 'paused', 'imp', 'pk', 'pausedOn', 'pauseMemo', 'others', 'hospNote'];
 function toRecord(c) { const r = {}; for (const k of STORED) r[k] = c[k]; return r; }
 // 一包化の印：画面の言葉（本人が決めた表記）と、全部入りのファイルに書く値（表記を変えても変わらないように別にしておく）
 const PK_LABEL = { '': 'なし', p: '一包化・バラ', h: '分割錠' };
@@ -1776,6 +1811,7 @@ function derive(c) {
   c.nameKey = normKey(c.name); c.kanaKey = normKey(c.kana); c.hospKey = normKey(c.hospital);
   // 2人目の患者さん（同じ袋で作るご家族）。探すときは、2人目の氏名・ふりがな・生年月日でも見つかるようにする
   c.others = cleanOthers(c.others);
+  c.hospNote = typeof c.hospNote === 'string' ? c.hospNote : '';
   c.subs = c.others.map(o => {
     const s = derive2({ name: o.name, kana: o.kana, birth: o.birth, hospital: o.hospital || c.hospital });
     s.month = c.month; s.day = c.day;
@@ -2179,6 +2215,7 @@ function cardJson(c, photo) {
     photo,
     updatedAt: isoLocal(new Date(c.updatedAt)), paused: !!c.paused,
   };
+  if (c.hospNote) o.hospitalNote = c.hospNote;   // 医療機関の欄から外した書き込み（「一包化」など）
   if (c.others && c.others.length) o.others = c.others.map(x => ({ name: x.name, kana: x.kana, birth: x.birth || null, hospital: x.hospital || '' }));   // 2人目の患者さん（同じ袋のご家族）
   if (c.paused) { o.pausedOn = c.pausedOn || null; o.pauseMemo = c.pauseMemo || ''; }   // 予製をやめると決めた日とメモ
   o.import = c.imp ? { file: c.imp.file, page: c.imp.page, raw: c.imp.raw, warns: c.imp.warns, photoNote: c.imp.photoNote || '' } : null;
@@ -2293,7 +2330,7 @@ function cardFromJson(s, id, now) {
     drugs: ds.map(d => d[0]), pk: s.packSet === true ? ds.map(d => d[1]) : null,
     hasPhoto: false, updatedAt: timeOf(s.updatedAt, now), paused: !!s.paused,
     pausedOn: s.paused ? isoDay(s.pausedOn) : null, pauseMemo: s.paused ? str(s.pauseMemo, PZ_MEMO_MAX) : '',
-    others: cleanOthers(s.others),
+    others: cleanOthers(s.others), hospNote: str(s.hospitalNote, 100),
     imp: im ? { file: str(im.file), page: int(im.page, 1, 100000) || 0, raw: (Array.isArray(im.raw) ? im.raw : []).map(x => str(x, 2000)), warns: (Array.isArray(im.warns) ? im.warns : []).map(x => str(x)), photoNote: str(im.photoNote) } : null,
   };
 }
@@ -2497,6 +2534,7 @@ function renderAll() {
   $('#nmHome').textContent = nmHomeText();
   $('#pkHome').textContent = pkHomeText();
   renderPzHome();
+  $('#hpHome').textContent = hpHomeText();
 }
 
 function sortRows(rows) {
@@ -2599,6 +2637,7 @@ function openCard(id) {
     '<dt>カードの番号</dt><dd>' + c.id + '</dd>' +
     '<dt>最後に直した日</dt><dd>' + esc(fmtYMD(new Date(c.updatedAt))) + '</dd>' +
     '<dt>取り込み元</dt><dd>' + esc(c.imp ? whereOf(c) || '—' : 'このアプリで作ったカード') + '</dd>' +
+    (c.hospNote ? '<dt>医療機関の欄の書き込み</dt><dd>' + esc(c.hospNote) + '</dd>' : '') +
     (c.others || []).map(o => '<dt>2人目の患者さん</dt><dd>' + esc(o.name + (o.kana ? '（' + o.kana + '）' : '') + (o.birth ? '　' + fmtBirth(o.birth) : '') + (o.hospital ? '　' + o.hospital : '')) + '</dd>').join('') + '</dl>' +
     pzCardHtml(c) + dupBoxHtml(c) +
     (tags ? '<div>' + tags + '</div>' : '') +
@@ -3081,15 +3120,22 @@ function drugSuggest(text) {
 }
 // 薬の欄のすぐ下に候補を出す（日本語の変換中は出さない。変換を決めたら出す）
 function showDrugSug(inp) {
-  const row = inp.closest('.drug-row');
-  if (!row) return;
-  let box = row.querySelector('.drug-sug');
-  const hits = drugSuggest(inp.value.trim());
+  const hosp = inp.classList.contains('hosp-in');
+  let box = inp.nextElementSibling && inp.nextElementSibling.classList.contains('drug-sug') ? inp.nextElementSibling : null;
+  const hits = hosp ? hospSuggest(inp.value.trim()) : drugSuggest(inp.value.trim());
   if (!hits.length) { if (box) box.remove(); return; }
   if (!box) { box = document.createElement('div'); box.className = 'drug-sug'; box.setAttribute('role', 'listbox'); inp.insertAdjacentElement('afterend', box); }
   box.innerHTML = hits.map(h => '<button type="button" class="sug" data-sug="' + esc(h.name) + '">' + esc(h.name) + '<span>' + (h.n ? 'カード ' + h.n + ' 枚' : '正式名称') + '</span></button>').join('');
 }
 function hideDrugSug(row) { const b = row && row.querySelector('.drug-sug'); if (b) b.remove(); }
+// 医療機関の欄にも候補をつなぐ（打つたびに出す・変換中は待つ・離れたら閉じる）
+function attachHospSug() {
+  for (const inp of all('#sessPanel .hosp-in')) {
+    inp.addEventListener('input', e => { if (!e.isComposing) showDrugSug(inp); });
+    inp.addEventListener('compositionend', () => showDrugSug(inp));
+    inp.addEventListener('blur', () => setTimeout(() => { const b = inp.nextElementSibling; if (document.activeElement !== inp && b && b.classList.contains('drug-sug')) b.remove(); }, 150));
+  }
+}
 /* ---------- 氏名・ふりがな・生年月日・医療機関（新しい患者さん・直すとき） ---------- */
 const tidy = v => String(v || '').normalize('NFKC').replace(/\s+/g, ' ').trim();
 // 生年月日の入力を読む（カードの読み取りと同じ決まり。和暦・西暦・両方を並べた書き方のどれでも）
@@ -3115,10 +3161,20 @@ function grabP() {
   const o = ed.p.others[0];
   if (o && $('#oName')) { o.name = $('#oName').value; o.kana = $('#oKana').value; o.birth = $('#oBirth').value; o.hospital = $('#oHosp').value; }
 }
-function hospOptions() {
+// 医療機関の候補：カードにある書き方（多い順）
+function hospCounts() {
   const n = new Map();
-  for (const c of state.cards) if (c.hospital) n.set(c.hospital, (n.get(c.hospital) || 0) + 1);
-  return Array.from(n).sort((a, b) => b[1] - a[1]).map(([h]) => '<option value="' + esc(h) + '">').join('');
+  for (const c of state.cards) {
+    if (c.hospital) n.set(c.hospital, (n.get(c.hospital) || 0) + 1);
+    for (const o of (c.others || [])) if (o.hospital) n.set(o.hospital, (n.get(o.hospital) || 0) + 1);
+  }
+  return n;
+}
+function hospSuggest(text) {
+  const q = normKey(text);
+  if (!q) return [];
+  return Array.from(hospCounts()).filter(([h]) => h !== text && normKey(h).includes(q))
+    .sort((a, b) => (normKey(b[0]).startsWith(q) - normKey(a[0]).startsWith(q)) || b[1] - a[1]).slice(0, SUG_MAX).map(([name, n]) => ({ name, n }));
 }
 function pFieldsHtml() {
   const p = ed.p;
@@ -3126,8 +3182,8 @@ function pFieldsHtml() {
     '<label>氏名（姓と名の間はスペース）<input id="pName" type="text" autocomplete="off" value="' + esc(p.name) + '"></label>' +
     '<label>ふりがな<input id="pKana" type="text" autocomplete="off" value="' + esc(p.kana) + '"></label>' +
     '<label>生年月日（例：S55.3.27／550327／19800327）<input id="pBirth" type="text" autocomplete="off" inputmode="text" value="' + esc(p.birth) + '"><span class="bshow" id="pBirthShow"></span></label>' +
-    '<label>医療機関（大きな病院は科も）<input id="pHosp" type="text" autocomplete="off" list="hospList" value="' + esc(p.hospital) + '"></label>' +
-    '<datalist id="hospList">' + hospOptions() + '</datalist>' + otherFieldsHtml() + '</div>';
+    '<label>医療機関（大きな病院は科も）<input id="pHosp" class="hosp-in" type="text" autocomplete="off" autocorrect="off" spellcheck="false" value="' + esc(p.hospital) + '"></label>' +
+    otherFieldsHtml() + '</div>';
 }
 // 2人目の患者さん（同じカード・同じ袋で予製を作るご家族）の欄
 function otherFieldsHtml() {
@@ -3137,7 +3193,7 @@ function otherFieldsHtml() {
     '<label>氏名<input id="oName" type="text" autocomplete="off" value="' + esc(o.name) + '"></label>' +
     '<label>ふりがな<input id="oKana" type="text" autocomplete="off" value="' + esc(o.kana) + '"></label>' +
     '<label>生年月日<input id="oBirth" type="text" autocomplete="off" inputmode="text" value="' + esc(o.birth) + '"><span class="bshow" id="oBirthShow"></span></label>' +
-    '<label>医療機関（1人目と同じなら空のまま）<input id="oHosp" type="text" autocomplete="off" list="hospList" value="' + esc(o.hospital) + '"></label>' +
+    '<label>医療機関（1人目と同じなら空のまま）<input id="oHosp" class="hosp-in" type="text" autocomplete="off" autocorrect="off" spellcheck="false" value="' + esc(o.hospital) + '"></label>' +
     '<div class="who-btns"><button type="button" class="btn small" data-act="delOther">2人目を外す</button></div></fieldset>';
 }
 function showBirth() {
@@ -3220,6 +3276,7 @@ function renderForm(c) {
   updatePkUI();
   if ($('#pBirth')) { $('#pBirth').addEventListener('input', showBirth); showBirth(); }
   if ($('#oBirth')) $('#oBirth').addEventListener('input', showBirth);
+  attachHospSug();
   updateDateUI();
 }
 // 一包化の印のボタン（なし／一包化・バラ／分割錠）。どこでも同じ並び
@@ -3570,8 +3627,8 @@ function initStage2() {
   $('#sessPanel').addEventListener('click', e => {
     const sg = e.target.closest('[data-sug]');
     if (sg) {
-      const row = sg.closest('.drug-row'), inp = row && row.querySelector('.drug-in');
-      if (inp) { inp.value = sg.dataset.sug; hideDrugSug(row); inp.focus(); }
+      const box = sg.closest('.drug-sug'), inp = box && box.previousElementSibling;
+      if (inp) { inp.value = sg.dataset.sug; box.remove(); inp.focus(); }
       return;
     }
     if (pkClick(e)) return;
@@ -4175,7 +4232,8 @@ function renderPk() {
   if (c.birth) sub.push('生年月日 ' + fmtBirth(c.birth));
   el.innerHTML = '<div class="who"><div class="who-main"><div class="res-name">' + nameHtml(c) + '</div>' +
     '<div class="res-sub">' + esc(sub.join('　')) + '</div>' +
-    '<div class="res-sub">来局予想日 ' + (c.visit ? esc(fmtYMD(parseISODate(c.visit))) : 'なし') + '　カードの番号 ' + c.id + '</div></div></div>' +
+    '<div class="res-sub">来局予想日 ' + (c.visit ? esc(fmtYMD(parseISODate(c.visit))) : 'なし') + '　カードの番号 ' + c.id + '</div>' +
+    (c.hospNote ? '<div class="res-sub"><span class="tag pk-u">医療機関の欄の書き込み：' + esc(c.hospNote) + '</span></div>' : '') + '</div></div>' +
     '<h4>薬と一包化の印</h4>' +
     (c.drugs.length ? '<div class="pk-bar' + (pkv.set ? '' : ' unset') + '" id="pkvBar">' + pkBarHtml(pkv.set, c.drugs.length) + '</div>' +
       '<div id="pkvRows"' + (pkv.set ? '' : ' class="pk-unset"') + '>' + c.drugs.map((t, i) => '<div class="pk-drug" data-i="' + i + '"><span class="pk-name">' + esc(t) + '</span>' + pkSegHtml(t) + '</div>').join('') + '</div>'
@@ -4287,7 +4345,7 @@ const todayISO = () => isoOf(todayMidnight());
 // お知らせ：カードの画面や一覧（重ねて開く画面）が開いていると、ふだんのお知らせはその下に隠れて見えない。
 // そのときは、開いている画面の中にお知らせを出す
 function pzMsg(text, kind) {
-  const el = $('#dlg').open ? $('#pzMsg') : $('#pzDlg').open ? $('#pzListMsg') : null;
+  const el = $('#dlg').open ? $('#pzMsg') : $('#pzDlg').open ? $('#pzListMsg') : $('#hpDlg').open ? $('#hpMsg') : null;
   if (!el) { showNotice(text, kind); return; }
   el.textContent = text;
   el.className = 'pz-msg ' + (kind || 'ok');
@@ -4698,6 +4756,219 @@ function initPz() {
 }
 
 /* =========================================================
+   17. 医療機関の書き方をそろえる
+       医療機関には元になるデータ（薬の供給状況のExcelにあたるもの）がないので、カードにある書き方どうしを見比べて、
+       書き方ごとに「何にそろえるか」を本人が選ぶ。似ている書き方を組にして並べる（科の書き方の違いも同じ組で選べる）
+       医療機関の欄に書き足していた「一包化」などは、そろえるときに欄から外して、カードの hospNote に残す
+   ========================================================= */
+const hp = { targets: new Map(), showAll: false, open: null };
+// 医療機関の欄に書き足されることがある書き込み（本人の話：医療機関名＋一包化などの記載）
+const HP_NOTE_RE = /(一包化?|粉砕|分包|半錠|別包|簡易懸濁|ODP|PTP|バラ|つぶし)/g;
+// 組にまとめるための形：書き込み・かっこ・空白を外し、全角半角・ひらがなカタカナをそろえる
+const hpKey = t => normKey(String(t || '').normalize('NFKC').replace(/[（(【\[].*?[）)】\]]/g, ' ').replace(HP_NOTE_RE, ' '));
+const hpNotes = t => Array.from(new Set((String(t || '').normalize('NFKC').match(HP_NOTE_RE) || [])));
+// 文字の違いの数（打ち間違いらしい書き方を見つける）
+function editDist(a, b) {
+  if (Math.abs(a.length - b.length) > 2) return 9;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length];
+}
+// 書き方の一覧と、似ている書き方の組
+function hpGroups() {
+  const counts = hospCounts();
+  const list = Array.from(counts).map(([text, n]) => ({ text, n, key: hpKey(text) }));
+  const parent = list.map((_, i) => i);
+  const find = i => (parent[i] === i ? i : (parent[i] = find(parent[i])));
+  const join = (i, j) => { parent[find(i)] = find(j); };
+  for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+    const a = list[i].key, b = list[j].key;
+    if (!a || !b) continue;
+    const short = a.length <= b.length ? a : b, long = a.length <= b.length ? b : a;
+    if (a === b || (short.length >= 3 && long.startsWith(short)) || (short.length >= 4 && editDist(a, b) <= (short.length >= 8 ? 2 : 1))) join(i, j);
+  }
+  const byRoot = new Map();
+  list.forEach((x, i) => { const r = find(i); if (!byRoot.has(r)) byRoot.set(r, []); byRoot.get(r).push(x); });
+  return Array.from(byRoot.values()).map(g => {
+    g.sort((a, b) => b.n - a.n || a.text.length - b.text.length);
+    // 提案：同じ形（書き込み・空白を外すと同じ）の書き方のうち、書き込みのない・いちばん多い書き方
+    for (const x of g) {
+      const same = g.filter(y => y.key === x.key).sort((a, b) => (hpNotes(a.text).length - hpNotes(b.text).length) || b.n - a.n || a.text.length - b.text.length);
+      x.suggest = same[0].text !== x.text ? same[0].text : (hpNotes(x.text).length ? tidy(x.text.normalize('NFKC').replace(HP_NOTE_RE, ' ')) : null);
+    }
+    return g;
+  }).sort((a, b) => (b.length > 1) - (a.length > 1) || a[0].key.localeCompare(b[0].key, 'ja'));
+}
+const hpTarget = t => (hp.targets.has(t) ? hp.targets.get(t) : t);
+// そろえると変わるカードの数
+function hpPlan() {
+  const map = new Map();
+  for (const [from, to] of hp.targets) { const t = tidy(to); if (t && t !== from) map.set(from, t); }
+  let cards = 0;
+  for (const c of state.cards) if (map.has(c.hospital) || (c.others || []).some(o => map.has(o.hospital))) cards++;
+  return { map, cards };
+}
+function hpHomeText() {
+  if (!state.info) return '';
+  const g = hpGroups();
+  const multi = g.filter(x => x.length > 1).length, kinds = g.reduce((n, x) => n + x.length, 0);
+  return '医療機関の書き方 ' + kinds + ' 種類（似ている書き方の組 ' + multi + '）' + (state.info.hpLast ? '／最後にそろえた日 ' + fmtYMD(new Date(state.info.hpLast.at)) : '');
+}
+function openHp() {
+  if (!state.info) return;
+  hp.targets = new Map(); hp.open = null;
+  renderHp();
+  const d = $('#hpDlg');
+  if (!d.open) d.showModal();
+  $('#hpBody').scrollTop = 0;
+}
+function renderHp() {
+  const groups = hpGroups(), shown = hp.showAll ? groups : groups.filter(g => g.length > 1);
+  let html = '<p class="pz-msg" id="hpMsg" role="status" hidden></p>' +
+    '<p class="note" style="margin-top:0">似ている書き方を組にして並べています。書き方ごとに「そろえる書き方」を選ぶか打ち込み、下の「そろえる」を押すと、すべてのカードで一度に置きかわります。科の書き方も同じように選べます。「一包化」などの書き込みは、医療機関の欄から外して、カードの「医療機関の欄の書き込み」に残します。</p>' +
+    '<div class="who-btns"><button type="button" class="btn small' + (hp.showAll ? '' : ' primary') + '" data-hpf="multi">似ている書き方がある組（' + groups.filter(g => g.length > 1).length + '）</button>' +
+    '<button type="button" class="btn small' + (hp.showAll ? ' primary' : '') + '" data-hpf="all">すべての書き方（' + groups.reduce((n, g) => n + g.length, 0) + '）</button></div>';
+  if (!shown.length) html += '<p>似ている書き方の組はありません。</p>';
+  shown.forEach((g, gi) => {
+    const sugs = g.filter(x => x.suggest && hpTarget(x.text) === x.text);
+    html += '<div class="hp-group">' + (g.length > 1 && sugs.length ? '<div class="who-btns" style="margin:0 0 6px"><button type="button" class="btn small" data-hpsug="' + gi + '">この組を提案どおりにする（' + sugs.length + ' 件）</button></div>' : '');
+    for (const x of g) {
+      const t = hpTarget(x.text), changed = tidy(t) !== x.text, notes = hpNotes(x.text);
+      const others = g.filter(y => y.text !== x.text).map(y => y.text);
+      const chips = Array.from(new Set([x.suggest, ...others].filter(Boolean))).slice(0, 6);
+      html += '<div class="hp-row' + (changed ? ' changed' : '') + '" data-hptext="' + esc(x.text) + '">' +
+        '<div class="hp-src">' + esc(x.text) + '<button type="button" class="n-cntbtn" data-hpcards="1">カード ' + x.n + ' 枚' + (hp.open === x.text ? '（閉じる）' : '（見る）') + '</button></div>' +
+        (notes.length ? '<div class="hp-note">書き込み：' + esc(notes.join('・')) + '</div>' : '') +
+        '<label class="hp-to">そろえる書き方<input type="text" class="hp-in" autocomplete="off" autocorrect="off" spellcheck="false" value="' + esc(t) + '"></label>' +
+        (chips.length ? '<div class="hp-chips">' + chips.map(ch => '<button type="button" class="btn small' + (ch === x.suggest ? ' sugg' : '') + '" data-hpto="' + esc(ch) + '">' + (ch === x.suggest ? '提案：' : '') + esc(ch) + '</button>').join('') +
+          (changed ? '<button type="button" class="btn small" data-hpto="' + esc(x.text) + '">元のまま</button>' : '') + '</div>' : '') +
+        (hp.open === x.text ? hpCardsHtml(x.text) : '') + '</div>';
+    }
+    html += '</div>';
+  });
+  $('#hpBody').innerHTML = html;
+  renderHpFoot();
+}
+function hpCardsHtml(text) {
+  const list = state.cards.filter(c => c.hospital === text || (c.others || []).some(o => o.hospital === text)).sort((a, b) => (a.kanaKey || a.nameKey).localeCompare(b.kanaKey || b.nameKey, 'ja'));
+  return '<div class="hp-cards">' + list.slice(0, 30).map(c => '<div class="hp-card"><span>' + esc(namesText(c)) + (c.paused ? ' <span class="tag pz">休止中</span>' : '') + '</span><button type="button" class="btn small" data-open="' + c.id + '">写真を見る</button></div>').join('') +
+    (list.length > 30 ? '<p class="note">ほか ' + (list.length - 30) + ' 枚</p>' : '') + '</div>';
+}
+function renderHpFoot() {
+  const plan = hpPlan();
+  $('#hpSum').textContent = plan.map.size ? 'そろえる書き方 ' + plan.map.size + ' 種類・変わるカード ' + plan.cards + ' 枚' : 'まだ選んでいません';
+  $('#hpApply').disabled = !plan.map.size;
+  $('#hpUndo').disabled = !(state.info && state.info.hpLast);
+}
+// 医療機関の書き方を置きかえる（外した書き込みは hospNote に足す）
+function hpConvert(text, to, oldNote) {
+  const removed = [];
+  const src = tidy(String(text).normalize('NFKC')), dst = tidy(String(to).normalize('NFKC'));
+  if (src.includes(dst)) { const rest = tidy(src.replace(dst, ' ')); if (rest && hpNotes(rest).length) removed.push(rest); }
+  else for (const n of hpNotes(src)) if (!dst.includes(n)) removed.push(n);
+  const note = Array.from(new Set((oldNote ? oldNote.split('・') : []).concat(removed))).filter(Boolean).join('・');
+  return { hospital: to, note };
+}
+async function hpApply() {
+  if (!state.info || state.loading) return;
+  if (state.sess) { pzMsg('写真からの更新の途中（中断中も含む）は、医療機関の書き方をそろえられません。「更新を終わる」を押してから、そろえてください。', 'warn'); return; }
+  const plan = hpPlan();
+  if (!plan.map.size) return;
+  const before = new Set(state.cards.filter(c => c.dup > 1).map(c => c.id));
+  if (!(await ask('医療機関の書き方をそろえますか？',
+    '書き方 ' + plan.map.size + ' 種類を、カード ' + plan.cards + ' 枚で置きかえます。\\n' + Array.from(plan.map).slice(0, 8).map(([a, b]) => '　' + a + ' → ' + b).join('\\n') + (plan.map.size > 8 ? '\\n　ほか ' + (plan.map.size - 8) + ' 種類' : '') +
+    '\\n\\n「一包化」などの書き込みは、カードの「医療機関の欄の書き込み」に残します。\\n「最後のそろえを元に戻す」で戻せます。\\n検索アプリのカレンダーで印を付けている患者さんは、印が「未作成」に戻ります。', 'そろえる', false))) return;
+  state.loading = true;
+  const changes = [], recs = [];
+  const info2 = Object.assign({}, state.info, { changedAt: nowSec() });
+  for (const c of state.cards) {
+    const mainTo = plan.map.get(c.hospital);
+    const othersTo = (c.others || []).map(o => (plan.map.has(o.hospital) ? Object.assign({}, o, { hospital: plan.map.get(o.hospital) }) : o));
+    const othersChanged = JSON.stringify(othersTo) !== JSON.stringify(c.others || []);
+    if (!mainTo && !othersChanged) continue;
+    const conv = mainTo ? hpConvert(c.hospital, mainTo, c.hospNote) : { hospital: c.hospital, note: c.hospNote };
+    const rec = Object.assign(toRecord(c), { hospital: conv.hospital, hospNote: conv.note, others: othersTo, updatedAt: editTime(c) });
+    changes.push([c.id, c.hospital, c.hospNote || '', JSON.stringify(c.others || []), rec.updatedAt]);
+    recs.push(rec);
+  }
+  info2.hpLast = { at: nowSec(), changes };
+  try {
+    const db = await idb();
+    const tx = db.transaction(['meta', 'cards'], 'readwrite');
+    for (const r of recs) tx.objectStore('cards').put(r);
+    tx.objectStore('meta').put(info2, 'info');
+    await txDone(tx);
+  } catch (e) { state.loading = false; pzMsg('そろえられませんでした。もう一度試してください。', 'bad'); return; }
+  state.loading = false;
+  for (const r of recs) { const c = cardById(r.id); Object.assign(c, r); derive(c); }
+  state.info = info2;
+  computeDup(state.cards);
+  nmDirty();
+  hp.targets = new Map(); hp.open = null;
+  renderHp(); renderAll();
+  const newDup = state.cards.filter(c => c.dup > 1 && !before.has(c.id)).length;
+  pzMsg('医療機関の書き方を ' + plan.map.size + ' 種類、カード ' + recs.length + ' 枚でそろえました。' + (newDup ? '\\nそろえたことで、重複の印が付いたカードが ' + newDup + ' 枚あります（設定の「読み取り結果の確認」で確かめられます）。' : ''), 'ok');
+}
+async function hpUndo() {
+  const last = state.info && state.info.hpLast;
+  if (!last || state.loading) return;
+  if (state.sess) { pzMsg('写真からの更新の途中（中断中も含む）は、元に戻せません。「更新を終わる」を押してから戻してください。', 'warn'); return; }
+  if (!(await ask('最後のそろえを元に戻しますか？', fmtYMD(new Date(last.at)) + ' にそろえた医療機関の書き方を、そろえる前に戻します（カード ' + last.changes.length + ' 枚）。そのあとに直したカードは、そのままにします。', '元に戻す', false))) return;
+  state.loading = true;
+  const recs = [];
+  let skipped = 0;
+  for (const [id, hosp, note, others, at] of last.changes) {
+    const c = cardById(id);
+    if (!c) continue;
+    if (c.updatedAt !== at) { skipped++; continue; }
+    recs.push(Object.assign(toRecord(c), { hospital: hosp, hospNote: note, others: JSON.parse(others), updatedAt: editTime(c) }));
+  }
+  const info2 = Object.assign({}, state.info, { changedAt: nowSec(), hpLast: null });
+  try {
+    const db = await idb();
+    const tx = db.transaction(['meta', 'cards'], 'readwrite');
+    for (const r of recs) tx.objectStore('cards').put(r);
+    tx.objectStore('meta').put(info2, 'info');
+    await txDone(tx);
+  } catch (e) { state.loading = false; pzMsg('戻せませんでした。もう一度試してください。', 'bad'); return; }
+  state.loading = false;
+  for (const r of recs) { const c = cardById(r.id); Object.assign(c, r); derive(c); }
+  state.info = info2;
+  computeDup(state.cards); nmDirty();
+  renderHp(); renderAll();
+  pzMsg('元に戻しました（カード ' + recs.length + ' 枚）。' + (skipped ? 'そろえたあとに直したカード ' + skipped + ' 枚は、そのままにしました。' : ''), 'ok');
+}
+function initHp() {
+  $('#btnHp').addEventListener('click', openHp);
+  $('#hpClose').addEventListener('click', () => $('#hpDlg').close());
+  $('#hpApply').addEventListener('click', hpApply);
+  $('#hpUndo').addEventListener('click', hpUndo);
+  $('#hpBody').addEventListener('input', e => {
+    const inp = e.target.closest('.hp-in');
+    if (!inp) return;
+    const t = inp.closest('[data-hptext]').dataset.hptext;
+    hp.targets.set(t, inp.value);
+    inp.closest('.hp-row').classList.toggle('changed', tidy(inp.value) !== t);
+    renderHpFoot();
+  });
+  $('#hpBody').addEventListener('click', e => {
+    const f = e.target.closest('[data-hpf]'), to = e.target.closest('[data-hpto]'), sg = e.target.closest('[data-hpsug]'), cards = e.target.closest('[data-hpcards]');
+    if (f) { hp.showAll = f.dataset.hpf === 'all'; renderHp(); return; }
+    if (to) { const t = to.closest('[data-hptext]').dataset.hptext; hp.targets.set(t, to.dataset.hpto); renderHp(); return; }
+    if (cards) { const t = cards.closest('[data-hptext]').dataset.hptext; hp.open = hp.open === t ? null : t; renderHp(); return; }
+    if (sg) {
+      const groups = hp.showAll ? hpGroups() : hpGroups().filter(g => g.length > 1), g = groups[+sg.dataset.hpsug];
+      if (g) for (const x of g) if (x.suggest && hpTarget(x.text) === x.text) hp.targets.set(x.text, x.suggest);
+      renderHp();
+    }
+  });
+}
+
+/* =========================================================
    13. 操作のつなぎこみ
    ========================================================= */
 function debounce(fn, ms) { let t = null; return () => { clearTimeout(t); t = setTimeout(fn, ms); }; }
@@ -4802,6 +5073,7 @@ function init() {
   initNames();
   initPk();
   initPz();
+  initHp();
   renderAll();
   // 前回このiPadに記憶した内容があれば、すぐに使えるようにする
   Promise.all([restoreSaved(), nmLoad()]).then(([ok]) => {
