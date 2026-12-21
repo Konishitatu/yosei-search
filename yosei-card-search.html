@@ -200,6 +200,20 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
 .set-label{display:block;font-size:16px;margin:8px 0 4px}
 .set-input{width:100%;font:inherit;font-size:18px;padding:8px 10px;border:2px solid #b9b5ab;border-radius:8px;background:#fff;color:var(--ink)}
 .hchips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+/* タブをまちがえたときの案内（反対のタブで見つかる件数） */
+.crosshint{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px;padding:10px 14px;border-radius:10px;background:var(--accent-weak);font-size:17px}
+.crosshint b{font-size:19px}
+/* 押せないボタンは薄くする */
+.btn:disabled{opacity:.45;cursor:default}
+/* 設定：使い始めの一括登録 */
+.bulkbox{margin:16px 0 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.bulkbox h5{margin:0 0 6px;font-size:18px}
+.bulkrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0;font-size:17px}
+.bulkrow input[type=date]{font:inherit;font-size:18px;padding:6px 8px;border:2px solid #b9b5ab;border-radius:8px;background:#fff;color:var(--ink)}
+.bulkcount{font-size:17px;margin:10px 0 0}
+.bulkcount b{font-size:20px}
+.bulkmsg{margin:10px 0 0}
+.clovernote{margin:8px 0 0;padding:8px 12px;background:var(--clover);border-radius:8px;font-size:16px}
 #cloverPick{margin-top:10px}
 #cloverPick summary{cursor:pointer;font-size:17px;padding:8px 0}
 .vchip.byword{opacity:.75;cursor:default}
@@ -328,8 +342,10 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
       <li><b>患者さんで探す</b>：氏名・ふりがな・生年月日・医療機関名で探せます。生年月日は、和暦（550327、55.3.27）でも西暦（19800327、1980.3.27）でも探せます（カードにどちらで書いてあっても見つかります）。来局予想日（例：12/2）でも探せます。名字と名前の間のスペースは入れなくても大丈夫です。</li>
       <li>カードの日付には年が書かれていないため、<b>今日にいちばん近い日付</b>として扱います（11月に見た「1/25」は来年の1月25日）。</li>
       <li>「カードを見る」を押すと、PDFに入っているカードの写真（1日量・日数・カクホの印など）と、読み取った文字をそのまま確認できます。</li>
-      <li><b>カレンダー</b>：来局予想日ごとに、予製がどこまで進んでいるかを確かめます。日付を押すと、その日の患者さんが左（🍀＝精神科）と右（それ以外）に分かれて並びます。患者さんごとに「未作成／ピッキング済み／鑑査済／完成」のどれかを押して印を付けます。薬が足りないときは、段階とは別に、「カード」の左の「不足あり」を押して印を付けます（もう一度押すと外れます）。「不足あり」が付いたまま「完成」を押すと、不足分を補充したかを確かめてから完成にし、「不足あり」の印を消します。「完成」の予製に「不足あり」を付けると、段階は「鑑査済」に戻ります（まちがえて押したときは、もう一度押すと「完成」に戻ります）。付けた印は、この端末の中にだけ記憶します。患者さんが来局してカードの来局予想日が新しくなると、印は「未作成」に戻ります。🍀にする医療機関は、右上の「設定」で選びます。カレンダーのタブは、最初は出ていません。使う端末で、「設定」→「カレンダー」の「表示する」を選ぶと出ます。</li>
+      <li><b>カレンダー</b>：来局予想日ごとに、予製がどこまで進んでいるかを確かめます。日付を押すと、その日の患者さんが左（🍀＝精神科）と右（それ以外）に分かれて並びます。患者さんごとに「未作成／ピッキング済み／鑑査済／完成」のどれかを押して印を付けます。薬が足りないときは、段階とは別に、「カード」の左の「不足あり」を押して印を付けます（もう一度押すと外れます）。「不足あり」が付いたまま「完成」を押すと、不足分を補充したかを確かめてから完成にし、「不足あり」の印を消します。「完成」の予製に「不足あり」を付けると、段階は「鑑査済」に戻ります（まちがえて押したときは、もう一度押すと「完成」に戻ります）。付けた印は、この端末の中にだけ記憶します。患者さんが来局してカードの来局予想日が新しくなると、印は「未作成」に戻ります。🍀にする医療機関は、右上の「設定」で選びます（更新アプリでカードに🍀の印を付けた場合は、その印のほうを使います）。使い始めるときは、「設定」→「カレンダー」の「使い始めの一括登録」で、作り終わっている予製をまとめて「完成」にできます。カレンダーのタブは、最初は出ていません。使う端末で、「設定」→「カレンダー」の「表示する」を選ぶと出ます。</li>
       <li><b>薬を借りたとき</b>（カレンダーを表示している端末）：「薬で探す」「患者さんで探す」の結果と「カードを見る」の画面に、その予製の段階と「不足あり」のボタンが出ます。別の患者さんの予製から薬を借りたら、その場で「不足あり」を押しておくと、カレンダーにも出ます。「薬で探す」の「作成済みだけ」を選ぶと、すでに作ってある予製（ピッキング済み・鑑査済・完成）だけが出ます。</li>
+      <li><b>1枚のカードに2人分</b>（ご家族など）：更新アプリで2人目の患者さんを登録したカードは、2人目の氏名・ふりがな・生年月日・医療機関でも「患者さんで探す」で見つかります。氏名は「古川 詩織・古川 一郎」のようにつないで出ます。カレンダーの印は1枚のカードに1つです。</li>
+      <li><b>タブをまちがえたとき</b>：「患者さんで探す」に薬の名前を入れると、「薬の名前として ◯ 件のカードに入っています」と出ます。「「薬で探す」で見る」を押すと、入れた文字のまま切り替わります（反対も同じ）。</li>
       <li><b>更新アプリのファイル</b>：更新アプリ（予製カード更新）で書き出したファイル（yosei-data-….zip）は、右上の「設定」→「PDF・ZIPを読み込む」で、そのファイルを1つだけ選んで読み込みます。来局予想日は年つきで入っているので、過ぎた日付もそのままの年で出ます。今より古いファイルを選んだときは、入れ替える前に確かめます。</li>
       <li><b>アプリの更新</b>：新しいファイルをGitHubに上げたあと、右上の「設定」→「最新の版に更新する」を押すと、新しい版に切り替わります。読み込んだ内容はそのまま残るので、ホーム画面のアイコンを作り直す必要はありません。</li>
       <li><b>読み取り結果の確認</b>：来局予想日・氏名・薬が読み取れなかったカード、写真だけのページ、同じ患者さんのカードが2枚あるときは、右上の「設定」の中の「読み取り結果の確認」に一覧で出ます。直すときは、GoodNotesでそのページを直してからPDFを書き出し直し、もう一度読み込みます。</li>
@@ -374,11 +390,22 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
         <button type="button" class="chip" data-cal="1">表示する</button>
         <button type="button" class="chip" data-cal="0">表示しない</button>
       </div>
+      <!-- 紙のカレンダーから切り替えるときに、作り終わっている予製をまとめて「完成」にする -->
+      <div class="bulkbox" id="bulkBox" hidden>
+        <h5>使い始めの一括登録</h5>
+        <p class="note">紙のカレンダーから切り替えるときに使います。来局予想日がこの日までの予製のうち、まだ印のない（未作成の）予製を、まとめて「完成」にします。1人ずつ付けた印や「不足あり」は変えません。</p>
+        <div class="bulkrow"><span>来局予想日が</span><input type="date" id="bulkTo" aria-label="この日までの予製"><span>までの予製</span></div>
+        <p class="bulkcount" id="bulkCount"></p>
+        <div class="bulkrow"><button type="button" class="btn primary" id="btnBulk">まとめて「完成」にする</button></div>
+        <div class="bulkmsg" id="bulkMsg"></div>
+        <div class="bulkrow" id="bulkUndoRow" hidden><span id="bulkUndoText"></span><button type="button" class="btn small" id="btnBulkUndo">この一括登録を取り消す</button></div>
+      </div>
     </section>
     <!-- カレンダーで左側（🍀）に分ける医療機関 -->
     <section class="set-sec" id="cloverSec">
       <h4>🍀（精神科）の医療機関</h4>
       <p class="note">カレンダーでは、ここで選んだ医療機関のカードを枠の左側（🍀）に、それ以外を右側に分けて表示します。</p>
+      <p class="clovernote" id="cloverMarks" hidden></p>
       <label class="set-label" for="cloverWords">名前の一部で指定（「、」で区切ります。例：精神、心療、メンタル）</label>
       <input type="text" id="cloverWords" class="set-input" autocomplete="off">
       <details id="cloverPick" hidden>
@@ -424,7 +451,7 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
 
 <script>
 'use strict';
-const APP_VERSION = 'v2026.11.16-1';
+const APP_VERSION = 'v2026.12.21-2';
 
 /* 文字の変換表：Adobe-Japan1 の文字番号（CID）→ Unicode。
    出典：Adobe "mapping-resources-pdf" Adobe-Japan1-UCS2 (Version 10.002)。異体字セレクタは除去済み。
@@ -1378,13 +1405,13 @@ function parsePatientQuery(q) {
   return out;
 }
 function matchPatient(c, terms) {
-  return terms.every(t => {
-    if (t.visit) return c.month === t.visit[0] && c.day === t.visit[1];
-    if (t.birth) return c.birthDigits === t.birth;
-    if (t.birthW) return c.birthWs.includes(t.birthW);
-    if (t.birthPart) return c.birthDigits.includes(t.birthPart) || c.birthWs.some(w => w.includes(t.birthPart));
-    return c.nameKey.includes(t.txt) || c.kanaKey.includes(t.txt) || c.hospKey.includes(t.txt);
-  });
+  return people(c).some(p => terms.every(t => {
+    if (t.visit) return c.month === t.visit[0] && c.day === t.visit[1];   // 来局予想日はカードで1つ
+    if (t.birth) return p.birthDigits === t.birth;
+    if (t.birthW) return p.birthWs.includes(t.birthW);
+    if (t.birthPart) return p.birthDigits.includes(t.birthPart) || p.birthWs.some(w => w.includes(t.birthPart));
+    return p.nameKey.includes(t.txt) || p.kanaKey.includes(t.txt) || p.hospKey.includes(t.txt);
+  }));
 }
 
 /* =========================================================
@@ -1460,6 +1487,7 @@ const state = {
   clover: { text: '', picks: [] },   // 🍀（精神科）にする医療機関：名前の一部（入力した文字）と、一覧から選んだもの
   askId: 0,                          // 「不足分は補充しましたか？」を出しているカード
   made: false,                       // 薬で探す：作成済み（ピッキング済み以上）の予製だけにしぼる
+  bulk: null,                        // 直前の一括登録 { at: 時刻, n: 枚数, to: 'YYYY-MM-DD' }（取り消し用）
   day: '', dlgCard: 0,               // 画面を作った日（日付が変わったら作り直す）／詳細を開いているカード
   cal: { y: 0, m: 0, sel: '' },      // カレンダーで表示している年・月と、選んでいる日
   showCal: false,                    // カレンダーのタブを出すか。最初は出さない。端末ごとに設定で選び、選んだ内容は版を更新しても変えない
@@ -1475,22 +1503,37 @@ function statusKey(c) {
 function stageOf(c) { const e = state.status.get(statusKey(c)); return e ? e.s : 0; }
 function shortOf(c) { const e = state.status.get(statusKey(c)); return !!(e && e.f); }
 function cloverWords() { return state.clover.text.split(/[、,，\s]+/).map(normKey).filter(Boolean); }
+// 更新アプリでカードに付けた🍀の印（c.clover が true／false）があれば、それを使う。なければ医療機関名で分ける
 function isClover(c, words) {
+  if (typeof c.clover === 'boolean') return c.clover;
   if (!c.hospKey) return false;
   return state.clover.picks.includes(c.hospKey) || (words || cloverWords()).some(w => c.hospKey.includes(w));
 }
 
 // 検索に使う「そろえた文字」などを付け足す（読み込み直後・記憶から戻したときの共通処理）
-function finishCard(c, drugTexts) {
-  c.birthDigits = c.birth ? pad2(c.birth.yy) + pad2(c.birth.mm) + pad2(c.birth.dd) : '';
+// 1人分の検索用のキー（氏名・ふりがな・医療機関・生年月日）。hospital が空なら fallbackHosp（カードの1人目の医療機関）を使う
+function personKeys(p, fallbackHosp) {
+  p.birthDigits = p.birth ? pad2(p.birth.yy) + pad2(p.birth.mm) + pad2(p.birth.dd) : '';
   // 西暦8けたでも探せるようにする。元号が書かれていない和暦は、ありうる元号（昭和・平成・令和・大正）をすべて候補にする
-  c.birthWs = [];
-  if (c.birth) {
-    const b = c.birth, tail = pad2(b.mm) + pad2(b.dd);
-    if (b.y) c.birthWs.push(b.y + tail);
-    else if (!b.era) for (const [e, max] of [['S', 64], ['H', 31], ['R', new Date().getFullYear() - 2018], ['T', 15]]) if (b.yy >= 1 && b.yy <= max) c.birthWs.push((ERA_BASE[e] + b.yy) + tail);
+  p.birthWs = [];
+  if (p.birth) {
+    const b = p.birth, tail = pad2(b.mm) + pad2(b.dd);
+    if (b.y) p.birthWs.push(b.y + tail);
+    else if (!b.era) for (const [e, max] of [['S', 64], ['H', 31], ['R', new Date().getFullYear() - 2018], ['T', 15]]) if (b.yy >= 1 && b.yy <= max) p.birthWs.push((ERA_BASE[e] + b.yy) + tail);
   }
-  c.nameKey = normKey(c.name); c.kanaKey = normKey(c.kana); c.hospKey = normKey(c.hospital);
+  p.nameKey = normKey(p.name); p.kanaKey = normKey(p.kana); p.hospKey = normKey(p.hospital || fallbackHosp || '');
+  return p;
+}
+// 1枚のカードの患者さん（1人目＝カードそのもの。2人目は更新アプリのデータの others）
+function people(c) { return c.others && c.others.length ? [c].concat(c.others) : [c]; }
+// 氏名を「・」でつなぐ（「古川 詩織・古川 一郎」）。HTML版はふりがなを人ごとに添える
+function namesText(c) { return people(c).map(p => p.name || '（氏名不明）').join('・'); }
+function namesHtml(c) {
+  return people(c).map((p, i) => (i ? '・' : '') + esc(p.name || '（氏名不明）') + (p.kana ? '<span class="kana">' + esc(p.kana) + '</span>' : '')).join('');
+}
+function finishCard(c, drugTexts) {
+  personKeys(c, '');
+  if (c.others) c.others.forEach(o => personKeys(o, c.hospital));
   c.drugs = drugTexts.map(t => ({ text: t, key: drugKey(t) }));
   c.dup = 0;
   return c;
@@ -1532,6 +1575,14 @@ function dataIssues(c, nDrugs, extraWarns) {
   for (const w of extraWarns) if (typeof w === 'string' && w && !warns.includes(w) && !issues.includes(w)) warns.push(w);
   return { issues, warns };
 }
+// 2人目の患者さん：{ name, kana, birth, hospital }。hospital が空なら1人目と同じ医療機関
+function dataOthers(a) {
+  if (!Array.isArray(a)) return undefined;
+  const list = a.filter(o => o && typeof o === 'object').slice(0, 9)
+    .map(o => ({ name: str(o.name), kana: str(o.kana), birth: dataBirth(o.birth), hospital: str(o.hospital) }))
+    .filter(o => o.name || o.kana || o.birth);
+  return list.length ? list : undefined;
+}
 function makeDataCard(rec, j, ent) {
   const visit = parseISODate(j.visit), drugs = (Array.isArray(j.drugs) ? j.drugs : []).map(d => str(d && typeof d === 'object' ? d.text : d)).filter(Boolean);
   const c = {
@@ -1539,6 +1590,8 @@ function makeDataCard(rec, j, ent) {
     visit: visit ? j.visit : '', month: visit ? visit.getMonth() + 1 : null, day: visit ? visit.getDate() : null,
     name: str(j.name), kana: str(j.kana), birth: dataBirth(j.birth), hospital: str(j.hospital),
     hasImage: !!j.photo, photo: ent ? { m: [1, 0, 0, 1, 0, 0], ent } : null,
+    clover: typeof j.clover === 'boolean' ? j.clover : null,   // 更新アプリで付けた🍀（精神科）の印。未設定は null
+    others: dataOthers(j.others),                             // 1枚のカードの2人目の患者さん（ご家族など）
     updated: Date.parse(j.updatedAt) || null,
   };
   Object.assign(c, dataIssues(c, drugs.length, j.import && Array.isArray(j.import.warns) ? j.import.warns : []));
@@ -1608,6 +1661,7 @@ async function clearSaved() {
   // 🍀の医療機関の設定（'config'）は個人の情報を含まないので残す
   tx.objectStore('meta').delete('current');
   tx.objectStore('meta').delete('status');
+  tx.objectStore('meta').delete('bulk');
   tx.objectStore('photos').clear();
   await txDone(tx);
 }
@@ -1629,13 +1683,14 @@ async function loadExtras() {
   try {
     const db = await idb();
     const st = db.transaction('meta', 'readonly').objectStore('meta');
-    const [status, config] = await Promise.all([reqDone(st.get('status')), reqDone(st.get('config'))]);
+    const [status, config, bulk] = await Promise.all([reqDone(st.get('status')), reqDone(st.get('config')), reqDone(st.get('bulk'))]);
+    if (bulk && bulk.at && bulk.n) state.bulk = { at: +bulk.at, n: +bulk.n, to: String(bulk.to || '') };
     // 前の版（段階が 未作成／作成済／不足あり／完成 だったころ）の印は、新しい形に直す：「不足あり」→「鑑査済」＋「不足あり」の印
     const old = Array.isArray(status), list = old ? status : (status && status.v === 2 && Array.isArray(status.list) ? status.list : []);
     for (const [k, e] of list) {
       if (!e || state.status.has(k)) continue;
       const s = e.s >= 1 && e.s <= 3 ? e.s : 0, f = s === 3 ? 0 : (old ? (e.s === 2 ? 1 : 0) : (e.f ? 1 : 0));
-      if (s || f) state.status.set(k, Object.assign({ s, f, t: e.t || Date.now() }, f && e.d ? { d: 1 } : null));
+      if (s || f) state.status.set(k, Object.assign({ s, f, t: e.t || Date.now() }, f && e.d ? { d: 1 } : null, s === 3 && !f && e.b ? { b: +e.b } : null));
     }
     if (old) persistStatus();
     if (config && typeof config.showCal === 'boolean') state.showCal = config.showCal;   // この端末で選んだ設定をそのまま使う
@@ -1685,7 +1740,8 @@ function buildMeta() {
       id: c.id, f: idx.get(c.fileRec), page: c.page, rawLines: c.rawLines, month: c.month, day: c.day,
       name: c.name, kana: c.kana, birth: c.birth, hospital: c.hospital, drugs: c.drugs.map(d => d.text),
       issues: c.issues, warns: c.warns, hasImage: c.hasImage, photo: c.photo ? c.photo.m : null,
-      visit: c.visit || '', no: c.no || 0, updated: c.updated || null,
+      visit: c.visit || '', no: c.no || 0, updated: c.updated || null, clover: typeof c.clover === 'boolean' ? c.clover : null,
+      others: c.others ? c.others.map(o => ({ name: o.name, kana: o.kana, birth: o.birth, hospital: o.hospital })) : undefined,
     })),
   };
 }
@@ -1709,7 +1765,8 @@ async function restoreSaved() {
       id: s.id, fileRec: state.files[s.f], page: s.page, rawLines: s.rawLines, month: s.month, day: s.day,
       name: s.name, kana: s.kana, birth: s.birth, hospital: s.hospital, issues: s.issues, warns: s.warns,
       hasImage: s.hasImage, photo: s.photo ? { m: s.photo } : null,
-      visit: s.visit || '', no: s.no || 0, updated: s.updated || null,
+      visit: s.visit || '', no: s.no || 0, updated: s.updated || null, clover: typeof s.clover === 'boolean' ? s.clover : null,
+      others: dataOthers(s.others),
     };
     if (!reparse) return finishCard(c, s.drugs);
     const p = parseCardText(s.rawLines || []);
@@ -1951,6 +2008,7 @@ function showNotice(text, kind, btnLabel, onClick) {
 // 設定の画面（読み込み・読み取り結果の確認・消去）。sec に 'check' を渡すと確認の欄を開いた状態で表示する
 function openSettings(sec) {
   closeDlg();
+  bulkMsg(''); renderBulk();
   const d = $('#setDlg');
   if (!d.open) d.showModal();
   const body = d.querySelector('.set-body');
@@ -1973,7 +2031,76 @@ function applyCal() {
   if (!state.showCal) state.made = false;
   $('#madeRow').hidden = !state.showCal;
   for (const b of document.querySelectorAll('#madeChips .chip')) b.classList.toggle('on', (b.dataset.made === '1') === state.made);
+  renderBulk();
 }
+/* ---------- 使い始めの一括登録（紙のカレンダーから切り替えるとき） ----------
+   来局予想日が選んだ日までで、まだ印のない（未作成・「不足あり」もない）予製を、まとめて「完成」にする。
+   付けた印には一括登録の時刻（b）を入れておき、取り消すときは「そのあと変えていない印」だけを消す */
+function bulkTargets(toIso) {
+  const to = parseISODate(toIso), today = todayMidnight(), keys = new Map();
+  if (!to) return { keys, min: null };
+  let min = null;
+  for (const c of state.cards) {
+    const v = inferVisit(c, today);
+    if (!v || v.date > to) continue;
+    const k = statusKey(c);
+    if (state.status.has(k) || keys.has(k)) continue;   // 1人ずつ付けた印・「不足あり」は変えない
+    keys.set(k, c);
+    if (!min || v.date < min) min = v.date;
+  }
+  return { keys, min };
+}
+function bulkMsg(text, kind) {
+  $('#bulkMsg').innerHTML = text ? '<div class="notice ' + (kind || 'ok') + '" role="status"><span>' + esc(text) + '</span></div>' : '';
+}
+function renderBulk() {
+  const box = $('#bulkBox');
+  box.hidden = !(state.showCal && state.files.length);
+  if (box.hidden) return;
+  const inp = $('#bulkTo');
+  if (!inp.value) inp.value = isoOf(todayMidnight());
+  const to = parseISODate(inp.value), t = bulkTargets(inp.value), n = t.keys.size;
+  $('#bulkCount').innerHTML = !to ? '日付を選んでください。'
+    : n ? '「完成」にする予製：<b>' + n + '</b> 枚（来局予想日 ' + esc(fmtMD(t.min)) + '（' + WD[t.min.getDay()] + '）〜' + esc(fmtMD(to)) + '（' + WD[to.getDay()] + '））'
+    : 'この日までに、まだ印のない予製はありません。';
+  $('#btnBulk').disabled = !n;
+  const b = state.bulk;
+  $('#bulkUndoRow').hidden = !b;
+  if (b) {
+    const d = parseISODate(b.to);
+    $('#bulkUndoText').textContent = '直前の一括登録：' + fmtDT(new Date(b.at)) + ' に、' + (d ? fmtMD(d) + 'までの' : '') + '予製 ' + b.n + ' 枚を「完成」にしました。';
+  }
+}
+function persistBulk() { saveExtra('bulk', state.bulk).catch(() => {}); }
+function doBulk() {
+  const to = parseISODate($('#bulkTo').value);
+  const t = bulkTargets($('#bulkTo').value), n = t.keys.size;
+  if (!to || !n) return;
+  if (!window.confirm('来局予想日が ' + fmtMD(to) + '（' + WD[to.getDay()] + '）までの予製のうち、まだ印のない ' + n + ' 枚を「完成」にします。よろしいですか？\n（1人ずつ付けた印・「不足あり」は変えません。あとから取り消せます）')) return;
+  const at = Date.now();
+  for (const k of t.keys.keys()) state.status.set(k, { s: 3, f: 0, t: at, b: at });
+  persistStatus();
+  state.bulk = { at, n, to: $('#bulkTo').value };
+  persistBulk();
+  renderBulk();
+  if (state.tab === 'cal') renderCal(); else renderTab();
+  bulkMsg(n + ' 枚の予製を「完成」にしました。カレンダーで確かめてください。', 'ok');
+}
+function undoBulk() {
+  const b = state.bulk;
+  if (!b) return;
+  if (!window.confirm('直前の一括登録で「完成」にした予製を、未作成に戻します。よろしいですか？\n（そのあとに1人ずつ印を変えた予製は、そのままにします）')) return;
+  // 一括登録の時刻が残っている印だけを消す（1人ずつ付け直した印には、この時刻が入っていない）
+  let back = 0;
+  for (const [k, e] of Array.from(state.status)) if (e.b === b.at && e.s === 3 && !e.f) { state.status.delete(k); back++; }
+  persistStatus();
+  state.bulk = null;
+  saveExtra('bulk', null).catch(() => {});
+  renderBulk();
+  if (state.tab === 'cal') renderCal(); else renderTab();
+  bulkMsg(back + ' 枚を未作成に戻しました。' + (b.n - back > 0 ? '（そのあとに印を変えた ' + (b.n - back) + ' 枚は、そのままにしました）' : ''), 'ok');
+}
+
 // 「◯/◯来局分まで更新済み」に添える、データの古さ
 function ageInfo(d, today) {
   const n = Math.round((today - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 86400000);
@@ -2083,7 +2210,7 @@ function dayColHtml(list, cls, title) {
     list.map(c => {
       const s = stageOf(c), f = shortOf(c);
       return '<div class="yrow s' + s + (f ? ' short' : '') + '" data-card="' + c.id + '"><div class="yrow-top"><div class="yrow-main">' +
-        '<div class="yrow-name">' + esc(c.name || '（氏名不明）') + (c.kana ? '<span class="kana">' + esc(c.kana) + '</span>' : '') + '</div>' +
+        '<div class="yrow-name">' + namesHtml(c) + '</div>' +
         '<div class="yrow-sub">' + esc(c.hospital || '医療機関の記載なし') + '</div></div>' +
         '<button type="button" class="btn small shortbtn" data-short="1" aria-pressed="' + f + '">不足あり</button>' +
         '<button type="button" class="btn small" data-open="' + c.id + '">カード</button></div>' +
@@ -2096,7 +2223,7 @@ function renderCal() {
   if (!cal.sel) cal.sel = isoOf(today);
   const data = calData(today), todayIso = isoOf(today);
   $('#calMonth').textContent = cal.y + '年' + (cal.m + 1) + '月';
-  $('#calHint').innerHTML = (!state.clover.picks.length && !cloverWords().length)
+  $('#calHint').innerHTML = (!state.clover.picks.length && !cloverWords().length && !state.cards.some(c => typeof c.clover === 'boolean'))
     ? '<div class="notice warn"><span>🍀（精神科）にする医療機関が、まだ選ばれていません。選ぶと、枠の左側に分かれます。</span><button type="button" class="btn small" id="calClover">設定で選ぶ</button></div>' : '';
   const first = new Date(cal.y, cal.m, 1), start = new Date(cal.y, cal.m, 1 - first.getDay());
   const last = new Date(cal.y, cal.m + 1, 0), weeks = Math.ceil((first.getDay() + last.getDate()) / 7);
@@ -2122,6 +2249,13 @@ function renderCal() {
 
 /* ---------- 設定：🍀（精神科）の医療機関 ---------- */
 function renderClover() {
+  // 更新アプリで付けた🍀の印の枚数
+  let mOn = 0, mOff = 0, mNone = 0;
+  for (const c of state.cards) { if (c.clover === true) mOn++; else if (c.clover === false) mOff++; else mNone++; }
+  const cm = $('#cloverMarks');
+  cm.hidden = !(mOn + mOff);
+  if (mOn + mOff) cm.textContent = '更新アプリでカードに付けた🍀の印を使っています：🍀 ' + mOn + ' 枚・それ以外 ' + mOff + ' 枚。' +
+    (mNone ? '印の付いていないカード ' + mNone + ' 枚は、下で選んだ医療機関で分けます。' : 'すべてのカードに印が付いているので、下の設定は使っていません。');
   const inp = $('#cloverWords');
   if (document.activeElement !== inp) inp.value = state.clover.text;
   const words = cloverWords(), hosp = new Map();
@@ -2179,7 +2313,7 @@ function resultRow(r, showBirth) {
   if (showBirth && c.birth) sub.push('生年月日 ' + fmtBirth(c.birth));
   return '<article class="res" data-card="' + c.id + '">' +
     '<div class="res-date ' + cls + '">' + date + '</div>' +
-    '<div class="res-main"><div class="res-name">' + esc(c.name || '（氏名不明）') + (c.kana ? '<span class="kana">' + esc(c.kana) + '</span>' : '') + '</div>' +
+    '<div class="res-main"><div class="res-name">' + namesHtml(c) + '</div>' +
     '<div class="res-sub">' + esc(sub.join('　')) + '</div>' +
     (drugs ? '<ul class="res-drugs">' + drugs + '</ul>' : '') + '</div>' +
     '<div class="res-act"><button type="button" class="btn small" data-open="' + c.id + '">カードを見る</button>' +
@@ -2216,7 +2350,8 @@ function renderDrug() {
     rows.push({ c, v, matched });
   }
   if (!rows.length) {
-    sumEl.innerHTML = '<p class="hint">見つかりませんでした。' + (parts.length ? '薬品名を短くする（例：「アムロジピン」だけにする）と見つかることがあります。' : '') + (state.mode !== 'all' ? '来局予想日の条件を「すべて」にすると増えることがあります。' : '') + (made ? '予製の段階を「すべて」にすると、まだ作っていない予製も出ます。' : '') + '</p>';
+    const pn = q ? patientHitCount(q) : 0;   // 薬で見つからないとき、氏名などで見つかるなら案内する
+    sumEl.innerHTML = (pn ? crossHint('patient', pn) : '') + '<p class="hint">' + (pn ? '薬の名前としては見つかりませんでした。' : '見つかりませんでした。') + (parts.length && !pn ? '薬品名を短くする（例：「アムロジピン」だけにする）と見つかることがあります。' : '') + (state.mode !== 'all' ? '来局予想日の条件を「すべて」にすると増えることがあります。' : '') + (made ? '予製の段階を「すべて」にすると、まだ作っていない予製も出ます。' : '') + '</p>';
     listEl.innerHTML = '';
     return;
   }
@@ -2251,6 +2386,36 @@ function renderDrug() {
   renderList(rows, listEl, 'drug', false);
 }
 
+/* ---------- タブをまちがえたときの案内 ----------
+   「患者さんで探す」に薬の名前を入れたとき（またはその反対）に、反対のタブで見つかる件数を出し、押すと入れた文字のまま切り替える */
+function drugHitCount(q) {
+  const parts = parseDrugQuery(q);
+  if (!parts.some(p => p.txt !== undefined)) return 0;   // 数字だけ（生年月日の一部など）では案内しない
+  const today = todayMidnight(), made = state.showCal && state.made;
+  let n = 0;
+  for (const c of state.cards) {
+    if (!passDate(inferVisit(c, today))) continue;      // 「薬で探す」の日付・段階のしぼり込みに合わせて数える
+    if (made && !(c.month && stageOf(c) >= 1)) continue;
+    if (c.drugs.some(d => matchDrug(d.key, parts))) n++;
+  }
+  return n;
+}
+function patientHitCount(q) {
+  const terms = parsePatientQuery(q);
+  return terms.length ? state.cards.filter(c => matchPatient(c, terms)).length : 0;
+}
+function crossHint(tab, n) {
+  return '<div class="crosshint" role="status"><span>' + (tab === 'drug' ? '薬の名前として <b>' + n + ' 件</b>のカードに入っています。' : '氏名・ふりがな・生年月日などで <b>' + n + ' 件</b>見つかります。') + '</span>' +
+    '<button type="button" class="btn small" data-cross="' + tab + '">' + (tab === 'drug' ? '「薬で探す」で見る' : '「患者さんで探す」で見る') + '</button></div>';
+}
+function crossTo(tab) {
+  const from = tab === 'drug' ? '#qPatient' : '#qDrug', to = tab === 'drug' ? '#qDrug' : '#qPatient';
+  $(to).value = $(from).value;
+  if (tab === 'drug') { state.pick = null; state.varAll = false; state.limits.drug = 200; } else state.limits.patient = 200;
+  switchTab(tab);
+  window.scrollTo(0, 0);
+}
+
 function renderPatient() {
   const q = $('#qPatient').value.trim();
   const terms = parsePatientQuery(q);
@@ -2263,7 +2428,9 @@ function renderPatient() {
   const today = todayMidnight();
   const rows = state.cards.filter(c => matchPatient(c, terms)).map(c => ({ c, v: inferVisit(c, today), matched: [] }));
   sortRows(rows);
-  sumEl.innerHTML = rows.length ? '<p><b>' + rows.length + ' 件</b>見つかりました</p>' : '<p class="hint">見つかりませんでした。名字だけ、ふりがなの一部だけなど、短くすると見つかることがあります。</p>';
+  const dn = drugHitCount(q);
+  sumEl.innerHTML = (dn ? crossHint('drug', dn) : '') +
+    (rows.length ? '<p><b>' + rows.length + ' 件</b>見つかりました</p>' : '<p class="hint">' + (dn ? '患者さんでは見つかりませんでした。' : '見つかりませんでした。名字だけ、ふりがなの一部だけなど、短くすると見つかることがあります。') + '</p>');
   renderList(rows, listEl, 'patient', true);
 }
 
@@ -2295,7 +2462,7 @@ function renderCheck() {
   $('#checkList').innerHTML = bad.map(c => {
     const v = inferVisit(c, today);
     return '<div class="ck-item" data-card="' + c.id + '"><div class="ck-main">' +
-      '<div class="ck-name">' + esc(c.name || '（氏名不明）') + (c.kana ? '<span class="kana">' + esc(c.kana) + '</span>' : '') + '</div>' +
+      '<div class="ck-name">' + namesHtml(c) + '</div>' +
       '<div class="ck-sub">' + (c.no ? 'カード番号 ' + c.no : esc(c.fileRec.key) + '・' + c.page + 'ページ目') + (v ? '／来局予想日 ' + esc(fmtYMD(v.date)) : '') + '</div>' +
       '<div>' + cardTags(c, false) + '</div></div>' +
       '<button type="button" class="btn small" data-open="' + c.id + '">見る</button></div>';
@@ -2317,7 +2484,7 @@ function openCard(id) {
   if (!c) return;
   const v = inferVisit(c, todayMidnight());
   state.dlgCard = c.id;
-  $('#dlgTitle').textContent = c.name || '（氏名不明）';
+  $('#dlgTitle').textContent = namesText(c);
   const tags = cardTags(c, true);
   $('#dlgInfo').innerHTML =
     '<dl class="kv">' +
@@ -2326,6 +2493,13 @@ function openCard(id) {
     '<dt>ふりがな</dt><dd>' + esc(c.kana || '—') + '</dd>' +
     '<dt>生年月日</dt><dd>' + (c.birth ? esc(fmtBirth(c.birth)) : '—') + '</dd>' +
     '<dt>医療機関</dt><dd>' + esc(c.hospital || '—') + '</dd>' +
+    // 2人目の患者さん（医療機関は1人目とちがうときだけ）
+    (c.others || []).map((o, i) => { const n = (i + 2) + '人目の';
+      return '<dt>' + n + '氏名</dt><dd>' + esc(o.name || '—') + '</dd>' +
+        '<dt>' + n + 'ふりがな</dt><dd>' + esc(o.kana || '—') + '</dd>' +
+        '<dt>' + n + '生年月日</dt><dd>' + (o.birth ? esc(fmtBirth(o.birth)) : '—') + '</dd>' +
+        (o.hospital && normKey(o.hospital) !== c.hospKey ? '<dt>' + n + '医療機関</dt><dd>' + esc(o.hospital) + '</dd>' : '');
+    }).join('') +
     (c.no
       ? '<dt>カード番号</dt><dd>' + c.no + '（更新アプリのデータ）</dd>' +
         '<dt>最後の更新</dt><dd>' + (c.updated ? esc(fmtDT(new Date(c.updated))) : '—') + '</dd></dl>'
@@ -2408,7 +2582,7 @@ function init() {
   $('#btnClear').addEventListener('click', async () => {
     if (!window.confirm('読み込んだ内容と、カレンダーに付けた印を、この端末の記憶からも消します。よろしいですか？\n（もう一度使うときは、PDF・ZIPを読み込み直します）')) return;
     state.files = []; state.cards = []; state.gen = ''; state.restored = false; state.saved = null; state.src = null;
-    state.status.clear();
+    state.status.clear(); state.bulk = null;
     closeDlg(); closeSettings();
     try { await clearSaved(); } catch (e) { /* 記憶がない場合など */ }
     renderAll();
@@ -2418,6 +2592,11 @@ function init() {
   for (const b of document.querySelectorAll('.tab')) b.addEventListener('click', () => switchTab(b.dataset.tab));
   $('#qDrug').addEventListener('input', debounce(() => { state.limits.drug = 200; state.pick = null; state.varAll = false; renderDrug(); }, 150));
   // 候補（カードでの書き方）を押すと、その書き方だけにしぼる。もう一度押すと戻る
+  // タブをまちがえたときの案内のボタン
+  for (const id of ['#drugSummary', '#patientSummary']) $(id).addEventListener('click', e => {
+    const b = e.target.closest('[data-cross]');
+    if (b) crossTo(b.dataset.cross);
+  });
   $('#drugSummary').addEventListener('click', e => {
     const b = e.target.closest('.vchip');
     if (!b) return;
@@ -2483,7 +2662,7 @@ function init() {
     // 「不足あり」が付いたまま完成にするときは、補充したかを確かめる
     if (s === 3 && shortOf(c)) {
       state.askId = c.id;
-      $('#askText').textContent = '「' + (c.name || '氏名不明') + '」さんの予製に「不足あり」の印が付いています。完成にすると、この印は消えます。';
+      $('#askText').textContent = '「' + namesText(c) + '」さんの予製に「不足あり」の印が付いています。完成にすると、この印は消えます。';
       $('#askDlg').showModal();
       return;
     }
@@ -2492,7 +2671,7 @@ function init() {
   });
   // 検索結果・カードの画面の「不足あり」
   const shortNotice = (c, what) => {
-    const who = '「' + (c.name || '氏名不明') + '」さんの予製';
+    const who = '「' + namesText(c) + '」さんの予製';
     if (what === 'undone') showNotice(who + 'を「完成」から「鑑査済」に戻して、「不足あり」を付けました。', 'warn');
     else if (what === 'redone') showNotice(who + 'の「不足あり」を外して、「完成」に戻しました。', 'ok');
   };
@@ -2504,6 +2683,10 @@ function init() {
   $('#askNo').addEventListener('click', () => $('#askDlg').close());
   $('#askDlg').addEventListener('click', e => { if (e.target === $('#askDlg')) $('#askDlg').close(); });
   // 設定：カレンダーのタブを出すかどうか
+  // 設定：使い始めの一括登録
+  $('#bulkTo').addEventListener('change', () => { bulkMsg(''); renderBulk(); });
+  $('#btnBulk').addEventListener('click', doBulk);
+  $('#btnBulkUndo').addEventListener('click', undoBulk);
   $('#calChips').addEventListener('click', e => {
     const b = e.target.closest('.chip'); if (!b) return;
     state.showCal = b.dataset.cal === '1';
