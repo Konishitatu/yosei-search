@@ -61,7 +61,11 @@
 .hp-chips .sugg{border-color:var(--accent);color:var(--accent)}
 .hp-cards{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
 .hp-card{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0}
-.hp-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:#fff}
+#hpDlg[open]{display:flex;flex-direction:column;max-height:94vh;max-height:94dvh}
+#hpDlg .dlg-head{flex:0 0 auto}
+#hpDlg .list-body{flex:1 1 auto;min-height:0;max-height:none}
+.hp-foot{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;border-top:2px solid var(--accent);background:#fff8f2}
+.hp-foot #hpSum{font-weight:700}
 .hp-foot .sp{flex:1 1 auto}
 .ofields{border:1px solid var(--line);border-radius:10px;padding:8px 12px 10px;margin:10px 0 0;background:#fff}
 .ofields legend{font-weight:700;padding:0 6px}
@@ -493,7 +497,7 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
       <li><b>来局予想日の年</b>：GoodNotesのカードには年が書かれていないため、取り込むときに、PDFを書き出した日にいちばん近い日付として年を付けます（11月に書き出したPDFの「1/25」は、翌年の1月25日）。</li>
       <li><b>読み取り結果の確認</b>：来局予想日・氏名・薬が読み取れなかったカードや、同じ患者さんのカードが2枚あるときは、右上の「設定」の中の「読み取り結果の確認」に一覧で出ます。</li>
       <li><b>1枚のカードで2人分（ご家族）</b>：同じカード・同じ袋で予製を作るご家族は、カードの「氏名などを直す」（新しい患者さんの登録でも）→「＋ 2人目の患者さんを足す」で、2人目の氏名・ふりがな・生年月日（医療機関がちがうときは医療機関も）を入れます。2人目の名前や生年月日でも探せるようになり、氏名は「1人目・2人目」と並んで出ます。薬は2人分をまとめてカードに書きます。外すときは「2人目を外す」。</li>
-      <li><b>医療機関の書き方をそろえる</b>：ふだんの画面の「医療機関の書き方をそろえる」→「開く」。似ている書き方が組になって並びます。書き方ごとに、下の候補（「提案：」が付いたものは、空白や書き込みを外した形）を押すか、「そろえる書き方」に打ち込みます。「カード ◯ 枚（見る）」で、その書き方のカードと写真を確かめられます。最後に「そろえる」を押すと、すべてのカードで一度に置きかわります。「一包化」などの書き込みは、カードの「医療機関の欄の書き込み」に残ります。まちがえたときは「最後のそろえを元に戻す」。</li>
+      <li><b>医療機関の書き方をそろえる</b>：ふだんの画面の「医療機関の書き方をそろえる」→「開く」。似ている書き方が組になって並びます。書き方ごとに、下の候補（「提案：」が付いたものは、空白や書き込みを外した形）を押すか、「そろえる書き方」に打ち込みます。「カード ◯ 枚（見る）」で、その書き方のカードと写真を確かめられます。最後に、画面のいちばん下の「そろえる（決定）」を押すと、すべてのカードで一度に置きかわります。「一包化」などの書き込みは、カードの「医療機関の欄の書き込み」に残ります。まちがえたときは「最後のそろえを元に戻す」。</li>
       <li><b>重複したカードを消す</b>：同じ氏名・生年月日・医療機関のカードが2枚以上あると、カードに「同じ患者さん・医療機関のカードが ◯ 枚」の印が付きます（「設定」→「読み取り結果の確認」に一覧が出ます）。カードを開くと、ほかのカードの来局予想日・薬の数・最後に直した日が並ぶので、見比べて、いらないほうで「この重複カードを消す」を押します。カードと写真が消え、元には戻せません。心配なときは、先に「全部入りのファイル」を書き出してください。消せるのは重複の印があるカードだけです。</li>
       <li><b>アプリの更新</b>：新しいファイルをGitHubに上げたあと、右上の「設定」→「最新の版に更新する」を押すと、新しい版に切り替わります。取り込んだ内容はそのまま残ります。</li>
       <li><b>気をつけること</b>：ホーム画面のこのアプリのアイコンを削除すると、中に記憶したカードも消えます。削除する前に、必ず「全部入りのファイル」を書き出して保管してください。</li>
@@ -677,7 +681,7 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
 <dialog id="hpDlg" class="listdlg" aria-labelledby="hpTitle">
   <div class="dlg-head"><h3 id="hpTitle">医療機関の書き方をそろえる</h3><button class="btn small" type="button" id="hpClose">閉じる</button></div>
   <div class="list-body" id="hpBody"></div>
-  <div class="hp-foot"><span id="hpSum"></span><span class="sp"></span><button class="btn small" type="button" id="hpUndo">最後のそろえを元に戻す</button><button class="btn primary" type="button" id="hpApply">そろえる</button></div>
+  <div class="hp-foot"><span id="hpSum"></span><span class="sp"></span><button class="btn small" type="button" id="hpUndo">最後のそろえを元に戻す</button><button class="btn primary" type="button" id="hpApply">そろえる（決定）</button></div>
 </dialog>
 
 <!-- 休止中のカードの一覧・休止カードの控え -->
@@ -696,7 +700,7 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
 
 <script>
 'use strict';
-const APP_VERSION = 'v2026.12.21-3';
+const APP_VERSION = 'v2026.12.21-4';
 
 /* 文字の変換表：Adobe-Japan1 の文字番号（CID）→ Unicode。
    出典：Adobe "mapping-resources-pdf" Adobe-Japan1-UCS2 (Version 10.002)。異体字セレクタは除去済み。
@@ -4829,7 +4833,7 @@ function openHp() {
 function renderHp() {
   const groups = hpGroups(), shown = hp.showAll ? groups : groups.filter(g => g.length > 1);
   let html = '<p class="pz-msg" id="hpMsg" role="status" hidden></p>' +
-    '<p class="note" style="margin-top:0">似ている書き方を組にして並べています。書き方ごとに「そろえる書き方」を選ぶか打ち込み、下の「そろえる」を押すと、すべてのカードで一度に置きかわります。科の書き方も同じように選べます。「一包化」などの書き込みは、医療機関の欄から外して、カードの「医療機関の欄の書き込み」に残します。</p>' +
+    '<p class="note" style="margin-top:0">似ている書き方を組にして並べています。書き方ごとに「そろえる書き方」を選ぶか打ち込み、下の「そろえる（決定）」（この画面のいちばん下）を押すと、すべてのカードで一度に置きかわります。科の書き方も同じように選べます。「一包化」などの書き込みは、医療機関の欄から外して、カードの「医療機関の欄の書き込み」に残します。</p>' +
     '<div class="who-btns"><button type="button" class="btn small' + (hp.showAll ? '' : ' primary') + '" data-hpf="multi">似ている書き方がある組（' + groups.filter(g => g.length > 1).length + '）</button>' +
     '<button type="button" class="btn small' + (hp.showAll ? ' primary' : '') + '" data-hpf="all">すべての書き方（' + groups.reduce((n, g) => n + g.length, 0) + '）</button></div>';
   if (!shown.length) html += '<p>似ている書き方の組はありません。</p>';
