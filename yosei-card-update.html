@@ -51,6 +51,7 @@
 .pz-box{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;background:var(--soft)}
 .dup-box{border-color:#e4a5a0;background:#fff6f5}
 .hp-group{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:10px 0;background:var(--soft)}
+.hp-group.flat{border:0;padding:0;background:none}
 .hp-row{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0}
 .hp-row.changed{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}
 .hp-src{font-size:18px;font-weight:700;overflow-wrap:anywhere}
@@ -58,6 +59,8 @@
 .hp-to{display:block;font-size:14px;color:var(--muted);margin-top:6px}
 .hp-to input{display:block;width:100%;font:inherit;font-size:17px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;margin-top:2px}
 .hp-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.hp-will{font-size:15px;font-weight:700;color:var(--accent);margin-top:4px;min-height:0}
+.hp-will:empty{display:none}
 .hp-chips .sugg{border-color:var(--accent);color:var(--accent)}
 .hp-cards{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
 .hp-card{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0}
@@ -254,19 +257,21 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
 .nm-foot-in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .nm-foot-in .info{flex:1 1 260px;font-size:16px}
 .sess{max-width:1400px;margin:0 auto;padding:0 14px 40px}
-.sess-bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.sess-bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--bg);margin:0 -14px;padding:10px 14px;border-bottom:1px solid var(--line)}
 .sess-bar .ttl{font-size:21px;font-weight:700}
 .sess-bar .cnt{color:var(--muted);font-size:16px}
 .sess-bar .sp{flex:1 1 0}
 .sess-nav{display:flex;flex-wrap:wrap;gap:8px}
-.sess-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,470px);gap:16px;margin-top:12px;align-items:start}
+/* 左：写真（4割）／右：直すところ（6割）。写真を「大きく表示」にしている間だけ、写真の側を広くする */
+.sess-body{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;margin-top:12px;align-items:start}
+.sess-body.zoomed{grid-template-columns:minmax(0,1fr) minmax(380px,470px)}
 .sess-photo{position:sticky;top:74px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
 .photo-scroll{overflow:auto;max-height:calc(100vh - 160px);border-radius:8px;background:#f1efea}
 .photo-scroll img{display:block;margin:0 auto;max-width:100%;max-height:calc(100vh - 160px);width:auto;height:auto}
 .photo-scroll.zoom img{width:100%;max-height:none}
 .photo-scroll.old{outline:4px solid var(--warn-ink);outline-offset:-4px}
 .photo-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
-.photo-label{flex:1 1 200px;min-width:0;font-size:15px;color:var(--muted);word-break:break-all}
+.photo-label{flex:1 1 100%;min-width:0;font-size:15px;color:var(--muted);word-break:break-all}
 .sess-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .sess-panel h3{margin:0 0 10px;font-size:20px}
 .sess-panel h4{margin:16px 0 6px;font-size:17px}
@@ -304,7 +309,8 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
 .drug-sug .sug span{font-size:13px;color:var(--muted);white-space:nowrap}
 .drug-sug .sug:active{background:var(--soft)}
 .drug-row .mv{min-width:44px;font-size:19px;padding:4px 0}
-.drug-in{flex:1 1 120px;min-width:0;font:inherit;font-size:18px;min-height:44px;padding:6px 10px;border:1px solid #b9b5ab;border-radius:8px;background:#fff;color:var(--ink)}
+/* 薬の名前：規格・メーカーまで必ず見えるように、入りきらないときは折り返して欄を高くする（fitDrug） */
+.drug-in{flex:1 1 120px;min-width:0;font:inherit;font-size:18px;line-height:24px;min-height:44px;padding:9px 10px;border:1px solid #b9b5ab;border-radius:8px;background:#fff;color:var(--ink);display:block;resize:none;overflow:hidden;overflow-wrap:anywhere}
 .drug-in:focus,.date-row input[type=date]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-weak)}
 .pfields{display:grid;gap:10px;margin:8px 0 4px}
 .pfields label{display:grid;gap:3px;font-size:15px;color:var(--muted)}
@@ -331,15 +337,42 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
 .li-img{display:block;height:120px;background:#f1efea;border-radius:6px;overflow:hidden}
 .li-img img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .li-no{font-size:14px;color:var(--muted)}
-.li-day{grid-column:1/-1;margin:10px 0 0;font-size:16px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:2px}
+.li-day{flex:1 1 auto;margin:0;font-size:16px;color:var(--muted)}
 .li-st{font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .li.done .li-st{color:var(--ok-ink)}
 .li.skip .li-st{color:var(--muted)}
 .li.todo .li-st{color:var(--danger-ink)}
-.date-show{margin:10px 0 0;font-size:20px;font-weight:700}
+.date-show{margin:10px 0 0;font-size:20px;font-weight:700;white-space:pre-line}
+.date-row .cap{flex:0 0 3.4em;font-size:16px;color:var(--muted)}
+.kind-btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+.kind-btns .btn.on,.vd .btn.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+/* 来局した日（写真ごと） */
+.vd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 0 6px}
+.vd .days-cap{margin:0}
+.vd.ask{background:var(--warn-bg);border:1px solid #e7c79c;border-radius:10px;padding:10px 12px}
+.vd.ask .days-cap{flex:1 1 100%;font-size:17px;font-weight:700;color:var(--ink)}
+.vd-more{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px;font-size:16px}
+.vd-more input[type=date]{font:inherit;font-size:18px;min-height:44px;padding:6px 10px;border:1px solid #b9b5ab;border-radius:8px;background:#fff;color:var(--ink)}
+/* 写真を2日に分ける画面 */
+#splitDlg[open]{display:flex;flex-direction:column;max-height:94vh;max-height:94dvh}
+#splitDlg{width:min(1100px,96vw)}
+#splitDlg .dlg-head,.sp-top{flex:0 0 auto}
+#splitDlg .list-body{flex:1 1 auto;min-height:0;max-height:none}
+.sp-top{padding:10px 16px;border-bottom:1px solid var(--line)}
+.sp-top .note{margin:6px 0}
+.sp-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.sp-line label{display:flex;align-items:center;gap:8px;font-size:17px}
+.sp-line input{font:inherit;font-size:18px;min-height:44px;padding:6px 10px;border:1px solid #b9b5ab;border-radius:8px;background:#fff;color:var(--ink)}
+.sp-line input[type=number]{width:5em}
+#splitDlg .list-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+#splitDlg .li-img{height:190px}
+.li .sp-day{font-size:15px;font-weight:700;border-radius:6px;padding:2px 4px;background:var(--soft);color:var(--muted)}
+.li.sp1{border-color:var(--pkp-ink)} .li.sp1 .sp-day{background:var(--pkp-bg);color:var(--pkp-ink)}
+.li.sp2{border-color:var(--warn-ink)} .li.sp2 .sp-day{background:var(--warn-bg);color:var(--warn-ink)}
+.li-dayrow{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 12px;margin:10px 0 0;border-bottom:1px solid var(--line);padding-bottom:4px}
 .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 @media (max-width:900px){
-  .sess-body{grid-template-columns:minmax(0,1fr)}
+  .sess-body,.sess-body.zoomed{grid-template-columns:minmax(0,1fr)}
   .sess-photo{position:static}
   .photo-scroll,.photo-scroll img{max-height:46vh}
   .photo-scroll.zoom{max-height:70vh}
@@ -479,6 +512,8 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
       <li><b>途中でやめるとき</b>：「中断する」を押すと、ふだんの画面にもどります。アプリを閉じても、「続きから始める」で続きができます。全部終わったら「一覧・終わる」→「更新を終わる」を押します。</li>
       <li><b>写真の氏名で探す</b>：更新の画面で、写真の氏名の部分を指で長押しすると、iPadが文字を読み取って選べるようになります（iPadの「テキスト認識表示」。読み取りはiPadの中だけで行います）。「コピー」を押してから、探す欄の横の「貼り付け」を押すと、その文字で探せます。「様」や改行などは自動で外します。ぴったり合うカードがないときは、読みまちがいを考えて、同じ文字が多い名前を出します。</li>
       <li><b>写真をあとから追加する（取り込んでおく）</b>：更新の途中でも、ふだんの画面の「写真を追加する」（または更新の画面の「一覧・終わる」→「写真を追加する」）で、ほかの日に撮った写真を選べます。何日に来局した分かを選ぶと、今の更新の後ろに追加されます。終わっていない写真はそのまま残ります。「◯日後」のボタンや患者さんの候補は、写真ごとの来局日で数えます。時間があるときに取り込んでおき、あとで「続きから始める」で更新してください。</li>
+      <li><b>1つのファイルに2日分の写真が入っているとき</b>：写真を選んだあとの画面で「2日分が入っている」を選び、1日目と2日目の日付を入れます（ファイルの名前が「2026.12.19.21.pdf」のような形なら、自動で2日分として日付が入ります）。次の画面で、2日目の写真が始まるところを押すと、そこからあとが2日目になります。2日分がまざっているときは「まざっている（1枚ずつ選ぶ）」で、2日目の写真だけを押します。最後に「この分け方で決定」を押してください。分けずに始めても、更新のときに1枚ずつ「来局した日」を選べます。</li>
+      <li><b>来局した日をあとから直す</b>：更新の画面の「来局した日」の横のボタンで、その写真の日を変えられます。変えたあとに出る「このあとの ◯ 枚も…」を押すと、続きの写真もまとめて変わります。「一覧・終わる」の来局日の見出しの横の「2日に分ける」で、まとめて分け直すこともできます（更新済みの写真は変わりません）。</li>
       <li><b>薬の順番を変える</b>：薬の欄の右の「↑」「↓」で、1つ上・1つ下へ動かせます。新しい薬は一番下に追加されるので、紙のカードで途中の行に書き足したときは、「↑」で同じ位置まで動かしてください。一包化の印も一緒に動きます。</li>
       <li><b>更新の画面の一包化の印</b>：ふだんは印のボタンを閉じて、薬の欄の右に付いている印（一包化・バラ／分割錠）だけを出しています。付けるとき・直すときは、薬の上の「印を付ける」（または「印を直す」）を押すとボタンが開きます。「印のボタンを閉じる」で元に戻ります。</li>
       <li><b>写真を使わずに直す</b>：「カードを確かめる・直す」でカードを開き、「このカードを直す」を押すと、来局予想日・薬・氏名などを直せます。</li>
@@ -497,7 +532,7 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
       <li><b>来局予想日の年</b>：GoodNotesのカードには年が書かれていないため、取り込むときに、PDFを書き出した日にいちばん近い日付として年を付けます（11月に書き出したPDFの「1/25」は、翌年の1月25日）。</li>
       <li><b>読み取り結果の確認</b>：来局予想日・氏名・薬が読み取れなかったカードや、同じ患者さんのカードが2枚あるときは、右上の「設定」の中の「読み取り結果の確認」に一覧で出ます。</li>
       <li><b>1枚のカードで2人分（ご家族）</b>：同じカード・同じ袋で予製を作るご家族は、カードの「氏名などを直す」（新しい患者さんの登録でも）→「＋ 2人目の患者さんを足す」で、2人目の氏名・ふりがな・生年月日（医療機関がちがうときは医療機関も）を入れます。2人目の名前や生年月日でも探せるようになり、氏名は「1人目・2人目」と並んで出ます。薬は2人分をまとめてカードに書きます。外すときは「2人目を外す」。</li>
-      <li><b>医療機関の書き方をそろえる</b>：ふだんの画面の「医療機関の書き方をそろえる」→「開く」。似ている書き方が組になって並びます。書き方ごとに、下の候補（「提案：」が付いたものは、空白や書き込みを外した形）を押すか、「そろえる書き方」に打ち込みます。「カード ◯ 枚（見る）」で、その書き方のカードと写真を確かめられます。最後に、画面のいちばん下の「そろえる（決定）」を押すと、すべてのカードで一度に置きかわります。「一包化」などの書き込みは、カードの「医療機関の欄の書き込み」に残ります。まちがえたときは「最後のそろえを元に戻す」。</li>
+      <li><b>医療機関の書き方をそろえる</b>：ふだんの画面の「医療機関の書き方をそろえる」→「開く」。似ている書き方が組になって並びます。書き方ごとに、下の候補（「提案：」が付いたものは、空白や書き込みを外した形）を押すか、「そろえる書き方」に打ち込みます（改行キーで確定。欄の下に「→ ○○ にそろえます」と出ます）。そのままで正しい書き方は「このままでよい（一覧に出さない）」を押すと、次から一覧に出ません（「一覧に戻す」で戻せます）。「カード ◯ 枚（見る）」で、その書き方のカードと写真を確かめられます。最後に、画面のいちばん下の「そろえる（決定）」を押すと、すべてのカードで一度に置きかわります。「一包化」などの書き込みは、カードの「医療機関の欄の書き込み」に残ります。まちがえたときは「最後のそろえを元に戻す」。</li>
       <li><b>重複したカードを消す</b>：同じ氏名・生年月日・医療機関のカードが2枚以上あると、カードに「同じ患者さん・医療機関のカードが ◯ 枚」の印が付きます（「設定」→「読み取り結果の確認」に一覧が出ます）。カードを開くと、ほかのカードの来局予想日・薬の数・最後に直した日が並ぶので、見比べて、いらないほうで「この重複カードを消す」を押します。カードと写真が消え、元には戻せません。心配なときは、先に「全部入りのファイル」を書き出してください。消せるのは重複の印があるカードだけです。</li>
       <li><b>アプリの更新</b>：新しいファイルをGitHubに上げたあと、右上の「設定」→「最新の版に更新する」を押すと、新しい版に切り替わります。取り込んだ内容はそのまま残ります。</li>
       <li><b>気をつけること</b>：ホーム画面のこのアプリのアイコンを削除すると、中に記憶したカードも消えます。削除する前に、必ず「全部入りのファイル」を書き出して保管してください。</li>
@@ -657,8 +692,11 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
   <div class="ask-body">
     <h3 id="dateTitle">何日に来局した分の写真ですか？</h3>
     <p class="note" id="dateInfo"></p>
-    <div class="date-row"><input type="date" id="dateIn" aria-label="来局した日"></div>
-    <div class="quick"><button class="btn small" type="button" data-off="0">今日</button><button class="btn small" type="button" data-off="-1">きのう</button><button class="btn small" type="button" data-off="-2">おととい</button></div>
+    <p class="note" id="dateName" hidden></p>
+    <div class="kind-btns" id="dateKind"><button class="btn small on" type="button" data-dk="1">1日分</button><button class="btn small" type="button" data-dk="2">2日分が入っている</button></div>
+    <div class="date-row"><span class="cap" id="dateCap1" hidden>1日目</span><input type="date" id="dateIn" aria-label="来局した日"></div>
+    <div class="date-row" id="dateRow2" hidden><span class="cap">2日目</span><input type="date" id="dateIn2" aria-label="来局した日（2日目）"></div>
+    <div class="quick" id="dateQuick"><button class="btn small" type="button" data-off="0">今日</button><button class="btn small" type="button" data-off="-1">きのう</button><button class="btn small" type="button" data-off="-2">おととい</button></div>
     <p class="date-show" id="dateShow"></p>
     <p class="note">来局予想日の「◯日後」のボタンは、この日から数えます。</p>
     <div class="ask-btns">
@@ -666,6 +704,20 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
       <button class="btn primary" type="button" id="dateStart">この日で始める</button>
     </div>
   </div>
+</dialog>
+
+<!-- 2日分がまとまっている写真を、来局した日ごとに分ける -->
+<dialog id="splitDlg" class="listdlg" aria-labelledby="splitTitle">
+  <div class="dlg-head"><h3 id="splitTitle">写真を2日に分ける</h3><button class="btn small" type="button" id="spClose">閉じる</button></div>
+  <div class="sp-top">
+    <div class="sp-line"><label>1日目 <input type="date" id="spD1"></label><label>2日目 <input type="date" id="spD2"></label></div>
+    <div class="kind-btns" id="spMode"><button class="btn small on" type="button" data-spm="from">途中で日が変わる</button><button class="btn small" type="button" data-spm="one">まざっている（1枚ずつ選ぶ）</button></div>
+    <p class="note" id="spHelp"></p>
+    <div class="sp-line" id="spNoRow"><label>2日目は <input type="number" id="spNo" inputmode="numeric" min="1" step="1" aria-label="2日目が始まる写真の番号"> 枚目の写真から</label></div>
+    <p class="form-msg" id="spMsg" hidden></p>
+  </div>
+  <div class="list-body"><div class="list-grid" id="spGrid"></div></div>
+  <div class="hp-foot"><b id="spSum"></b><span class="sp"></span><button class="btn small" type="button" id="spLater">更新するときに1枚ずつ選ぶ</button><button class="btn primary" type="button" id="spApply">この分け方で決定</button></div>
 </dialog>
 
 <!-- 更新の途中：写真の一覧 -->
@@ -700,7 +752,7 @@ dialog::backdrop{background:rgba(15,20,25,.5)}
 
 <script>
 'use strict';
-const APP_VERSION = 'v2026.12.21-4';
+const APP_VERSION = 'v2026.12.24-1';
 
 /* 文字の変換表：Adobe-Japan1 の文字番号（CID）→ Unicode。
    出典：Adobe "mapping-resources-pdf" Adobe-Japan1-UCS2 (Version 10.002)。異体字セレクタは除去済み。
@@ -2258,7 +2310,8 @@ async function buildExport() {
     nextId: state.info.nextId,
     source: { kind: state.info.source.kind, importedAt: isoLocal(new Date(state.info.importedAt)) },
     drugNames: fullNameMap(cards),   // 薬の書き方ごとに決めた正式名称（元に戻すときに使う。検索アプリは使わない）
-    archives: state.info.archives || [],   // 控えに書き出してiPadから消した年度（元に戻すときに使う）
+    archives: state.info.archives || [],
+    hospitalKeep: state.info.hpKeep || [],   // 医療機関の書き方で「このままでよい」にしたもの   // 控えに書き出してiPadから消した年度（元に戻すときに使う）
     cards: cards.map(c => cardJson(c, photoOf.get(c.id) || null)),
   };
   const json = new TextEncoder().encode(JSON.stringify(data));
@@ -2393,6 +2446,7 @@ async function restoreFromFile(file) {
       updatedThrough: isoDay(data.updatedThrough),
       lastExportAt: exportedAt, files: [],
       archives: cleanArchives(data.archives),
+      hpKeep: (Array.isArray(data.hospitalKeep) ? data.hospitalKeep : []).filter(x => typeof x === 'string').slice(0, 2000),
     };
     await commitAll(info, cards);
     state.cards = cards; state.info = info;
@@ -2514,7 +2568,7 @@ function renderStatus() {
   if (s) {
     const k = sessCount(s);
     $('#updResume').innerHTML = '更新の途中です（写真 ' + k.n + ' 枚のうち、更新済み ' + k.done + ' 枚・<b>残り ' + k.todo + ' 枚</b>）<br>' +
-      sessDays(s).map(d => '<b>' + esc(fmtDay(d.date)) + '来局分</b>' + esc('：残り ' + d.todo + ' 枚' + (d.done ? '・更新済み ' + d.done + ' 枚' : ''))).join('<br>');
+      sessDays(s).map(d => '<b>' + esc(dayLabel(d.date)) + '来局分</b>' + esc('：残り ' + d.todo + ' 枚' + (d.done ? '・更新済み ' + d.done + ' 枚' : ''))).join('<br>');
   }
   $('#throughIn').value = info.updatedThrough || '';
 }
@@ -2693,12 +2747,35 @@ async function photoByKey(key) {
   return reqDone(db.transaction('photos', 'readonly').objectStore('photos').get(key));
 }
 // 写真ごとの「何日に来局した分か」（あとから追加した写真は、追加したときに選んだ日。前の版の写真は、更新を始めたときの日）
-const itemDate = (s, it) => it.date || s.date;
+// it.ask … 2日分がまとまっていて、まだどちらの日か決めていない写真の、2つの日（決めると消える）／it.pair … 分けたときの2つの日（あとから選び直すときの候補）
+const itemDate = (s, it) => (it.ask ? it.ask[0] : it.date || s.date);
+const itemKey = (s, it) => (it.ask ? it.ask.join('|') : itemDate(s, it));      // 一覧の見出しなどで、同じ来局日の写真をまとめる
+const dayLabel = key => key.split('|').map(fmtDay).join('か ');
+// ファイルの名前から、何日に来局した分かを読む（例：2026.12.21 → 1日分、2026.12.19.21・12.31-1.4 → 2日分）。
+// 名前の先頭から日付だけで始まる形に限る（CamScannerが自動で付ける名前の「時刻」などを、日付と取り違えないため）。今日より先・60日より前・10日以上あいている組は使わない
+function daysFromName(name) {
+  const base = String(name || '').split('/').pop().replace(/\.(pdf|jpe?g|png)$/i, '').normalize('NFKC').trim();
+  const m = /^(?:(20\d{2})[-_.\/年 ]|(?:R|令和)\s*(\d{1,2})[-_.\/年 ])?(\d{1,2})[-_.\/月 ](\d{1,2})日?(?:[-_.\/・、,&と~〜 ]+(?:20\d{2}[-_.\/年 ])?(?:(\d{1,2})[-_.\/月 ])?(\d{1,2})日?)?(?:\([^)]*\)|\D)*$/i.exec(base);
+  if (!m) return null;
+  const today = isoOf(todayMidnight()), mk = (y, mo, d) => isoDay(y + '-' + pad2(mo) + '-' + pad2(d));
+  const mo = +m[3], d = +m[4];
+  let y = m[1] ? +m[1] : m[2] ? 2018 + +m[2] : +today.slice(0, 4);
+  let a = mk(y, mo, d);
+  if (a && a > today && !m[1] && !m[2]) a = mk(--y, mo, d);
+  if (!a || a > today || dayDiff(today, a) > 60) return null;
+  if (!m[6]) return [a];
+  const mo2 = m[5] ? +m[5] : +m[6] > d ? mo : mo % 12 + 1;
+  const b = mk(mo2 < mo ? y + 1 : y, mo2, +m[6]);
+  return b && b > a && b <= today && dayDiff(b, a) <= 10 ? [a, b] : null;
+}
+const srcFile = it => String(it.src || '').replace(/・\d+ページ目$/, '');
+// この写真の「来局した日」の候補（2日分を分けたとき・ファイルの名前が2日分のとき）
+const itemPair = it => { const p = it.ask || it.pair || daysFromName(srcFile(it)); return p && p.length === 2 ? p : null; };
 // 来局日ごとの枚数（ふだんの画面・一覧に出す）
 function sessDays(s) {
   const m = new Map();
   for (const it of s.items) {
-    const d = itemDate(s, it);
+    const d = itemKey(s, it);
     if (!m.has(d)) m.set(d, { date: d, n: 0, done: 0, skip: 0, todo: 0 });
     const x = m.get(d); x.n++; x[it.status]++;
   }
@@ -2726,7 +2803,7 @@ async function readPhotoFiles(files) {
     if (!u8.length) { notes.empty.push(f.name); continue; }   // 中身が空（Dropboxなどのファイルが、まだこのiPadにダウンロードされていないことがある）
     const isPdf = (u8.length > 4 && u8[0] === 0x25 && u8[1] === 0x50 && u8[2] === 0x44 && u8[3] === 0x46) || /\.pdf$/i.test(f.name);
     if (!isPdf) {
-      try { photos.push({ blob: await fitPhoto(new Blob([u8], { type: f.type || 'image/jpeg' }), isJpegBytes(u8), null), src: f.name }); }
+      try { photos.push({ blob: await fitPhoto(new Blob([u8], { type: f.type || 'image/jpeg' }), isJpegBytes(u8), null), src: f.name, file: f.name }); }
       catch (e) { notes.failed.push(f.name); }
       continue;
     }
@@ -2742,7 +2819,7 @@ async function readPhotoFiles(files) {
       if (!ph) { if (ex.images.length) notes.unsupported++; else notes.noImage++; continue; }
       try {
         const blob = await fitPhoto(new Blob([pdf.u8.slice(ph.ss, ph.se)], { type: 'image/jpeg' }), true, orient(ph.m));
-        photos.push({ blob, src: f.name + (pages.length > 1 ? '・' + (p + 1) + 'ページ目' : '') });
+        photos.push({ blob, src: f.name + (pages.length > 1 ? '・' + (p + 1) + 'ページ目' : ''), file: f.name });
       } catch (e) { notes.unsupported++; }
       setProgress('写真を読み込み中… ' + (i + 1) + ' / ' + list.length + ' 件（' + (p + 1) + ' / ' + pages.length + ' ページ）', (i + (p + 1) / pages.length) / list.length);
       if (p % 5 === 4) await pause();
@@ -2785,30 +2862,69 @@ async function pickPhotos(files) {
     '「' + dupNames.slice(0, 3).join('」「') + '」' + (dupNames.length > 3 ? ' ほか' : '') + ' は、この更新にすでに追加してあります。\nそれでも追加しますか？（同じ写真が2枚ずつになります）', '追加する', false, 'やめる'))) return;
   state.pending = got;
   $('#dateTitle').textContent = adding ? '追加する写真は、何日に来局した分ですか？' : '何日に来局した分の写真ですか？';
-  $('#dateStart').textContent = adding ? 'この日の分として追加する' : 'この日で始める';
   $('#dateInfo').textContent = '写真 ' + got.photos.length + ' 枚を読み込みました' + photoNotes(got.notes) + '。' + (got.notes.empty.length ? EMPTY_HELP + '\n' : '') +
     (adding ? '今の更新（残り ' + sessCount(state.sess).todo + ' 枚）の後ろに追加します。' : '');
-  $('#dateIn').value = isoOf(todayMidnight());
-  updateDateDlg();
+  // ファイルの名前に日付が入っていれば、はじめから入れておく（1日分か2日分のとき。ファイルごとに日が違うときも）
+  const per = got.names.filter(n => got.photos.some(p => p.file === n)).map(daysFromName);
+  const found = per.length && per.every(Boolean) ? Array.from(new Set(per.flat())).sort() : [];
+  const two = found.length === 2, known = found.length === 1 || two;
+  $('#dateName').hidden = !known;
+  $('#dateName').textContent = known ? 'ファイルの名前から、' + found.map(fmtDay).join('と ') + 'の' + (two ? '2日分' : '来局分') + 'と読み取りました。ちがうときは直してください。' : '';
+  $('#dateIn').value = known ? found[0] : isoOf(todayMidnight());
+  $('#dateIn2').value = two ? found[1] : '';
+  setDateKind(two ? 2 : 1);
   $('#dateDlg').showModal();
 }
+// 1日分か、2日分が入っているか
+function setDateKind(k) {
+  state.dateKind = k;
+  for (const b of all('#dateKind [data-dk]')) b.classList.toggle('on', +b.dataset.dk === k);
+  $('#dateCap1').hidden = $('#dateRow2').hidden = k !== 2;
+  $('#dateQuick').hidden = k === 2;
+  if (k === 2 && !$('#dateIn2').value) {
+    // はじめの案：今の日付を2日目に、その前の営業日（月曜なら土曜）を1日目に
+    const v = isoDay($('#dateIn').value) || isoOf(todayMidnight());
+    $('#dateIn2').value = v; $('#dateIn').value = dayBefore(v);
+  }
+  const adding = !!state.sess;
+  $('#dateStart').textContent = k === 2 ? '次へ（写真を2日に分ける）' : adding ? 'この日の分として追加する' : 'この日で始める';
+  updateDateDlg();
+}
+const dayBefore = iso => addDays(iso, parseISODate(iso).getDay() === 1 ? -2 : -1);
 function updateDateDlg() {
   const v = isoDay($('#dateIn').value), today = isoOf(todayMidnight());
-  $('#dateShow').textContent = v ? fmtYMD(parseISODate(v)) + (v === today ? '　今日' : '　' + relLabel(dayDiff(v, today))) : '日付を選んでください';
+  const line = x => fmtYMD(parseISODate(x)) + '　' + relLabel(dayDiff(x, today)).replace('（過ぎています）', '');
+  if (state.dateKind === 2) {
+    const w = isoDay($('#dateIn2').value), good = !!v && !!w && v < w;
+    $('#dateShow').textContent = good ? '1日目：' + line(v) + '\n2日目：' + line(w) : !v || !w ? '1日目と2日目の日付を選んでください' : '1日目は、2日目より前の日付にしてください';
+    $('#dateStart').disabled = !good;
+    return;
+  }
+  $('#dateShow').textContent = v ? line(v) : '日付を選んでください';
   $('#dateStart').disabled = !v;
 }
+// 選んだ写真を、更新の1枚ずつの形にする（pair … 2日分のときの2つの日。ファイルの名前でどちらの日かわかる写真は決めておき、ほかは「まだ決めていない」にする）
+function newItems(photos, base, iso, pair) {
+  return photos.map((p, i) => {
+    const it = { n: base + i, src: p.src, status: 'todo', cardId: null, prev: null, at: null, date: iso };
+    if (!pair) return it;
+    const own = daysFromName(p.file);
+    if (own && own.length === 1 && pair.includes(own[0])) return Object.assign(it, { date: own[0], pair: pair.slice() });
+    return Object.assign(it, { date: null, ask: pair.slice() });
+  });
+}
 // 更新の途中に、写真を後ろに追加する（終わっていない写真はそのまま残す。写真ごとに来局日を覚える）
-async function addToSession(iso) {
+async function addToSession(iso, pair) {
   const got = state.pending, s = state.sess;
   if (!got || !state.info || !s) return;
   state.pending = null;
   const base = s.items.length;
   const s2 = Object.assign({}, s, {
     names: (s.names || []).concat(got.names).slice(-60),
-    items: s.items.concat(got.photos.map((p, i) => ({ n: base + i, src: p.src, status: 'todo', cardId: null, prev: null, at: null, date: iso }))),
+    items: s.items.concat(newItems(got.photos, base, iso, pair)),
   });
   // 最初の写真の来局日も、写真ごとに覚えておく（あとで追加した写真と区別するため）
-  for (const it of s2.items) if (!it.date) it.date = s.date;
+  for (const it of s2.items) if (!it.date && !it.ask) it.date = s.date;
   state.loading = true;
   try {
     const db = await idb();
@@ -2824,15 +2940,16 @@ async function addToSession(iso) {
   state.loading = false;
   state.sess = s2;
   renderAll();
-  showNotice(fmtDay(iso) + '来局分の写真 ' + got.photos.length + ' 枚を追加しました。「続きから始める」で更新できます（今の更新の残りは ' + sessCount(s2).todo + ' 枚）。', 'ok');
+  showNotice((pair || [iso]).map(fmtDay).join('と ') + '来局分の写真 ' + got.photos.length + ' 枚を追加しました。「続きから始める」で更新できます（今の更新の残りは ' + sessCount(s2).todo + ' 枚）。', 'ok');
+  splitNew(base, pair);
 }
-async function beginSession(iso) {
+async function beginSession(iso, pair) {
   const got = state.pending;
   if (!got || !state.info) return;
   state.pending = null;
   const s = {
     id: 's' + Date.now().toString(36), date: iso, startedAt: nowSec(), names: got.names.slice(0, 20), pos: 0,
-    items: got.photos.map((p, i) => ({ n: i, src: p.src, status: 'todo', cardId: null, prev: null, at: null, date: iso })),
+    items: newItems(got.photos, 0, iso, pair),
   };
   try {
     const db = await idb();
@@ -2846,6 +2963,12 @@ async function beginSession(iso) {
   }
   state.sess = s;
   openSession();
+  splitNew(0, pair);
+}
+// 取り込んだばかりの2日分の写真を分ける画面を出す
+function splitNew(base, pair) {
+  const ns = pair ? state.sess.items.filter(it => it.n >= base && it.ask).map(it => it.n) : [];
+  if (ns.length) openSplit(ns, pair, null);
 }
 async function saveSession() {
   const db = await idb();
@@ -2858,7 +2981,7 @@ async function saveSession() {
 // ed.single … 写真を使わずに1枚だけ直しているときの、カードの番号（「カードを見る」→「このカードを直す」）
 // ed.mode … 'new'：新しい患者さんのカードを作っているとき／ed.info … 氏名などを直す欄を開いているとき／ed.p … 氏名などの入力中の内容
 // ed.pkOpen … 一包化の印のボタンを開いているか（ふだんは閉じて、薬の行を詰めて見せる。写真を移っても、開け閉めはそのまま）
-const ed = { single: null, cardId: null, visit: null, zoom: false, showOld: false, url: null, seq: 0, listUrls: [], mode: null, info: false, p: null, pkOpen: false };
+const ed = { single: null, cardId: null, visit: null, zoom: false, showOld: false, url: null, seq: 0, listUrls: [], mode: null, info: false, p: null, pkOpen: false, vdOpen: false, moved: null };
 const inSingle = () => ed.single != null;
 const curItem = () => state.sess.items[state.sess.pos];
 const baseDate = () => (inSingle() ? isoOf(todayMidnight()) : itemDate(state.sess, curItem()));   // 「◯日後」を数え始める日（今の写真の来局日）
@@ -2870,7 +2993,7 @@ function showView(v) {
   window.scrollTo(0, 0);
 }
 function freePhoto() { if (ed.url) { URL.revokeObjectURL(ed.url); ed.url = null; } }
-function resetEd() { ed.cardId = null; ed.visit = null; ed.showOld = false; ed.mode = null; ed.info = false; ed.p = null; ed.drugs = null; ed.pks = null; ed.pkSet = null; }
+function resetEd() { ed.cardId = null; ed.visit = null; ed.showOld = false; ed.mode = null; ed.info = false; ed.p = null; ed.drugs = null; ed.pks = null; ed.pkSet = null; ed.vdOpen = false; ed.moved = null; }
 // 入力中の薬と一包化の印を控える（「氏名などを直す」の欄を開け閉めしても消えないように）
 const grabDrugs = () => {
   if (!$('#drugRows')) return;
@@ -2915,6 +3038,11 @@ function nextTodo() {
   return -1;
 }
 function renderSess() {
+  renderSessHead();
+  renderSessPhoto();
+  renderPanel();
+}
+function renderSessHead() {
   const single = inSingle();
   $('#sessNav').hidden = single;
   if (single) {
@@ -2924,14 +3052,18 @@ function renderSess() {
     $('#sessLeave').textContent = 'やめる';
   } else {
     const s = state.sess, k = sessCount(s);
-    $('#sessTitle').textContent = fmtDay(itemDate(s, curItem())) + '来局分の更新';
+    $('#sessTitle').textContent = dayLabel(itemKey(s, curItem())) + '来局分の更新';
     $('#sessCount').textContent = '写真 ' + (s.pos + 1) + ' / ' + k.n + '（更新済み ' + k.done + '・残り ' + k.todo + '）';
     $('#sessLeave').textContent = '中断する';
     $('#sessPrev').disabled = s.pos === 0;
     $('#sessNext').disabled = s.pos === k.n - 1;
   }
-  renderSessPhoto();
-  renderPanel();
+}
+// 写真の「大きく表示」：写真の側の幅も広げる（「全体を表示」で、直すところが広い形に戻る）
+function setZoom(view, box, btn, on) {
+  $(view + ' .sess-body').classList.toggle('zoomed', on);
+  $(box).classList.toggle('zoom', on);
+  $(btn).textContent = on ? '全体を表示' : '大きく表示';
 }
 function renderSessPhoto() {
   const box = $('#photoScroll'), seq = ++ed.seq, single = inSingle();
@@ -2947,9 +3079,8 @@ function renderSessPhoto() {
   $('#photoLabel').textContent = label;
   $('#btnOld').hidden = !oldOk;
   $('#btnOld').textContent = ed.showOld ? '新しい写真にもどる' : '前の写真を見る';
-  box.classList.toggle('zoom', ed.zoom);
+  setZoom('#sess', '#photoScroll', '#btnZoom', ed.zoom);
   box.classList.toggle('old', ed.showOld);
-  $('#btnZoom').textContent = ed.zoom ? '全体を表示' : '大きく表示';
   box.innerHTML = '<div class="nophoto">写真を読み込み中…</div>';
   const none = text => { if (seq === ed.seq) box.innerHTML = '<div class="nophoto">' + esc(text) + '</div>'; };
   get.then(blob => {
@@ -3043,9 +3174,10 @@ function similarCards(terms, pool) {
 function renderPickList() {
   const q = $('#pickQ');
   if (!q) return;
-  const s = state.sess, terms = parsePatientQuery(q.value.trim()), day = itemDate(s, curItem());
+  const s = state.sess, terms = parsePatientQuery(q.value.trim()), it0 = curItem();
+  const daysOf = it0.ask || [itemDate(s, it0)], dayText = daysOf.map(fmtDay).join('・');
   const used = new Set(s.items.filter(x => x.status === 'done').map(x => x.cardId));
-  const row = c => ({ c, d: c.visit ? dayDiff(c.visit, day) : null });
+  const row = c => ({ c, d: c.visit ? daysOf.map(x => dayDiff(c.visit, x)).sort((a, b) => Math.abs(a) - Math.abs(b))[0] : null });
   // 来局した日と、カードの来局予想日が近い順に並べる（その日に来る予定だった患者さんが上に来る）
   const near = (a, b) => {
     const x = a.d === null ? 1e9 : Math.abs(a.d), y = b.d === null ? 1e9 : Math.abs(b.d);
@@ -3054,7 +3186,7 @@ function renderPickList() {
   let rows, head;
   if (terms.length) {
     rows = state.cards.filter(c => !c.paused && matchCard(c, terms)).map(row).sort(near);
-    head = rows.length ? rows.length + ' 件（来局予想日が ' + fmtDay(day) + ' に近い順）' : '見つかりませんでした。名字だけ、ふりがなの一部だけなど、短くすると見つかることがあります。';
+    head = rows.length ? rows.length + ' 件（来局予想日が ' + dayText + ' に近い順）' : '見つかりませんでした。名字だけ、ふりがなの一部だけなど、短くすると見つかることがあります。';
     if (!rows.length) {
       // 写真の文字の読みまちがいを考えて、同じ文字の多い名前を出す（多い順・同じなら来局予想日が近い順）
       const sim = similarCards(terms, state.cards.filter(c => !c.paused));
@@ -3065,7 +3197,7 @@ function renderPickList() {
     }
   } else {
     rows = state.cards.filter(c => !c.paused && c.visit && !used.has(c.id)).map(row).filter(r => r.d >= -14 && r.d <= 7).sort(near);
-    head = rows.length ? '来局予想日が ' + fmtDay(day) + ' に近いカードです。氏名などを入れると、すべてのカードから探せます。' : '氏名・ふりがな・生年月日を入れて探してください。';
+    head = rows.length ? '来局予想日が ' + dayText + ' に近いカードです。氏名などを入れると、すべてのカードから探せます。' : '氏名・ふりがな・生年月日を入れて探してください。';
   }
   $('#pickHead').textContent = head;
   $('#pickList').innerHTML = rows.slice(0, 40).map(r => {
@@ -3243,7 +3375,7 @@ function pFromQuery(q) {
 }
 
 function renderForm(c) {
-  const single = inSingle(), base = baseDate(), isNew = ed.mode === 'new';
+  const single = inSingle(), isNew = ed.mode === 'new';
   let top;
   if (isNew) {
     top = '<div class="pbox-new"><h3>新しい患者さんのカード</h3>' + pFieldsHtml() + '<div class="who-btns"><button type="button" class="btn small" data-act="repick">やめる（患者さんを選ぶ画面へ）</button></div></div>';
@@ -3263,10 +3395,7 @@ function renderForm(c) {
   $('#sessPanel').innerHTML = top +
     '<h4>来局予想日</h4>' +
     (isNew ? '<p class="old-date">新しいカードです</p>' : '<p class="old-date">' + (single ? '今' : '前') + 'の来局予想日：<b>' + (c.visit ? esc(fmtYMD(parseISODate(c.visit))) : 'なし') + '</b></p>') +
-    '<div class="new-date" id="newDate"></div>' +
-    '<p class="days-cap">' + (single ? '今日' : '来局した日') + '（' + esc(fmtDay(base)) + '）から</p>' +
-    '<div class="days">' + DAY_CHOICES.map(n => '<button type="button" class="day" data-days="' + n + '"><b>' + n + '</b>日後<span>' + esc(fmtMD(parseISODate(addDays(base, n)))) + '</span></button>').join('') + '</div>' +
-    '<div class="date-row"><button type="button" class="btn small" data-nudge="-1">−1日</button><input type="date" id="visitIn" aria-label="来局予想日を日付で選ぶ"><button type="button" class="btn small" data-nudge="1">＋1日</button></div>' +
+    '<div class="new-date" id="newDate"></div><div id="daysBox"></div>' +
     '<h4>薬と一包化の印</h4><div class="pk-bar" id="pkBar"></div><div id="drugRows"></div><button type="button" class="btn small" data-act="addDrug">＋ 薬を追加</button>' +
     '<p class="form-msg" id="formMsg" hidden></p>' +
     '<div class="panel-foot"><button type="button" class="btn primary big" data-act="save">' + (single ? '保存する' : '保存して次の写真へ') + '</button>' +
@@ -3281,7 +3410,170 @@ function renderForm(c) {
   if ($('#pBirth')) { $('#pBirth').addEventListener('input', showBirth); showBirth(); }
   if ($('#oBirth')) $('#oBirth').addEventListener('input', showBirth);
   attachHospSug();
+  watchDrugWidth();
+  renderDays();
+}
+/* ---------- 来局した日（写真ごと）と「◯日後」 ---------- */
+function renderDays() {
+  const el = $('#daysBox');
+  if (!el) return;
+  const single = inSingle(), it = single ? null : curItem(), base = baseDate(), asking = !!(it && it.ask);
+  let h = '';
+  if (single) h = '<p class="days-cap">今日（' + esc(fmtDay(base)) + '）から</p>';
+  else {
+    const pair = itemPair(it), days = pair ? Array.from(new Set(asking ? pair : pair.concat(base))).sort() : [];
+    h = '<div class="vd' + (asking ? ' ask' : '') + '"><p class="days-cap">' + (asking ? 'この写真は、どちらの日に来局した分ですか？' : pair ? '来局した日' : '来局した日（' + esc(fmtDay(base)) + '）から') + '</p>' +
+      days.map(d => '<button type="button" class="btn small' + (!asking && d === base ? ' on' : '') + '" data-vd="' + d + '">' + esc(fmtDay(d)) + '</button>').join('') +
+      '<button type="button" class="btn small" data-vdopen="1">' + (pair ? 'ほかの日' : '来局した日を変える') + '</button>' +
+      (pair && !it.pair ? '<button type="button" class="btn small" data-vdsplit="1">まとめて2日に分ける</button>' : '') + '</div>';
+    if (ed.vdOpen) h += '<div class="vd-more"><input type="date" id="vdIn" aria-label="来局した日を日付で選ぶ" value="' + base + '"><button type="button" class="btn small" data-vdset="1">この日にする</button></div>';
+    if (ed.moved && ed.moved.ns) h += '<div class="vd-more"><button type="button" class="btn small" data-vdrest="1">このあとの ' + ed.moved.ns.length + ' 枚も ' + esc(fmtDay(ed.moved.to)) + 'にする</button></div>';
+    else if (ed.moved) h += '<p class="note" style="margin:0 0 8px">' + esc(ed.moved.text) + '</p>';
+  }
+  if (!asking) h += '<div class="days">' + DAY_CHOICES.map(n => '<button type="button" class="day" data-days="' + n + '"><b>' + n + '</b>日後<span>' + esc(fmtMD(parseISODate(addDays(base, n)))) + '</span></button>').join('') + '</div>' +
+    '<div class="date-row"><button type="button" class="btn small" data-nudge="-1">−1日</button><input type="date" id="visitIn" aria-label="来局予想日を日付で選ぶ"><button type="button" class="btn small" data-nudge="1">＋1日</button></div>';
+  el.innerHTML = h;
   updateDateUI();
+}
+// 来局した日を変えたとき：「◯日後」のボタンで選んだ来局予想日なら、同じ日数のまま新しい日から数え直す
+function shiftVisit(from, to) {
+  if (!from || !ed.visit) return;
+  const n = dayDiff(ed.visit, from);
+  if (DAY_CHOICES.includes(n)) ed.visit = addDays(to, n);
+}
+async function putSession(s2) {
+  const db = await idb();
+  const tx = db.transaction('meta', 'readwrite');
+  tx.objectStore('meta').put(s2, 'session');
+  await txDone(tx);
+  state.sess = s2;
+}
+const setDay = (it, iso) => { if (it.ask) it.pair = it.ask; delete it.ask; it.date = iso; };
+// 今の写真の来局した日を変える
+async function setItemDay(iso) {
+  if (inSingle() || state.loading || !iso) return;
+  const s = state.sess, it = curItem(), from = it.ask ? null : itemDate(s, it), key = itemKey(s, it);
+  ed.vdOpen = false;
+  if (it.status !== 'todo' || from === iso) { renderDays(); return; }
+  const s2 = JSON.parse(JSON.stringify(s));
+  const rest = s2.items.filter(x => x.n > it.n && x.status === 'todo' && itemKey(s2, x) === key).map(x => x.n);
+  setDay(s2.items[s.pos], iso);
+  try { await putSession(s2); } catch (e) { formMsg('来局した日を記憶できませんでした。もう一度試してください。'); return; }
+  shiftVisit(from, iso);
+  ed.moved = rest.length ? { to: iso, ns: rest } : null;   // 続きの写真もまとめて変えるボタンを出す
+  formMsg('');
+  renderSessHead(); renderDays();
+}
+async function setRestDay() {
+  const m = ed.moved;
+  if (!m || !m.ns || state.loading) return;
+  const s2 = JSON.parse(JSON.stringify(state.sess));
+  for (const n of m.ns) if (s2.items[n].status === 'todo') setDay(s2.items[n], m.to);
+  try { await putSession(s2); } catch (e) { formMsg('来局した日を記憶できませんでした。もう一度試してください。'); return; }
+  ed.moved = { text: 'このあとの ' + m.ns.length + ' 枚も ' + fmtDay(m.to) + '来局分にしました。' };
+  renderDays();
+}
+
+/* ---------- 写真を2日に分ける ---------- */
+// sp.ns … 分ける写真の番号／sp.day … 写真ごとに 0：まだ・1：1日目・2：2日目／sp.back … 閉じたら写真の一覧にもどる
+const sp = { ns: [], day: new Map(), mode: 'from', back: false, urls: [] };
+function openSplit(ns, pair, back) {
+  const s = state.sess;
+  if (!s || !ns.length) return;
+  sp.ns = ns; sp.mode = 'from'; sp.back = !!back;
+  sp.day = new Map(ns.map(n => { const it = s.items[n]; return [n, it.ask || !it.pair ? 0 : itemDate(s, it) === pair[0] ? 1 : itemDate(s, it) === pair[1] ? 2 : 0]; }));
+  $('#spD1').value = pair[0]; $('#spD2').value = pair[1];
+  spMsg('');
+  $('#spGrid').innerHTML = ns.map(n => '<button type="button" class="li" data-spn="' + n + '"><span class="li-img"></span><span class="li-no">' + (n + 1) + ' 枚目</span><span class="sp-day"></span></button>').join('');
+  for (const n of ns) photoByKey(sessKey(s, n)).then(blob => {
+    const box = $('#spGrid [data-spn="' + n + '"] .li-img');
+    if (!blob || !box || !$('#splitDlg').open) return;
+    const url = URL.createObjectURL(blob); sp.urls.push(url);
+    const img = new Image(); img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.src = url;
+    box.appendChild(img);
+  }).catch(() => {});
+  $('#spNo').value = '';
+  $('#spLater').hidden = !ns.every(n => s.items[n].ask);   // もう日が決まっている写真を分け直すときは出さない（閉じれば今のまま）
+  paintSplit();
+  $('#splitDlg').showModal();
+  $('#splitDlg .list-body').scrollTop = 0;
+}
+function spMsg(t) { const m = $('#spMsg'); m.textContent = t; m.hidden = !t; }
+const spDays = () => [isoDay($('#spD1').value), isoDay($('#spD2').value)];
+const spCount = k => Array.from(sp.day.values()).filter(v => v === k).length;
+function paintSplit() {
+  const [d1, d2] = spDays(), lab = [null, d1 ? fmtDay(d1) : '1日目', d2 ? fmtDay(d2) : '2日目'];
+  for (const b of all('#spGrid [data-spn]')) {
+    const v = sp.day.get(+b.dataset.spn);
+    b.classList.toggle('sp1', v === 1); b.classList.toggle('sp2', v === 2);
+    b.querySelector('.sp-day').textContent = v ? lab[v] : 'まだ';
+  }
+  for (const b of all('#spMode [data-spm]')) b.classList.toggle('on', b.dataset.spm === sp.mode);
+  $('#spNoRow').hidden = sp.mode !== 'from';
+  $('#spHelp').textContent = sp.mode === 'from' ? '2日目（' + lab[2] + '）の写真が始まるところを押してください。その写真からあとが2日目、それより前が1日目になります。枚数がわかるときは、番号を入れても同じです。'
+    : '2日目（' + lab[2] + '）の写真だけを押してください。もう一度押すと1日目に戻ります。';
+  const z = spCount(0);
+  $('#spSum').textContent = z === sp.ns.length ? '写真 ' + z + ' 枚（まだ分けていません）' : lab[1] + ' ' + spCount(1) + ' 枚・' + lab[2] + ' ' + spCount(2) + ' 枚' + (z ? '・まだ ' + z + ' 枚' : '');
+}
+function spFrom(n) { for (const x of sp.ns) sp.day.set(x, x < n ? 1 : 2); spMsg(''); paintSplit(); }
+function spTap(n) {
+  if (sp.mode === 'from') { $('#spNo').value = n + 1; spFrom(n); return; }
+  sp.day.set(n, sp.day.get(n) === 2 ? 1 : 2);
+  spMsg(''); paintSplit();
+}
+function spSetMode(m) {
+  sp.mode = m;
+  if (m === 'one') for (const n of sp.ns) if (!sp.day.get(n)) sp.day.set(n, 1);   // 1枚ずつのときは、はじめは全部1日目。2日目だけを押す
+  spMsg(''); paintSplit();
+}
+async function applySplit() {
+  const [d1, d2] = spDays();
+  if (!d1 || !d2 || d1 >= d2) { spMsg('1日目は、2日目より前の日付にしてください。'); return; }
+  if (!spCount(1) || !spCount(2) || spCount(0)) {
+    spMsg(sp.mode === 'from' ? '2日目の写真が始まるところを押してから、決定してください（1日目と2日目の両方に、写真が1枚以上必要です）。' : '2日目の写真を押してから、決定してください（1日目と2日目の両方に、写真が1枚以上必要です）。');
+    return;
+  }
+  const s = state.sess, cur = curItem(), from = cur.ask ? null : itemDate(s, cur);
+  const s2 = JSON.parse(JSON.stringify(s));
+  for (const n of sp.ns) { const it = s2.items[n]; if (it.status !== 'todo') continue; delete it.ask; it.pair = [d1, d2]; it.date = sp.day.get(n) === 2 ? d2 : d1; }
+  try { await putSession(s2); } catch (e) { spMsg('このiPadに記憶できませんでした。もう一度試してください。'); return; }
+  const text = '写真を分けました：' + fmtDay(d1) + '来局分 ' + spCount(1) + ' 枚・' + fmtDay(d2) + '来局分 ' + spCount(2) + ' 枚。';
+  if ($('#sess').hidden) renderAll();
+  else if (!inSingle()) { shiftVisit(from, itemDate(s2, curItem())); ed.moved = null; }
+  $('#splitDlg').close();
+  showNotice(text, 'ok');
+}
+// 分ける画面を閉じたあと（決定・閉じる・あとで、のどれでも）
+function splitClosed() {
+  for (const u of sp.urls) URL.revokeObjectURL(u);
+  sp.urls = []; $('#spGrid').innerHTML = '';
+  if (!$('#sess').hidden && !inSingle() && state.sess) { renderSessHead(); renderDays(); renderPickList(); }
+  if (sp.back) { sp.back = false; openList(); }
+}
+// 一覧の見出し・更新の画面から：その来局日の、まだ更新していない写真を分ける（前に一緒に分けた写真も入れて、分け直せる）
+function splitGroup(key, back) {
+  const s = state.sess, todo = s.items.filter(it => it.status === 'todo');
+  const g = todo.filter(it => itemKey(s, it) === key);
+  if (!g.length) return;
+  const it0 = g.find(it => it.ask || it.pair) || g.find(itemPair), p = it0 ? itemPair(it0) : [dayBefore(key), key];
+  const same = it => { const q = it.ask || it.pair; return !!q && q[0] === p[0] && q[1] === p[1]; };
+  openSplit(todo.filter(it => g.includes(it) || same(it)).map(it => it.n), p, back);
+}
+
+/* ---------- 薬の名前の欄の高さ（長い名前は折り返して、全部見えるようにする） ---------- */
+function fitDrug(t) {
+  t.style.height = 'auto';
+  const h = t.scrollHeight + 2;   // 2 … 上下の枠線
+  t.style.height = h + 'px';
+}
+let drugRO = null;
+// 欄の幅が変わったとき（iPadの向き・窓の大きさ・「大きく表示」）も、高さを合わせ直す
+function watchDrugWidth() {
+  if (drugRO) drugRO.disconnect();
+  if (typeof ResizeObserver === 'undefined') return;
+  let w = -1;
+  drugRO = new ResizeObserver(() => { const el = $('#drugRows'); if (!el || el.clientWidth === w) return; w = el.clientWidth; all('#drugRows .drug-in').forEach(fitDrug); });
+  drugRO.observe($('#drugRows'));
 }
 // 一包化の印のボタン（なし／一包化・バラ／分割錠）。どこでも同じ並び
 const pkSegHtml = label => '<div class="pk-seg" role="group" aria-label="' + esc(label) + 'の一包化の印">' +
@@ -3289,11 +3581,16 @@ const pkSegHtml = label => '<div class="pk-seg" role="group" aria-label="' + esc
 function addDrugRow(text, focus, pk) {
   const row = document.createElement('div'); row.className = 'drug-row';
   row.dataset.pk = pk || '';
-  const inp = document.createElement('input');
-  inp.type = 'text'; inp.className = 'drug-in'; inp.value = text; inp.placeholder = '薬の名前';
+  const inp = document.createElement('textarea');   // 1行の欄では長い名前の規格が隠れるため、折り返せる欄にする（改行は入れさせない）
+  inp.rows = 1; inp.className = 'drug-in'; inp.value = text; inp.placeholder = '薬の名前'; inp.setAttribute('enterkeyhint', 'done');
   inp.setAttribute('autocomplete', 'off'); inp.setAttribute('autocorrect', 'off'); inp.setAttribute('autocapitalize', 'off'); inp.setAttribute('spellcheck', 'false'); inp.setAttribute('aria-label', '薬の名前');
   // 候補：打つたびに、すぐ下に出す（変換中は待つ）。欄から離れたら閉じる
-  inp.addEventListener('input', e => { if (!e.isComposing) showDrugSug(inp); });
+  inp.addEventListener('input', e => {
+    if (!e.isComposing && /[\r\n]/.test(inp.value)) inp.value = inp.value.replace(/\s*[\r\n]+\s*/g, ' ');   // 貼り付けた改行は空白にする
+    fitDrug(inp);
+    if (!e.isComposing) showDrugSug(inp);
+  });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); inp.blur(); } });   // 改行キーは「完了」（変換を決める改行はそのまま）
   inp.addEventListener('compositionend', () => showDrugSug(inp));
   inp.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== inp) hideDrugSug(row); }, 150));
   const del = document.createElement('button');
@@ -3340,6 +3637,7 @@ function updatePkUI() {
     m.className = 'pk-mini ' + v;
     m.textContent = v ? PK_LABEL[v] : '';
   }
+  all('#drugRows .drug-in').forEach(fitDrug);   // 印の札が出る・消えると、欄の幅が変わる
   for (const r of rows.children) for (const b of r.querySelectorAll('[data-pkv]')) b.classList.toggle('on', set && b.dataset.pkv === (r.dataset.pk || ''));
 }
 // 印のボタンを押したとき（未設定のカードで1つ押すと、ほかの薬は「なし」で設定済みになる）
@@ -3365,7 +3663,7 @@ function updateDateUI() {
   if (ed.visit) {
     const n = dayDiff(ed.visit, base);
     el.innerHTML = '<b>' + esc(fmtYMD(parseISODate(ed.visit))) + '</b><span>' + (n > 0 ? n + '日後' : n === 0 ? '同じ日' : (-n) + '日前') + '</span>';
-  } else el.textContent = '下の日数か、日付を選んでください';
+  } else el.textContent = !inSingle() && curItem().ask ? '先に、来局した日を選んでください' : '下の日数か、日付を選んでください';
   el.classList.toggle('none', !ed.visit);
   for (const b of all('#sessPanel .day')) b.classList.toggle('on', !!ed.visit && addDays(base, +b.dataset.days) === ed.visit);
   const inp = $('#visitIn');
@@ -3385,6 +3683,7 @@ async function saveForm() {
     if (r.msg) { formMsg(r.msg); return; }
     pat = r.pat;
   }
+  if (!single && curItem().ask) { formMsg('この写真が、どちらの日に来局した分かを選んでください。'); return; }
   if (!ed.visit) { formMsg('来局予想日を選んでください。'); return; }
   formMsg('');
   if (single && ed.visit === c.visit && JSON.stringify(drugs) === JSON.stringify(c.drugs) && JSON.stringify(pk) === JSON.stringify(c.pk) && !patChanged(c, pat)) { leaveSess(); showNotice('変更はありませんでした。', 'ok'); return; }
@@ -3544,8 +3843,9 @@ function openList() {
     const label = it.status === 'done' ? (c ? c.name || '（氏名なし）' : '更新済み') : it.status === 'skip' ? '使わない' : 'まだ';
     return '<button type="button" class="li ' + it.status + (it.n === s.pos ? ' cur' : '') + '" data-go="' + it.n + '"><span class="li-img" data-thumb="' + it.n + '"></span><span class="li-no">' + (it.n + 1) + '</span><span class="li-st">' + esc(label) + '</span></button>';
   };
-  $('#listGrid').innerHTML = sessDays(s).map(d => '<h4 class="li-day">' + esc(fmtDay(d.date) + '来局分（' + d.n + ' 枚・残り ' + d.todo + ' 枚）') + '</h4>' +
-    s.items.filter(it => itemDate(s, it) === d.date).map(li).join('')).join('');
+  $('#listGrid').innerHTML = sessDays(s).map(d => '<div class="li-dayrow"><h4 class="li-day">' + esc(dayLabel(d.date) + '来局分（' + d.n + ' 枚・残り ' + d.todo + ' 枚）') + '</h4>' +
+    (d.todo > 1 ? '<button type="button" class="btn small" data-split="' + d.date + '">2日に分ける</button>' : '') + '</div>' +
+    s.items.filter(it => itemKey(s, it) === d.date).map(li).join('')).join('');
   for (const it of s.items) {
     photoByKey(sessKey(s, it.n)).then(blob => {
       const box = $('#listGrid [data-thumb="' + it.n + '"]');
@@ -3610,20 +3910,37 @@ function initStage2() {
   const dd = $('#dateDlg');
   const cancelDate = () => { state.pending = null; if (dd.open) dd.close(); };
   $('#dateIn').addEventListener('input', updateDateDlg);
+  $('#dateIn2').addEventListener('input', updateDateDlg);
   dd.addEventListener('click', e => {
+    const k = e.target.closest('[data-dk]');
+    if (k) { setDateKind(+k.dataset.dk); return; }
     const b = e.target.closest('[data-off]');
     if (b) { $('#dateIn').value = addDays(isoOf(todayMidnight()), +b.dataset.off); updateDateDlg(); }
     else if (e.target === dd) cancelDate();
   });
   dd.addEventListener('cancel', e => { e.preventDefault(); cancelDate(); });
   $('#dateCancel').addEventListener('click', cancelDate);
-  $('#dateStart').addEventListener('click', () => { const v = isoDay($('#dateIn').value); if (!v) return; dd.close(); if (state.sess) addToSession(v); else beginSession(v); });
+  $('#dateStart').addEventListener('click', () => {
+    const v = isoDay($('#dateIn').value), w = isoDay($('#dateIn2').value), pair = state.dateKind === 2 ? [v, w] : null;
+    if (!v || (pair && !(w && v < w))) return;
+    dd.close();
+    if (state.sess) addToSession(v, pair); else beginSession(v, pair);
+  });
+  // 写真を2日に分ける
+  const sd = $('#splitDlg');
+  $('#spGrid').addEventListener('click', e => { const b = e.target.closest('[data-spn]'); if (b) spTap(+b.dataset.spn); });
+  $('#spMode').addEventListener('click', e => { const b = e.target.closest('[data-spm]'); if (b) spSetMode(b.dataset.spm); });
+  $('#spNo').addEventListener('input', () => { const n = parseInt($('#spNo').value, 10) - 1; if (sp.ns.includes(n)) spFrom(n); });
+  for (const id of ['#spD1', '#spD2']) $(id).addEventListener('input', () => { spMsg(''); paintSplit(); });
+  $('#spApply').addEventListener('click', applySplit);
+  for (const id of ['#spClose', '#spLater']) $(id).addEventListener('click', () => sd.close());
+  sd.addEventListener('close', splitClosed);
   // 更新の画面
   $('#sessPrev').addEventListener('click', () => moveTo(state.sess.pos - 1));
   $('#sessNext').addEventListener('click', () => moveTo(state.sess.pos + 1));
   $('#sessListBtn').addEventListener('click', openList);
   $('#sessLeave').addEventListener('click', leaveSess);
-  $('#btnZoom').addEventListener('click', () => { ed.zoom = !ed.zoom; $('#photoScroll').classList.toggle('zoom', ed.zoom); $('#btnZoom').textContent = ed.zoom ? '全体を表示' : '大きく表示'; });
+  $('#btnZoom').addEventListener('click', () => { ed.zoom = !ed.zoom; setZoom('#sess', '#photoScroll', '#btnZoom', ed.zoom); });
   $('#btnOld').addEventListener('click', () => { ed.showOld = !ed.showOld; renderSessPhoto(); });
   // 候補を押すとき、入力欄からカーソルが外れないようにする（押した瞬間の「欄から離れる」を止める）
   $('#sessPanel').addEventListener('pointerdown', e => { if (e.target.closest('[data-sug]')) e.preventDefault(); });
@@ -3632,12 +3949,18 @@ function initStage2() {
     const sg = e.target.closest('[data-sug]');
     if (sg) {
       const box = sg.closest('.drug-sug'), inp = box && box.previousElementSibling;
-      if (inp) { inp.value = sg.dataset.sug; box.remove(); inp.focus(); }
+      if (inp) { inp.value = sg.dataset.sug; box.remove(); if (inp.classList.contains('drug-in')) fitDrug(inp); inp.focus(); }
       return;
     }
     if (pkClick(e)) return;
     const pick = e.target.closest('[data-pick]');
     if (pick) { pickCard(+pick.dataset.pick); return; }
+    const vd = e.target.closest('[data-vd]');
+    if (vd) { setItemDay(vd.dataset.vd); return; }
+    if (e.target.closest('[data-vdopen]')) { ed.vdOpen = !ed.vdOpen; renderDays(); return; }
+    if (e.target.closest('[data-vdset]')) { setItemDay(isoDay($('#vdIn').value)); return; }
+    if (e.target.closest('[data-vdrest]')) { setRestDay(); return; }
+    if (e.target.closest('[data-vdsplit]')) { splitGroup(itemKey(state.sess, curItem()), false); return; }
     const day = e.target.closest('[data-days]');
     if (day) { ed.visit = addDays(baseDate(), +day.dataset.days); formMsg(''); updateDateUI(); return; }
     const nudge = e.target.closest('[data-nudge]');
@@ -3678,7 +4001,7 @@ function initStage2() {
   });
   // 写真の一覧
   const ld = $('#listDlg');
-  $('#listGrid').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { closeList(); moveTo(+b.dataset.go); } });
+  $('#listGrid').addEventListener('click', e => { const g = e.target.closest('[data-split]'); if (g) { closeList(); splitGroup(g.dataset.split, true); return; } const b = e.target.closest('[data-go]'); if (b) { closeList(); moveTo(+b.dataset.go); } });
   $('#listEnd').addEventListener('click', finishSession);
   $('#listClose').addEventListener('click', closeList);
   ld.addEventListener('click', e => { if (e.target === ld) closeList(); });
@@ -4313,7 +4636,7 @@ function initPk() {
   });
   $('#pkPrev').addEventListener('click', () => pkGo(pkv.pos - 1));
   $('#pkNext').addEventListener('click', () => pkGo(pkv.pos + 1));
-  $('#pkZoom').addEventListener('click', () => { pkv.zoom = !pkv.zoom; $('#pkPhoto').classList.toggle('zoom', pkv.zoom); $('#pkZoom').textContent = pkv.zoom ? '全体を表示' : '大きく表示'; });
+  $('#pkZoom').addEventListener('click', () => { pkv.zoom = !pkv.zoom; setZoom('#pkView', '#pkPhoto', '#pkZoom', pkv.zoom); });
   $('#pkChips').addEventListener('click', async e => {
     const b = e.target.closest('[data-pkf]');
     if (!b || b.dataset.pkf === pkv.filter) return;
@@ -4765,7 +5088,22 @@ function initPz() {
        書き方ごとに「何にそろえるか」を本人が選ぶ。似ている書き方を組にして並べる（科の書き方の違いも同じ組で選べる）
        医療機関の欄に書き足していた「一包化」などは、そろえるときに欄から外して、カードの hospNote に残す
    ========================================================= */
-const hp = { targets: new Map(), showAll: false, open: null };
+// keep … 本人が「このままでよい」とした書き方（この端末に記憶。一覧に出さない）、showKept … それも出すか
+const hp = { targets: new Map(), showAll: true, open: null, showKept: false };
+const hpKeep = () => new Set((state.info && state.info.hpKeep) || []);
+async function hpSaveKeep(set) {
+  const info2 = Object.assign({}, state.info, { hpKeep: Array.from(set).sort() });
+  const db = await idb();
+  const tx = db.transaction(['meta'], 'readwrite');
+  tx.objectStore('meta').put(info2, 'info');
+  await txDone(tx);
+  state.info = info2;
+}
+// 欄に打ち込んだ書き方を読み直す（iPadの日本語入力では、最後の確定が「入力」として伝わらないことがあるため）
+function hpSyncInputs() {
+  // 画面に出したときから書きかえた欄だけを読む（書きかえていない欄は、選んだ書き方のまま）
+  for (const inp of all('#hpBody .hp-in')) { const row = inp.closest('[data-hptext]'); if (row && inp.value !== inp.defaultValue) hp.targets.set(row.dataset.hptext, inp.value); }
+}
 // 医療機関の欄に書き足されることがある書き込み（本人の話：医療機関名＋一包化などの記載）
 const HP_NOTE_RE = /(一包化?|粉砕|分包|半錠|別包|簡易懸濁|ODP|PTP|バラ|つぶし)/g;
 // 組にまとめるための形：書き込み・かっこ・空白を外し、全角半角・ひらがなカタカナをそろえる
@@ -4793,7 +5131,7 @@ function hpGroups() {
     const a = list[i].key, b = list[j].key;
     if (!a || !b) continue;
     const short = a.length <= b.length ? a : b, long = a.length <= b.length ? b : a;
-    if (a === b || (short.length >= 3 && long.startsWith(short)) || (short.length >= 4 && editDist(a, b) <= (short.length >= 8 ? 2 : 1))) join(i, j);
+    if (a === b || (short.length >= 2 && long.startsWith(short)) || (short.length >= 4 && editDist(a, b) <= (short.length >= 8 ? 2 : 1))) join(i, j);
   }
   const byRoot = new Map();
   list.forEach((x, i) => { const r = find(i); if (!byRoot.has(r)) byRoot.set(r, []); byRoot.get(r).push(x); });
@@ -4816,40 +5154,59 @@ function hpPlan() {
   for (const c of state.cards) if (map.has(c.hospital) || (c.others || []).some(o => map.has(o.hospital))) cards++;
   return { map, cards };
 }
+// 一覧に出す書き方（「このままでよい」は、ほかの書き方の候補には出すが、行としては出さない）
+function hpVisible(groups) {
+  const keep = hpKeep();
+  return groups.map(g => Object.assign(g.filter(x => hp.showKept || !keep.has(x.text) || hpTarget(x.text) !== x.text), { all: g }));
+}
 function hpHomeText() {
   if (!state.info) return '';
-  const g = hpGroups();
-  const multi = g.filter(x => x.length > 1).length, kinds = g.reduce((n, x) => n + x.length, 0);
+  const g = hpGroups(), vis = hpVisible(g);
+  const multi = vis.filter(x => x.all.length > 1 && x.length).length, kinds = g.reduce((n, x) => n + x.length, 0);
   return '医療機関の書き方 ' + kinds + ' 種類（似ている書き方の組 ' + multi + '）' + (state.info.hpLast ? '／最後にそろえた日 ' + fmtYMD(new Date(state.info.hpLast.at)) : '');
 }
 function openHp() {
   if (!state.info) return;
-  hp.targets = new Map(); hp.open = null;
+  hp.targets = new Map(); hp.open = null; hp.showAll = true; hp.showKept = false;   // 開くたびに「病院の一覧」から
   renderHp();
   const d = $('#hpDlg');
   if (!d.open) d.showModal();
   $('#hpBody').scrollTop = 0;
 }
 function renderHp() {
-  const groups = hpGroups(), shown = hp.showAll ? groups : groups.filter(g => g.length > 1);
+  const groups = hpVisible(hpGroups()), keep = hpKeep();
+  let shown = (hp.showAll ? groups : groups.filter(g => g.all.length > 1)).filter(g => g.length);
+  if (hp.showAll) {
+    // 病院の一覧：すべての書き方を1つの一覧にする（組の中の順はそのまま、組どうしは名前の順）。候補は組ごとに出す
+    const flat = [];
+    for (const g of shown.slice().sort((a, b) => a.all[0].key.localeCompare(b.all[0].key, 'ja'))) for (const x of g) flat.push(Object.assign(x, { grp: g.all }));
+    shown = [Object.assign(flat, { all: flat, isList: true })];
+  }
+  hp.shown = shown;
   let html = '<p class="pz-msg" id="hpMsg" role="status" hidden></p>' +
-    '<p class="note" style="margin-top:0">似ている書き方を組にして並べています。書き方ごとに「そろえる書き方」を選ぶか打ち込み、下の「そろえる（決定）」（この画面のいちばん下）を押すと、すべてのカードで一度に置きかわります。科の書き方も同じように選べます。「一包化」などの書き込みは、医療機関の欄から外して、カードの「医療機関の欄の書き込み」に残します。</p>' +
-    '<div class="who-btns"><button type="button" class="btn small' + (hp.showAll ? '' : ' primary') + '" data-hpf="multi">似ている書き方がある組（' + groups.filter(g => g.length > 1).length + '）</button>' +
-    '<button type="button" class="btn small' + (hp.showAll ? ' primary' : '') + '" data-hpf="all">すべての書き方（' + groups.reduce((n, g) => n + g.length, 0) + '）</button></div>';
+    '<p class="note" style="margin-top:0">病院の書き方を一覧にしています（似ている書き方が近くに並びます。「似ている書き方の組だけ」で、組になったものだけにできます）。書き方ごとに「そろえる書き方」を選ぶか打ち込み、下の「そろえる（決定）」（この画面のいちばん下）を押すと、すべてのカードで一度に置きかわります。科の書き方も同じように選べます。「一包化」などの書き込みは、医療機関の欄から外して、カードの「医療機関の欄の書き込み」に残します。</p>' +
+    '<div class="who-btns"><button type="button" class="btn small' + (hp.showAll ? ' primary' : '') + '" data-hpf="all">病院の一覧（' + groups.reduce((n, g) => n + g.length, 0) + '）</button>' +
+    '<button type="button" class="btn small' + (hp.showAll ? '' : ' primary') + '" data-hpf="multi">似ている書き方の組だけ（' + groups.filter(g => g.all.length > 1 && g.length).length + '）</button>' +
+    (keep.size ? '<button type="button" class="btn small' + (hp.showKept ? ' primary' : '') + '" data-hpkept="1">「このままでよい」にした書き方も出す（' + keep.size + '）</button>' : '') + '</div>';
   if (!shown.length) html += '<p>似ている書き方の組はありません。</p>';
   shown.forEach((g, gi) => {
     const sugs = g.filter(x => x.suggest && hpTarget(x.text) === x.text);
-    html += '<div class="hp-group">' + (g.length > 1 && sugs.length ? '<div class="who-btns" style="margin:0 0 6px"><button type="button" class="btn small" data-hpsug="' + gi + '">この組を提案どおりにする（' + sugs.length + ' 件）</button></div>' : '');
+    html += '<div class="hp-group' + (g.isList ? ' flat' : '') + '">' + (g.isList ? '' : '<div class="who-btns" style="margin:0 0 6px">' +
+      (g.all.length > 1 && sugs.length ? '<button type="button" class="btn small" data-hpsug="' + gi + '">この組を提案どおりにする（' + sugs.length + ' 件）</button>' : '') +
+      (g.length > 1 ? '<button type="button" class="btn small" data-hpkeepall="' + gi + '">この組はすべてこのままでよい</button>' : '') + '</div>');
     for (const x of g) {
-      const t = hpTarget(x.text), changed = tidy(t) !== x.text, notes = hpNotes(x.text);
-      const others = g.filter(y => y.text !== x.text).map(y => y.text);
+      const t = hpTarget(x.text), changed = tidy(t) !== x.text, notes = hpNotes(x.text), kept = keep.has(x.text);
+      const others = (x.grp || g.all).filter(y => y.text !== x.text).map(y => y.text);
       const chips = Array.from(new Set([x.suggest, ...others].filter(Boolean))).slice(0, 6);
       html += '<div class="hp-row' + (changed ? ' changed' : '') + '" data-hptext="' + esc(x.text) + '">' +
         '<div class="hp-src">' + esc(x.text) + '<button type="button" class="n-cntbtn" data-hpcards="1">カード ' + x.n + ' 枚' + (hp.open === x.text ? '（閉じる）' : '（見る）') + '</button></div>' +
         (notes.length ? '<div class="hp-note">書き込み：' + esc(notes.join('・')) + '</div>' : '') +
-        '<label class="hp-to">そろえる書き方<input type="text" class="hp-in" autocomplete="off" autocorrect="off" spellcheck="false" value="' + esc(t) + '"></label>' +
+        '<label class="hp-to">そろえる書き方<input type="text" class="hp-in" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" value="' + esc(t) + '"></label>' +
+        '<div class="hp-will">' + (changed ? '→ 「' + esc(tidy(t)) + '」にそろえます（下の「そろえる（決定）」で決まります）' : '') + '</div>' +
         (chips.length ? '<div class="hp-chips">' + chips.map(ch => '<button type="button" class="btn small' + (ch === x.suggest ? ' sugg' : '') + '" data-hpto="' + esc(ch) + '">' + (ch === x.suggest ? '提案：' : '') + esc(ch) + '</button>').join('') +
           (changed ? '<button type="button" class="btn small" data-hpto="' + esc(x.text) + '">元のまま</button>' : '') + '</div>' : '') +
+        '<div class="hp-chips">' + (kept ? '<span class="tag ok">このままでよい</span><button type="button" class="btn small" data-hpunkeep="1">一覧に戻す</button>'
+          : (changed ? '' : '<button type="button" class="btn small hp-keepbtn" data-hpkeep="1">このままでよい（一覧に出さない）</button>')) + '</div>' +
         (hp.open === x.text ? hpCardsHtml(x.text) : '') + '</div>';
     }
     html += '</div>';
@@ -4865,7 +5222,7 @@ function hpCardsHtml(text) {
 function renderHpFoot() {
   const plan = hpPlan();
   $('#hpSum').textContent = plan.map.size ? 'そろえる書き方 ' + plan.map.size + ' 種類・変わるカード ' + plan.cards + ' 枚' : 'まだ選んでいません';
-  $('#hpApply').disabled = !plan.map.size;
+  $('#hpApply').disabled = false;   // iPadの日本語入力で打ち込みが伝わらなくても押せるように、いつでも押せる（押したときに欄を読み直す）
   $('#hpUndo').disabled = !(state.info && state.info.hpLast);
 }
 // 医療機関の書き方を置きかえる（外した書き込みは hospNote に足す）
@@ -4879,13 +5236,15 @@ function hpConvert(text, to, oldNote) {
 }
 async function hpApply() {
   if (!state.info || state.loading) return;
+  hpSyncInputs();
+  renderHpFoot();
   if (state.sess) { pzMsg('写真からの更新の途中（中断中も含む）は、医療機関の書き方をそろえられません。「更新を終わる」を押してから、そろえてください。', 'warn'); return; }
   const plan = hpPlan();
-  if (!plan.map.size) return;
+  if (!plan.map.size) { pzMsg('そろえる書き方が、まだ1つも選ばれていません。書き方ごとに「そろえる書き方」の欄を直すか、候補のボタンを押してから、もう一度押してください。', 'warn'); return; }
   const before = new Set(state.cards.filter(c => c.dup > 1).map(c => c.id));
   if (!(await ask('医療機関の書き方をそろえますか？',
-    '書き方 ' + plan.map.size + ' 種類を、カード ' + plan.cards + ' 枚で置きかえます。\\n' + Array.from(plan.map).slice(0, 8).map(([a, b]) => '　' + a + ' → ' + b).join('\\n') + (plan.map.size > 8 ? '\\n　ほか ' + (plan.map.size - 8) + ' 種類' : '') +
-    '\\n\\n「一包化」などの書き込みは、カードの「医療機関の欄の書き込み」に残します。\\n「最後のそろえを元に戻す」で戻せます。\\n検索アプリのカレンダーで印を付けている患者さんは、印が「未作成」に戻ります。', 'そろえる', false))) return;
+    '書き方 ' + plan.map.size + ' 種類を、カード ' + plan.cards + ' 枚で置きかえます。\n' + Array.from(plan.map).slice(0, 8).map(([a, b]) => '　' + a + ' → ' + b).join('\n') + (plan.map.size > 8 ? '\n　ほか ' + (plan.map.size - 8) + ' 種類' : '') +
+    '\n\n「一包化」などの書き込みは、カードの「医療機関の欄の書き込み」に残します。\n「最後のそろえを元に戻す」で戻せます。\n検索アプリのカレンダーで印を付けている患者さんは、印が「未作成」に戻ります。', 'そろえる', false))) return;
   state.loading = true;
   const changes = [], recs = [];
   const info2 = Object.assign({}, state.info, { changedAt: nowSec() });
@@ -4915,7 +5274,7 @@ async function hpApply() {
   hp.targets = new Map(); hp.open = null;
   renderHp(); renderAll();
   const newDup = state.cards.filter(c => c.dup > 1 && !before.has(c.id)).length;
-  pzMsg('医療機関の書き方を ' + plan.map.size + ' 種類、カード ' + recs.length + ' 枚でそろえました。' + (newDup ? '\\nそろえたことで、重複の印が付いたカードが ' + newDup + ' 枚あります（設定の「読み取り結果の確認」で確かめられます）。' : ''), 'ok');
+  pzMsg('医療機関の書き方を ' + plan.map.size + ' 種類、カード ' + recs.length + ' 枚でそろえました。' + (newDup ? '\nそろえたことで、重複の印が付いたカードが ' + newDup + ' 枚あります（設定の「読み取り結果の確認」で確かめられます）。' : ''), 'ok');
 }
 async function hpUndo() {
   const last = state.info && state.info.hpLast;
@@ -4951,21 +5310,37 @@ function initHp() {
   $('#hpClose').addEventListener('click', () => $('#hpDlg').close());
   $('#hpApply').addEventListener('click', hpApply);
   $('#hpUndo').addEventListener('click', hpUndo);
-  $('#hpBody').addEventListener('input', e => {
-    const inp = e.target.closest('.hp-in');
+  const hpTyped = e => {
+    const inp = e.target.closest && e.target.closest('.hp-in');
     if (!inp) return;
-    const t = inp.closest('[data-hptext]').dataset.hptext;
+    const t = inp.closest('[data-hptext]').dataset.hptext, changed = tidy(inp.value) !== t;
     hp.targets.set(t, inp.value);
-    inp.closest('.hp-row').classList.toggle('changed', tidy(inp.value) !== t);
+    const row = inp.closest('.hp-row');
+    row.classList.toggle('changed', changed);
+    row.querySelector('.hp-will').textContent = changed ? '→ 「' + tidy(inp.value) + '」にそろえます（下の「そろえる（決定）」で決まります）' : '';
+    const kb = row.querySelector('.hp-keepbtn'); if (kb) kb.hidden = changed;
     renderHpFoot();
-  });
+  };
+  for (const ev of ['input', 'change', 'compositionend', 'focusout']) $('#hpBody').addEventListener(ev, hpTyped);
+  $('#hpBody').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.closest('.hp-in') && !e.isComposing) { e.preventDefault(); hpTyped(e); e.target.blur(); } });
   $('#hpBody').addEventListener('click', e => {
     const f = e.target.closest('[data-hpf]'), to = e.target.closest('[data-hpto]'), sg = e.target.closest('[data-hpsug]'), cards = e.target.closest('[data-hpcards]');
-    if (f) { hp.showAll = f.dataset.hpf === 'all'; renderHp(); return; }
-    if (to) { const t = to.closest('[data-hptext]').dataset.hptext; hp.targets.set(t, to.dataset.hpto); renderHp(); return; }
-    if (cards) { const t = cards.closest('[data-hptext]').dataset.hptext; hp.open = hp.open === t ? null : t; renderHp(); return; }
+    if (f) { hpSyncInputs(); hp.showAll = f.dataset.hpf === 'all'; renderHp(); return; }
+    const kp = e.target.closest('[data-hpkeep]'), uk = e.target.closest('[data-hpunkeep]'), ka = e.target.closest('[data-hpkeepall]'), sk = e.target.closest('[data-hpkept]');
+    if (kp || uk || ka) {
+      hpSyncInputs();
+      const set = hpKeep();
+      if (ka) { const g = hp.shown[+ka.dataset.hpkeepall]; if (g) for (const x of g) if (tidy(hpTarget(x.text)) === x.text) set.add(x.text); }
+      else { const t = (kp || uk).closest('[data-hptext]').dataset.hptext; if (kp) { set.add(t); hp.targets.delete(t); } else set.delete(t); }
+      hpSaveKeep(set).then(() => { renderHp(); $('#hpHome').textContent = hpHomeText(); }).catch(() => pzMsg('記憶できませんでした。もう一度試してください。', 'bad'));
+      return;
+    }
+    if (sk) { hpSyncInputs(); hp.showKept = !hp.showKept; renderHp(); return; }
+    if (to) { hpSyncInputs(); const t = to.closest('[data-hptext]').dataset.hptext; hp.targets.set(t, to.dataset.hpto); renderHp(); return; }
+    if (cards) { hpSyncInputs(); const t = cards.closest('[data-hptext]').dataset.hptext; hp.open = hp.open === t ? null : t; renderHp(); return; }
     if (sg) {
-      const groups = hp.showAll ? hpGroups() : hpGroups().filter(g => g.length > 1), g = groups[+sg.dataset.hpsug];
+      hpSyncInputs();
+      const g = hp.shown[+sg.dataset.hpsug];
       if (g) for (const x of g) if (x.suggest && hpTarget(x.text) === x.text) hp.targets.set(x.text, x.suggest);
       renderHp();
     }
